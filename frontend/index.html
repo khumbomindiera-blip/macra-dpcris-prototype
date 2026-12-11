@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MACRA DPCRIS — Malawi Postal &amp; Courier Platform</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #131c31;
+      --panel-soft: #0f172a;
+      --border: #24324d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--panel-soft);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .logo-badge {
+      background: var(--accent);
+      color: #06121e;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; color: #fff; }
+    .sub { font-size: 0.78rem; color: var(--muted); }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    select, input, textarea {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    input, select, textarea { width: 100%; }
+    .top-actions select { width: auto; padding: 7px 10px; font-size: 0.85rem; }
+
+    main { max-width: 1180px; margin: 20px auto; padding: 0 16px 50px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .hero { text-align: center; max-width: 720px; margin: 18px auto 26px; }
+    .hero h1 { font-size: 1.75rem; margin-bottom: 8px; color: #fff; }
+    .hero p { color: var(--muted); font-size: 1rem; margin: 0; }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .role-card {
+      background: var(--panel);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 18px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .role-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .role-icon { font-size: 2.1rem; margin-bottom: 10px; }
+    .role-title { font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .role-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .role-cta {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2, .card h3 { margin-top: 0; color: #fff; }
+    .row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-val { font-size: 1.7rem; font-weight: 800; color: var(--accent); }
+    .kpi-lbl { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; }
+
+    label { display: block; font-size: 0.84rem; color: var(--muted); margin: 8px 0 4px; font-weight: 600; }
+    button.primary {
+      background: var(--accent);
+      color: #06121e;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button.primary:hover { filter: brightness(1.08); }
+    button.secondary {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary:hover { border-color: var(--accent); }
+    button.danger {
+      background: rgba(239, 68, 68, 0.2);
+      color: var(--red);
+      border: 1px solid var(--red);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .bar input { flex: 1; min-width: 210px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .b-green { background: rgba(34, 197, 94, 0.2); color: var(--green); }
+    .b-amber { background: rgba(245, 158, 11, 0.2); color: var(--amber); }
+    .b-red { background: rgba(239, 68, 68, 0.2); color: var(--red); }
+
+    .price-pill {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    pre {
+      background: #070d19;
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      color: #a5f3fc;
+      white-space: pre-wrap;
+    }
+
+    .scanner-box {
+      background: #070d19;
+      border: 2px dashed var(--accent);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      margin-top: 12px;
+      display: none;
+    }
+    video#cameraFeed {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+    .sub-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .sub-tabs button.active { background: var(--accent); color: #06121e; border-color: var(--accent); }
+
+    .role-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+      padding: 16px;
+    }
+    .role-modal {
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      max-width: 480px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand-wrap" style="cursor:pointer;" onclick="goHome()">
+    <div class="logo-badge">DPCRIS v2</div>
+    <div>
+      <div class="brand" data-i18n="app_title">MACRA Parcel &amp; Courier Portal</div>
+      <div class="sub" data-i18n="app_subtitle">Malawi Communications Regulatory Authority | Proposal Prototype</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="secondary" onclick="goHome()" data-i18n="btn_switch_role">Switch Role</button>
+    <select id="langSelect" onchange="setLanguage(this.value)" aria-label="Language">
+      <option value="en">Language: English</option>
+      <option value="ny">Chiyankhulo: Chichewa</option>
+      <option value="tum">Chiyowoyero: Tumbuka</option>
+    </select>
+  </div>
+</header>
+
+<main>
+  <!-- STEP 0: WHO ARE YOU? -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <h1 data-i18n="who_title">Welcome to DPCRIS Malawi — Who are you?</h1>
+      <p data-i18n="who_sub">Choose your role below to open a simple screen built for your task on phone or computer.</p>
+    </div>
+
+    <div class="role-grid">
+      <div class="role-card" onclick="selectPersona('citizen')">
+        <div>
+          <div class="role-icon">&#128230;</div>
+          <div class="role-title" data-i18n="role_citizen_title">Sender or Receiver (Citizen)</div>
+          <div class="role-desc" data-i18n="role_citizen_desc">Track your parcel, see MWK fee &amp; route distance, scan QR code, ask the AI helper, or report a problem.</div>
+        </div>
+        <div class="role-cta" data-i18n="role_citizen_btn">Open Citizen Tracking &rarr;</div>
+      </div>
+
+      <div class="role-card" onclick="selectPersona('driver')">
+        <div>
+          <div class="role-icon">&#128666;</div>
+          <div class="role-title" data-i18n="role_driver_title">Courier Agent or Driver</div>
+          <div class="role-desc" data-i18n="role_driver_desc">Register a parcel (offline-ready) with PayChangu MWK payment, open camera to scan QR codes, and confirm handover.</div>
+        </div>
+        <div class="role-cta" data-i18n="role_driver_btn">Open Field &amp; Driver App &rarr;</div>
+      </div>
+
+      <div class="role-card" onclick="selectPersona('operator')">
+        <div>
+          <div class="role-icon">&#127970;</div>
+          <div class="role-title" data-i18n="role_op_title">Courier Company (Operator)</div>
+          <div class="role-desc" data-i18n="role_op_desc">View your company's parcels, upload manifest feeds (Format A/B), and monitor delivery SLAs.</div>
+        </div>
+        <div class="role-cta" data-i18n="role_op_btn">Open Operator Portal &rarr;</div>
+      </div>
+
+      <div class="role-card" onclick="selectPersona('macra')">
+        <div>
+          <div class="role-icon">&#128737;&#65039;</div>
+          <div class="role-title" data-i18n="role_macra_title">MACRA Regulator / Officer</div>
+          <div class="role-desc" data-i18n="role_macra_desc">Search any parcel across Malawi, check MWK charges &amp; route miles, inspect risk scores, and export audit evidence.</div>
+        </div>
+        <div class="role-cta" data-i18n="role_macra_btn">Open MACRA Command Centre &rarr;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 1: CITIZEN -->
+  <section id="view-citizen" class="view">
+    <div class="card">
+      <h2 data-i18n="cit_track_heading">Track Your Parcel</h2>
+      <p class="sub" data-i18n="cit_track_sub">Enter your Parcel ID (e.g. P0001) or tap Scan QR with your phone camera.</p>
+      <div class="bar">
+        <input id="citParcelInput" value="P0001" placeholder="P0001" onkeydown="if(event.key==='Enter') citizenTrack()" />
+        <button class="primary" onclick="citizenTrack()" data-i18n="btn_track">Track Parcel</button>
+        <button class="secondary" onclick="openCameraScanner('citParcelInput')" data-i18n="btn_scan_qr">&#128247; Scan QR Camera</button>
+      </div>
+      <div id="citTrackResult" style="margin-top:14px;"></div>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <h3 data-i18n="cit_ai_heading">Ask DPCRIS AI Assistant (Verified)</h3>
+        <p class="sub" data-i18n="cit_ai_sub">Enter your Parcel ID and 4-digit OTP (demo OTP: 4182) to check status in your language.</p>
+        <div class="row">
+          <div>
+            <label data-i18n="lbl_parcel_id">Parcel ID</label>
+            <input id="chatParcel" value="P0001" />
+          </div>
+          <div>
+            <label data-i18n="lbl_otp">Phone Token / 4-Digit OTP</label>
+            <input id="chatToken" value="4182" />
+          </div>
+        </div>
+        <label data-i18n="lbl_question">Your Question</label>
+        <input id="chatMsg" value="Where is my parcel P0001 right now?" />
+        <div style="margin-top:12px;">
+          <button class="primary" onclick="sendCitizenChat()" data-i18n="btn_ask_ai">Ask Assistant</button>
+        </div>
+        <div id="chatReplyBox" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="cit_cmp_heading">Report a Delay or Issue</h3>
+        <label data-i18n="lbl_operator">Courier Operator</label>
+        <select id="cmpOp">
+          <option value="OP0001">OP0001 — Demo Operator A</option>
+          <option value="OP0002">OP0002 — Demo Operator B</option>
+          <option value="OP0003">OP0003 — Demo Operator C</option>
+        </select>
+        <label data-i18n="lbl_parcel_opt">Parcel ID (Optional)</label>
+        <input id="cmpPid" value="P0001" />
+        <label data-i18n="lbl_issue_type">Issue Category</label>
+        <select id="cmpCat">
+          <option value="Delayed delivery">Delayed delivery</option>
+          <option value="Overcharge">Overcharge above tariff</option>
+          <option value="Damaged or lost item">Damaged or lost item</option>
+          <option value="Poor service">Poor customer service</option>
+        </select>
+        <label data-i18n="lbl_details">Details</label>
+        <input id="cmpDesc" placeholder="Describe what happened..." />
+        <div style="margin-top:12px;">
+          <button class="primary" onclick="submitCitizenComplaint()" data-i18n="btn_submit_cmp">Submit Complaint</button>
+        </div>
+        <pre id="cmpOut" style="display:none; margin-top:10px;"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: DRIVER & FIELD AGENT -->
+  <section id="view-driver" class="view">
+    <div class="sub-tabs">
+      <button class="secondary active" id="drvTabScan" onclick="switchDriverTab('scan')" data-i18n="drv_tab_scan">&#128247; 1. Scan &amp; Update Parcel</button>
+      <button class="secondary" id="drvTabNew" onclick="switchDriverTab('new')" data-i18n="drv_tab_new">&#10133; 2. Register New Parcel (Offline-Ready)</button>
+    </div>
+
+    <div id="drv-panel-scan" class="card">
+      <h2 data-i18n="drv_scan_heading">Scan Parcel QR &amp; Update Custody</h2>
+      <p class="sub" data-i18n="drv_scan_sub">Use your phone/PC camera to scan a parcel QR code, or type the Parcel ID below.</p>
+      <div class="bar">
+        <input id="drvParcelId" value="P0001" placeholder="Scan or enter Parcel ID (e.g. P0001)" />
+        <button class="primary" onclick="openCameraScanner('drvParcelId')" data-i18n="btn_open_cam">&#128247; Open Camera Scanner</button>
+      </div>
+
+      <div class="row" style="margin-top:12px;">
+        <div>
+          <label data-i18n="lbl_operator">Courier Operator</label>
+          <select id="drvOp">
+            <option value="OP0001">OP0001 — Demo Operator A</option>
+            <option value="OP0002">OP0002 — Demo Operator B</option>
+            <option value="OP0003">OP0003 — Demo Operator C</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="lbl_new_status">New Custody Event</label>
+          <select id="drvStatus">
+            <option value="Dispatched">Dispatched (Departed Origin)</option>
+            <option value="In transit">In Transit (Checkpoint Scan)</option>
+            <option value="Arrived at collection point">Arrived at Collection Point</option>
+            <option value="Collected">Collected / Delivered to Receiver</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="lbl_district">Current District</label>
+          <select id="drvDistrict"></select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label data-i18n="lbl_collector">Receiver / Collector Name (if Collected)</label>
+          <input id="drvCollector" placeholder="e.g. Grace Phiri" />
+        </div>
+        <div>
+          <label data-i18n="lbl_handover_proof">Handover Proof (SMS OTP or National ID Ref)</label>
+          <input id="drvProof" value="OTP-4182" />
+        </div>
+        <div>
+          <label style="display:flex; align-items:center; gap:8px; margin-top:28px;">
+            <input type="checkbox" id="drvGps" checked style="width:auto;" />
+            <span data-i18n="lbl_gps_consent">Share Driver GPS &amp; Vehicle Beacon</span>
+          </label>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <button class="primary" onclick="submitDriverScan()" data-i18n="btn_save_scan">Save Scan &amp; Notify Customer</button>
+      </div>
+      <pre id="drvScanOut" style="margin-top:12px;">Ready to scan parcel...</pre>
+    </div>
+
+    <div id="drv-panel-new" class="card" style="display:none;">
+      <h2 data-i18n="drv_reg_heading">Register New Parcel (Works Offline)</h2>
+      <div class="bar" style="margin-bottom:10px;">
+        <label style="margin:0; display:flex; align-items:center; gap:6px; cursor:pointer;">
+          <input type="checkbox" id="offlineToggle" style="width:auto;" />
+          <span data-i18n="lbl_offline_mode">Offline Mode (Save on Device)</span>
+        </label>
+        <span id="offlineQueueBadge" class="badge b-amber">Queue: 0</span>
+        <button class="secondary" onclick="syncOfflineQueue()" data-i18n="btn_sync_now">Sync Now</button>
+      </div>
+
+      <div class="row">
+        <div>
+          <label data-i18n="lbl_operator">Operator</label>
+          <select id="pOperator">
+            <option value="OP0001">OP0001 — Demo Operator A</option>
+            <option value="OP0002">OP0002 — Demo Operator B</option>
+            <option value="OP0003">OP0003 — Demo Operator C</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="lbl_service">Service Speed</label>
+          <select id="pService" onchange="updateRouteEstimate()"><option value="Standard">Standard (48h)</option><option value="Express">Express (10h)</option></select>
+        </div>
+        <div><label data-i18n="lbl_origin">Origin District</label><select id="pOrigin" onchange="updateRouteEstimate()"></select></div>
+        <div><label data-i18n="lbl_dest">Destination District</label><select id="pDest" onchange="updateRouteEstimate()"></select></div>
+      </div>
+
+      <div class="row">
+        <div><label data-i18n="lbl_weight">Weight (kg)</label><input id="pWeight" type="number" step="0.1" value="2.0" oninput="updateRouteEstimate()" /></div>
+        <div><label data-i18n="lbl_charge">Fee Charged (MWK)</label><input id="pCharge" type="number" value="5500" /></div>
+        <div><label data-i18n="lbl_sender">Sender Name</label><input id="pSender" value="Chikondi Banda" /></div>
+        <div><label data-i18n="lbl_receiver">Receiver Name</label><input id="pReceiver" value="Kondwani Nyirenda" /></div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Payment Gateway (PayChangu MWK)</label>
+          <select id="pPaymentGateway">
+            <option value="PAYCHANGU_AIRTEL_TNM">PayChangu — Airtel Money / TNM Mpamba</option>
+            <option value="PAYCHANGU_CARD_BANK">PayChangu — Card / Bank Transfer</option>
+            <option value="CASH_POS_RECEIPT">Branch POS / Cash Receipt</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="lbl_device_tier">Customer Phone Type</label>
+          <select id="pDeviceTier">
+            <option value="KEYPAD_OTP">Keypad / Basic Phone (SMS OTP)</option>
+            <option value="SMARTPHONE_ID_SELFIE">Smartphone (ID + Photo Proof)</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:flex; align-items:center; gap:8px; margin-top:28px;">
+            <input type="checkbox" id="pConsent" checked style="width:auto;" />
+            <span data-i18n="lbl_sms_consent">Sender &amp; Receiver Consent to SMS/WhatsApp Alerts</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="routeEstimateBanner" class="sub" style="margin-top:10px; color:var(--accent);"></div>
+
+      <div style="margin-top:14px;">
+        <button class="primary" onclick="submitParcel()" data-i18n="btn_create_parcel">Create Parcel &amp; Generate QR</button>
+      </div>
+      <pre id="l1Result" style="margin-top:12px;">Ready...</pre>
+    </div>
+  </section>
+
+  <!-- VIEW 3: OPERATOR -->
+  <section id="view-operator" class="view">
+    <div class="card">
+      <div class="bar" style="justify-content:space-between;">
+        <h2 style="margin:0;" data-i18n="op_heading">Courier Operator Operations</h2>
+        <select id="opTenantSelect" style="width:auto;" onchange="loadOperatorView()">
+          <option value="OP0001">OP0001 — Demo Operator A</option>
+          <option value="OP0002">OP0002 — Demo Operator B</option>
+          <option value="OP0003">OP0003 — Demo Operator C</option>
+        </select>
+      </div>
+      <div class="kpi-grid" id="opKpiGrid" style="margin-top:14px;"></div>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <h3 data-i18n="op_bridge_heading">Upload Manifest Batch (Format A / B API)</h3>
+        <label>Format</label>
+        <select id="bridgeFormat">
+          <option value="FORMAT_A">Format A (JSON: consignment_no, weight_kg)</option>
+          <option value="FORMAT_B">Format B (Legacy: waybill, mass_grams, EXP/STD)</option>
+        </select>
+        <label>Operator API Key</label>
+        <input id="bridgeApiKey" value="op1-live-key-2026" />
+        <label>Batch JSON</label>
+        <textarea id="bridgePayload" rows="5">[
+  {"consignment_no": "P9001", "weight_kg": 1.5, "service_name": "Express", "origin": "Blantyre", "destination": "Mzuzu", "charge_mwk": 8000}
+]</textarea>
+        <div style="margin-top:10px;">
+          <button class="primary" onclick="runBridgeIngest()" data-i18n="btn_ingest">Send Manifest Batch</button>
+        </div>
+        <pre id="bridgeOut" style="margin-top:10px;">Ready...</pre>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="op_parcels_heading">Your Recent Consignments</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Parcel</th><th>Route</th><th>Fee (MWK)</th><th>Status</th><th>SLA</th></tr></thead>
+            <tbody id="opParcelTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: MACRA COMMAND CENTRE -->
+  <section id="view-macra" class="view">
+    <div class="bar" style="justify-content:space-between; margin-bottom:14px;">
+      <h2 style="margin:0;" data-i18n="macra_heading">MACRA Regulatory Command Centre</h2>
+      <div class="bar">
+        <select id="macraOpFilter" style="width:auto;" onchange="loadMacraDashboard()">
+          <option value="">All Licensed Operators</option>
+          <option value="OP0001">OP0001 — Demo Operator A</option>
+          <option value="OP0002">OP0002 — Demo Operator B</option>
+          <option value="OP0003">OP0003 — Demo Operator C</option>
+        </select>
+        <button class="secondary" onclick="syncLicences(false)" data-i18n="btn_sync_lic">Sync Licensing Registry</button>
+        <button class="secondary" onclick="loadAuditChain()" data-i18n="btn_verify_audit">Verify Audit Chain</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="card">
+      <h3 data-i18n="macra_search_heading">Search Any Parcel by ID or District</h3>
+      <div class="bar">
+        <input id="dashParcelSearch" placeholder="Type Parcel ID (e.g. P0001, P0004) or District (e.g. Lilongwe, Mzuzu)..." onkeydown="if(event.key==='Enter') searchDashboardParcels()" />
+        <button class="primary" onclick="searchDashboardParcels()" data-i18n="btn_search">Search Parcel</button>
+        <button class="secondary" onclick="openCameraScanner('dashParcelSearch', true)" data-i18n="btn_scan_qr">&#128247; Scan QR</button>
+        <button class="secondary" onclick="document.getElementById('dashParcelSearch').value=''; searchDashboardParcels();" data-i18n="btn_show_all">Show All</button>
+      </div>
+      <div style="overflow-x:auto; margin-top:12px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Parcel ID</th>
+              <th>Operator</th>
+              <th>Route &amp; Miles</th>
+              <th>Service</th>
+              <th>Status &amp; Fee</th>
+              <th>SLA State</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="dashParcelTableBody"></tbody>
+        </table>
+      </div>
+      <div id="dashParcelDetailBox" style="display:none; margin-top:14px; border-top:1px solid var(--border); padding-top:12px;">
+        <div class="bar" style="justify-content:space-between; margin-bottom:8px;">
+          <strong id="dashDetailTitle" style="color:var(--accent);">Parcel Custody &amp; Evidence</strong>
+          <button class="secondary" onclick="document.getElementById('dashParcelDetailBox').style.display='none'">Close</button>
+        </div>
+        <pre id="dashParcelDetailOut"></pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="macra_risk_heading">Explainable Operator Risk Scores (Rule RULE_SCORE:v1)</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Operator</th><th>Score</th><th>Band</th><th>Breakdown (Lic/Fee/Delay/Tariff/Cmp)</th><th>Explainable Reasons &amp; Warnings</th></tr></thead>
+          <tbody id="riskTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <h3 data-i18n="macra_trace_heading">Automated AI Traces &amp; Officer Override</h3>
+        <table>
+          <thead><tr><th>Trace</th><th>Parcel</th><th>Initiator</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="traceTableBody"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3 data-i18n="macra_alert_heading">Regulatory Alerts &amp; Evidence Export</h3>
+        <table>
+          <thead><tr><th>Alert</th><th>Operator</th><th>Type</th><th>Severity</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="alertTableBody"></tbody>
+        </table>
+        <div class="bar" style="margin-top:12px;">
+          <input id="evParcelId" value="P0001" placeholder="Parcel ID e.g. P0001" />
+          <button class="secondary" onclick="exportEvidence()" data-i18n="btn_export_ev">Export Evidence JSON</button>
+        </div>
+        <pre id="evidenceOut" style="display:none; margin-top:10px;"></pre>
+      </div>
+    </div>
+
+    <div id="macraExtraBox" class="card" style="display:none;">
+      <div class="bar" style="justify-content:space-between;">
+        <h3 id="macraExtraTitle" style="margin:0;">System Verification</h3>
+        <button class="secondary" onclick="document.getElementById('macraExtraBox').style.display='none'">Close</button>
+      </div>
+      <pre id="macraExtraOut" style="margin-top:10px;"></pre>
+    </div>
+  </section>
+
+  <!-- LIVE CAMERA QR SCANNER OVERLAY -->
+  <div id="cameraModal" class="scanner-box">
+    <h3 style="margin-top:0; color:var(--accent);" data-i18n="cam_title">Point Camera at Parcel QR Code</h3>
+    <video id="cameraFeed" autoplay playsinline></video>
+    <p id="cameraStatus" class="sub">Starting camera...</p>
+    <div class="bar" style="justify-content:center; margin-top:10px;">
+      <button class="primary" onclick="simulateQrScanSuccess()" data-i18n="btn_sim_scan">&#9989; Capture / Demo Scan (P0001)</button>
+      <button class="danger" onclick="closeCameraScanner()" data-i18n="btn_close_cam">Close Camera</button>
+    </div>
+  </div>
+
+  <!-- NON-MACRA CONCEPT POPUP: FACE ID + NATIONAL ID & GPS -->
+  <div id="roleVerifyModal" class="role-modal-backdrop">
+    <div class="role-modal">
+      <h3 style="margin-top:0; color:var(--accent);">Identity &amp; Location Check (Concept Preview)</h3>
+      <p class="sub" style="margin-bottom:10px;">
+        Shown for Citizen, Driver &amp; Operator roles (skipped for MACRA officers). Full biometric Face ID + Malawi National ID matching &amp; live GPS telemetry are planned for the full production rollout.
+      </p>
+      <div style="background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:12px;">
+        <div style="font-weight:700; color:#fff; margin-bottom:6px;">1. Face ID + National ID (Main Product Roadmap)</div>
+        <label style="margin-top:4px;">National ID Reference (Optional Demo)</label>
+        <input id="popupNatId" placeholder="e.g. MW-ID-849201A (Optional for demo)" />
+        <div class="bar" style="margin-top:8px;">
+          <button type="button" class="secondary" onclick="simulateFaceIdPreview()">&#129489; Preview Face ID + ID Match</button>
+          <span id="faceIdStatus" class="sub">Optional preview for judges</span>
+        </div>
+      </div>
+      <div style="background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:14px;">
+        <div style="font-weight:700; color:#fff; margin-bottom:6px;">2. GPS Location Pop-Up Check</div>
+        <div id="gpsPopupStatus" class="sub">Checking device GPS location...</div>
+      </div>
+      <div class="bar" style="justify-content:flex-end;">
+        <button type="button" class="secondary" onclick="closeRolePopup(false)">Skip &amp; Continue</button>
+        <button type="button" class="primary" onclick="closeRolePopup(true)">Continue to Workspace &rarr;</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const OFFLINE_KEY = "dpcris_offline_queue_v1";
+let currentLang = "en";
+let cameraStream = null;
+let cameraTargetInputId = null;
+let cameraAutoSearch = false;
+let pendingPersona = null;
+let lastGpsCoords = { lat: -13.9626, lng: 33.7741, source: "Lilongwe Demo GPS" };
+
+const DISTRICT_COORDS = {
+  "Lilongwe": [-13.9626, 33.7741],
+  "Blantyre": [-15.7861, 35.0058],
+  "Mzuzu": [-11.4581, 34.0151],
+  "Zomba": [-15.3869, 35.3188],
+  "Mangochi": [-14.4782, 35.2645],
+  "Kasungu": [-13.0333, 33.4833],
+  "Salima": [-13.7804, 34.4587],
+  "Karonga": [-9.9333, 33.9333],
+  "Dedza": [-14.3779, 34.3332],
+  "Balaka": [-14.9793, 34.9557],
+  "Ntcheu": [-14.8203, 34.6359],
+  "Mulanje": [-16.0319, 35.5000],
+  "Thyolo": [-16.0667, 35.1333],
+  "Phalombe": [-15.8064, 35.6506],
+  "Chiradzulu": [-15.6746, 35.1418],
+  "Mwanza": [-15.6036, 34.5133],
+  "Neno": [-15.3981, 34.6535],
+  "Chikwawa": [-16.0350, 34.8010],
+  "Nsanje": [-16.9200, 35.2620],
+  "Rumphi": [-11.0188, 33.8575],
+  "Nkhatabay": [-11.6066, 34.2949],
+  "Likoma": [-12.0607, 34.7356],
+  "Mchinji": [-13.7981, 32.8803],
+  "Dowa": [-13.6532, 33.9375],
+  "Ntchisi": [-13.3667, 34.0000],
+  "Nkhotakota": [-12.9274, 34.2961],
+  "Chitipa": [-9.7024, 33.2697],
+  "Machinga": [-15.1686, 35.3000]
+};
+
+function calcRouteDistanceMiles(origin, dest) {
+  const a = DISTRICT_COORDS[origin];
+  const b = DISTRICT_COORDS[dest];
+  if (!a || !b) return null;
+  const toRad = x => x * Math.PI / 180;
+  const R_KM = 6371;
+  const dLat = toRad(b[0] - a[0]);
+  const dLon = toRad(b[1] - a[1]);
+  const h = Math.sin(dLat/2)**2 + Math.cos(toRad(a[0]))*Math.cos(toRad(b[0]))*Math.sin(dLon/2)**2;
+  const km = 2 * R_KM * Math.asin(Math.sqrt(h)) * 1.18;
+  const miles = km * 0.621371;
+  return { km: km.toFixed(1), miles: miles.toFixed(1) };
+}
+
+function formatMwk(val) {
+  const n = Number(val);
+  if (Number.isNaN(n)) return "N/A";
+  return "MWK " + n.toLocaleString();
+}
+
+const I18N = {
+  en: {
+    app_title: "MACRA Parcel & Courier Portal",
+    app_subtitle: "Malawi Communications Regulatory Authority | Proposal Prototype",
+    btn_switch_role: "Switch Role",
+    who_title: "Welcome to DPCRIS Malawi — Who are you?",
+    who_sub: "Choose your role below to open a simple screen built for your task on phone or computer.",
+    role_citizen_title: "Sender or Receiver (Citizen)",
+    role_citizen_desc: "Track your parcel, see MWK fee & route distance, scan QR code, ask the AI helper, or report a problem.",
+    role_citizen_btn: "Open Citizen Tracking \u2192",
+    role_driver_title: "Courier Agent or Driver",
+    role_driver_desc: "Register a parcel (offline-ready) with PayChangu MWK payment, open camera to scan QR codes, and confirm handover.",
+    role_driver_btn: "Open Field & Driver App \u2192",
+    role_op_title: "Courier Company (Operator)",
+    role_op_desc: "View your company's parcels, upload manifest feeds (Format A/B), and monitor delivery SLAs.",
+    role_op_btn: "Open Operator Portal \u2192",
+    role_macra_title: "MACRA Regulator / Officer",
+    role_macra_desc: "Search any parcel across Malawi, check MWK charges & route miles, inspect risk scores, and export audit evidence.",
+    role_macra_btn: "Open MACRA Command Centre \u2192",
+    cit_track_heading: "Track Your Parcel",
+    cit_track_sub: "Enter your Parcel ID (e.g. P0001) or tap Scan QR with your phone camera.",
+    btn_track: "Track Parcel",
+    btn_scan_qr: "Scan QR Camera",
+    cit_ai_heading: "Ask DPCRIS AI Assistant (Verified)",
+    cit_ai_sub: "Enter your Parcel ID and 4-digit OTP (demo OTP: 4182) to check status in your language.",
+    lbl_parcel_id: "Parcel ID",
+    lbl_otp: "Phone Token / 4-Digit OTP",
+    lbl_question: "Your Question",
+    btn_ask_ai: "Ask Assistant",
+    cit_cmp_heading: "Report a Delay or Issue",
+    lbl_operator: "Courier Operator",
+    lbl_parcel_opt: "Parcel ID (Optional)",
+    lbl_issue_type: "Issue Category",
+    lbl_details: "Details",
+    btn_submit_cmp: "Submit Complaint",
+    drv_tab_scan: "1. Scan & Update Parcel",
+    drv_tab_new: "2. Register New Parcel (Offline-Ready)",
+    drv_scan_heading: "Scan Parcel QR & Update Custody",
+    drv_scan_sub: "Use your phone/PC camera to scan a parcel QR code, or type the Parcel ID below.",
+    btn_open_cam: "Open Camera Scanner",
+    lbl_new_status: "New Custody Event",
+    lbl_district: "Current District",
+    lbl_collector: "Receiver / Collector Name (if Collected)",
+    lbl_handover_proof: "Handover Proof (SMS OTP or National ID Ref)",
+    lbl_gps_consent: "Share Driver GPS & Vehicle Beacon",
+    btn_save_scan: "Save Scan & Notify Customer",
+    drv_reg_heading: "Register New Parcel (Works Offline)",
+    lbl_offline_mode: "Offline Mode (Save on Device)",
+    btn_sync_now: "Sync Now",
+    lbl_service: "Service Speed",
+    lbl_origin: "Origin District",
+    lbl_dest: "Destination District",
+    lbl_weight: "Weight (kg)",
+    lbl_charge: "Fee Charged (MWK)",
+    lbl_sender: "Sender Name",
+    lbl_receiver: "Receiver Name",
+    lbl_device_tier: "Customer Phone Type",
+    lbl_sms_consent: "Sender & Receiver Consent to SMS/WhatsApp Alerts",
+    btn_create_parcel: "Create Parcel & Generate QR",
+    op_heading: "Courier Operator Operations",
+    op_bridge_heading: "Upload Manifest Batch (Format A / B API)",
+    btn_ingest: "Send Manifest Batch",
+    op_parcels_heading: "Your Recent Consignments",
+    macra_heading: "MACRA Regulatory Command Centre",
+    btn_sync_lic: "Sync Licensing Registry",
+    btn_verify_audit: "Verify Audit Chain",
+    macra_search_heading: "Search Any Parcel by ID or District",
+    btn_search: "Search Parcel",
+    btn_show_all: "Show All",
+    macra_risk_heading: "Explainable Operator Risk Scores (Rule RULE_SCORE:v1)",
+    macra_trace_heading: "Automated AI Traces & Officer Override",
+    macra_alert_heading: "Regulatory Alerts & Evidence Export",
+    btn_export_ev: "Export Evidence JSON",
+    cam_title: "Point Camera at Parcel QR Code",
+    btn_sim_scan: "Capture / Demo Scan (P0001)",
+    btn_close_cam: "Close Camera"
+  },
+  ny: {
+    app_title: "Pulatifomu ya Mapaselo ya MACRA (DPCRIS)",
+    app_subtitle: "Bungwe la MACRA Malawi | Dongosolo Loyendetsa Mapaselo",
+    btn_switch_role: "Sinthani Udindo",
+    who_title: "Takulandirani ku DPCRIS Malawi — Ndinu ndani?",
+    who_sub: "Sankhani udindo wanu pansipa kuti mutsegule tsamba losavuta kugwiritsa ntchito pa foni kapena kompyuta.",
+    role_citizen_title: "Wotumiza kapena Wolandira (Nzika)",
+    role_citizen_desc: "Londolozani paselo yanu, onani mtengo wa MWK ndi mtunda, sikani QR kodi, kapena tumizani dandaulo.",
+    role_citizen_btn: "Tsegulani Tsamba la Nzika \u2192",
+    role_driver_title: "Dalaivala kapena Wogwira Ntchito ya Makalata",
+    role_driver_desc: "Lembetsani paselo (offline) ndi PayChangu MWK, sikani QR kodi ndi kamera, ndi kupereka paselo.",
+    role_driver_btn: "Tsegulani App ya Dalaivala \u2192",
+    role_op_title: "Kampani ya Makalata (Operator)",
+    role_op_desc: "Onani mapaselo a kampani yanu, tumizani mndandanda (Format A/B), ndi kuona nthawi yofikira.",
+    role_op_btn: "Tsegulani Tsamba la Kampani \u2192",
+    role_macra_title: "Woyang'anira wa MACRA",
+    role_macra_desc: "Fufuzani paselo iliyonse m'Malawi, onani mitengo ya MWK ndi ma mailosi, ndi kutulutsa umboni.",
+    role_macra_btn: "Tsegulani Likulu la MACRA \u2192",
+    cit_track_heading: "Londolozani Paselo Yanu",
+    cit_track_sub: "Lembani nambala ya paselo (mwachitsanzo P0001) kapena dinani Sikani QR ndi kamera.",
+    btn_track: "Fufuzani Paselo",
+    btn_scan_qr: "Sikani QR ndi Kamera",
+    cit_ai_heading: "Funsani Wothandiza wa AI (Wotsimikizika)",
+    cit_ai_sub: "Lembani nambala ya paselo ndi OTP ya manambala 4 (demo OTP: 4182) kuti mudziwe komwe ili.",
+    lbl_parcel_id: "Nambala ya Paselo",
+    lbl_otp: "Nambala Yotsimikizira / OTP",
+    lbl_question: "Funso Lanu",
+    btn_ask_ai: "Funsani AI",
+    cit_cmp_heading: "Perekani Dandaulo la Kuchedwa",
+    lbl_operator: "Kampani Yotumiza",
+    lbl_parcel_opt: "Nambala ya Paselo (Ngati ilipo)",
+    lbl_issue_type: "Mtundu wa Vuto",
+    lbl_details: "Tsatanetsatane wa Vuto",
+    btn_submit_cmp: "Tumizani Dandaulo",
+    drv_tab_scan: "1. Sikani ndi Kusintha Paselo",
+    drv_tab_new: "2. Lembetsani Paselo Yatsopano (Offline)",
+    drv_scan_heading: "Sikani QR ya Paselo ndi Kamera",
+    drv_scan_sub: "Gwiritsani ntchito kamera ya foni kusikana QR kodi, kapena lembani nambala ya paselo.",
+    btn_open_cam: "Tsegulani Kamera Yosikana",
+    lbl_new_status: "Mmene Paselo Ilili Tsopano",
+    lbl_district: "Boma Lomwe Muli",
+    lbl_collector: "Dzina la Wolandira Paselo",
+    lbl_handover_proof: "Umboni Wopereka (SMS OTP kapena ID)",
+    lbl_gps_consent: "Gawanani Malo a GPS ndi Galimoto",
+    btn_save_scan: "Sungani ndi Kudziwitsa Kasitomala",
+    drv_reg_heading: "Lembetsani Paselo Yatsopano (Imagwira Popanda Intaneti)",
+    lbl_offline_mode: "Gwiritsani Ntchito Popanda Intaneti (Offline)",
+    btn_sync_now: "Tumizani Tsopano",
+    lbl_service: "Mtundu wa Utumiki",
+    lbl_origin: "Boma Lochokera",
+    lbl_dest: "Boma Lopita",
+    lbl_weight: "Kulemera (kg)",
+    lbl_charge: "Mtengo Wolipira (MWK)",
+    lbl_sender: "Dzina la Wotumiza",
+    lbl_receiver: "Dzina la Wolandira",
+    lbl_device_tier: "Mtundu wa Foni ya Kasitomala",
+    lbl_sms_consent: "Chilolezo Chotumiza Mauthenga a SMS/WhatsApp",
+    btn_create_parcel: "Lembetsani Paselo ndi Kupanga QR",
+    op_heading: "Kayendetsedwe ka Kampani ya Makalata",
+    op_bridge_heading: "Tumizani Mndandanda wa Mapaselo (Format A / B)",
+    btn_ingest: "Tumizani Mndandanda",
+    op_parcels_heading: "Mapaselo Anu Apano",
+    macra_heading: "Likulu Loyang'anira la MACRA",
+    btn_sync_lic: "Gwirizanitsani Zilolezo",
+    btn_verify_audit: "Tsimikizirani Mbiri ya Audit",
+    macra_search_heading: "Fufuzani Paselo Iliyonse ndi Nambala kapena Boma",
+    btn_search: "Fufuzani Paselo",
+    btn_show_all: "Onetsani Zonse",
+    macra_risk_heading: "Mulingo wa Chiopsezo cha Makampani (RULE_SCORE:v1)",
+    macra_trace_heading: "Kufufuza kwa AI ndi Kulowererapo kwa Mkulu",
+    macra_alert_heading: "Machenjezo a MACRA ndi Kutulutsa Umboni",
+    btn_export_ev: "Tulutsani Umboni (JSON)",
+    cam_title: "Lozani Kamera pa QR Kodi ya Paselo",
+    btn_sim_scan: "Jambulani / Yesani Sikani (P0001)",
+    btn_close_cam: "Tsekani Kamera"
+  },
+  tum: {
+    app_title: "Pulatifomu ya Mapaselo ya MACRA (DPCRIS)",
+    app_subtitle: "Wupu wa MACRA Malawi | Dongosolo Lakwendeskera Mapaselo",
+    btn_switch_role: "Sinthani Udindo",
+    who_title: "Mwapokelereka ku DPCRIS Malawi — Ndinu njani?",
+    who_sub: "Sankhani udindo winu pasi apa kuti mujure peji lipusu kugwiliskira ntchito pa foni panji kompyuta.",
+    role_citizen_title: "Wakupereka panji Wakupokera (Mwenekaya)",
+    role_citizen_desc: "Londozyani paselo yinu, wonani mtengo wa MWK na mtunda, sikani QR kodi, panji tumizgani dandaulo.",
+    role_citizen_btn: "Jurani Peji la Mwenekaya \u2192",
+    role_driver_title: "Dalaivala panji Wakugwira Ntchito ya Makalata",
+    role_driver_desc: "Lembeskani paselo (offline) na PayChangu MWK, sikani QR kodi na kamera, na kupereka paselo.",
+    role_driver_btn: "Jurani App ya Dalaivala \u2192",
+    role_op_title: "Kampani ya Makalata (Operator)",
+    role_op_desc: "Wonani mapaselo gha kampani yinu, tumizgani ndondomeko (Format A/B), na kuwona nyengo yakufikira.",
+    role_op_btn: "Jurani Peji la Kampani \u2192",
+    role_macra_title: "Wakulaura wa MACRA",
+    role_macra_desc: "Fufuzani paselo yiliyose mu Malawi, wonani mitengo ya MWK na ma mailosi, na kufumiska ukaboni.",
+    role_macra_btn: "Jurani Likuru la MACRA \u2192",
+    cit_track_heading: "Londozyani Paselo Yinu",
+    cit_track_sub: "Lembani nambala ya paselo (mwachiyelezgero P0001) panji tinthani Sikani QR na kamera.",
+    btn_track: "Fufuzani Paselo",
+    btn_scan_qr: "Sikani QR na Kamera",
+    cit_ai_heading: "Fumbani Wakovwira wa AI (Wakusimikizgika)",
+    cit_ai_sub: "Lembani nambala ya paselo na OTP ya manambara 4 (demo OTP: 4182) kuti mumanye uko yili.",
+    lbl_parcel_id: "Nambala ya Paselo",
+    lbl_otp: "Nambara Yakusimikizgira / OTP",
+    lbl_question: "Fumbo Linu",
+    btn_ask_ai: "Fumbani AI",
+    cit_cmp_heading: "Perekani Dandaulo la Kuchedwa",
+    lbl_operator: "Kampani Yakutumizga",
+    lbl_parcel_opt: "Nambala ya Paselo (Para yilipo)",
+    lbl_issue_type: "Mtundu wa Suzgo",
+    lbl_details: "Ivyo Vyachitika",
+    btn_submit_cmp: "Tumizgani Dandaulo",
+    drv_tab_scan: "1. Sikani na Kusintha Paselo",
+    drv_tab_new: "2. Lembeskani Paselo Yiphya (Offline)",
+    drv_scan_heading: "Sikani QR ya Paselo na Kamera",
+    drv_scan_sub: "Gwiliskirani ntchito kamera ya foni kusikana QR kodi, panji lembani nambala ya paselo.",
+    btn_open_cam: "Jurani Kamera Yakusikana",
+    lbl_new_status: "Umo Paselo Yiliri Pasono",
+    lbl_district: "Boma Ilo Muli",
+    lbl_collector: "Zina la Wakupokera Paselo",
+    lbl_handover_proof: "Ukaboni Wakupereka (SMS OTP panji ID)",
+    lbl_gps_consent: "Gawanani Malo gha GPS na Galimoto",
+    btn_save_scan: "Sungani na Kuphalira Kasitomala",
+    drv_reg_heading: "Lembeskani Paselo Yiphya (Yikugwira Kwambura Intaneti)",
+    lbl_offline_mode: "Gwiliskirani Ntchito Kwambura Intaneti (Offline)",
+    btn_sync_now: "Tumizgani Pasono",
+    lbl_service: "Mtundu wa Uteweti",
+    lbl_origin: "Boma Lakufumira",
+    lbl_dest: "Boma Lakuluta",
+    lbl_weight: "Kuzirwa (kg)",
+    lbl_charge: "Ndalama Zakulipira (MWK)",
+    lbl_sender: "Zina la Wakutumizga",
+    lbl_receiver: "Zina la Wakupokera",
+    lbl_device_tier: "Mtundu wa Foni ya Kasitomala",
+    lbl_sms_consent: "Zomerezgo Zakutumizga Mauthenga gha SMS/WhatsApp",
+    btn_create_parcel: "Lembeskani Paselo na Kupanga QR",
+    op_heading: "Kayendeskedwe ka Kampani ya Makalata",
+    op_bridge_heading: "Tumizgani Ndondomeko ya Mapaselo (Format A / B)",
+    btn_ingest: "Tumizgani Ndondomeko",
+    op_parcels_heading: "Mapaselo Ghinu Gha Pasono",
+    macra_heading: "Likuru Lakulaura la MACRA",
+    btn_sync_lic: "Koleraniskani Zilolezo",
+    btn_verify_audit: "Simikizgirani Mbiri ya Audit",
+    macra_search_heading: "Fufuzani Paselo Yiliyose na Nambala panji Boma",
+    btn_search: "Fufuzani Paselo",
+    btn_show_all: "Longorani Vyose",
+    macra_risk_heading: "Mulingo wa Chiopsezo cha Makampani (RULE_SCORE:v1)",
+    macra_trace_heading: "Kufufuza kwa AI na Kulowererapo kwa Mulara",
+    macra_alert_heading: "Machenjezgo gha MACRA na Kufumiska Ukaboni",
+    btn_export_ev: "Fumiskani Ukaboni (JSON)",
+    cam_title: "Lozani Kamera pa QR Kodi ya Paselo",
+    btn_sim_scan: "Jambulani / Yezgani Sikani (P0001)",
+    btn_close_cam: "Jarani Kamera"
+  }
+};
+
+function setLanguage(lang) {
+  currentLang = lang;
+  const dict = I18N[lang] || I18N.en;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) el.textContent = dict[key];
+  });
+  const qInput = document.getElementById("chatMsg");
+  if (qInput) {
+    if (lang === "ny") qInput.value = "Paselo yanga P0001 ili kuti pakali pano?";
+    else if (lang === "tum") qInput.value = "Paselo yinu P0001 yili nkhu pasono?";
+    else qInput.value = "Where is my parcel P0001 right now?";
+  }
+}
+
+function showView(viewId) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById(viewId).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goHome() {
+  closeCameraScanner();
+  showView("view-home");
+}
+
+function openPersonaDirectly(persona) {
+  if (persona === "citizen") {
+    showView("view-citizen");
+    citizenTrack();
+  } else if (persona === "driver") {
+    showView("view-driver");
+    updateQueueBadge();
+    updateRouteEstimate();
+  } else if (persona === "operator") {
+    showView("view-operator");
+    loadOperatorView();
+  } else if (persona === "macra") {
+    showView("view-macra");
+    loadMacraDashboard();
+  }
+}
+
+function selectPersona(persona) {
+  if (persona === "macra") {
+    return openPersonaDirectly(persona);
+  }
+  pendingPersona = persona;
+  document.getElementById("faceIdStatus").textContent = "Optional preview for judges";
+  const gpsEl = document.getElementById("gpsPopupStatus");
+  gpsEl.textContent = "Requesting GPS location...";
+  document.getElementById("roleVerifyModal").style.display = "flex";
+
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        lastGpsCoords = {
+          lat: Number(pos.coords.latitude.toFixed(4)),
+          lng: Number(pos.coords.longitude.toFixed(4)),
+          source: "Live Browser GPS"
+        };
+        gpsEl.textContent = `GPS captured: ${lastGpsCoords.lat}, ${lastGpsCoords.lng} (${lastGpsCoords.source})`;
+      },
+      () => {
+        gpsEl.textContent = `GPS permission skipped/unavailable — using demo Malawi coordinates (${lastGpsCoords.lat}, ${lastGpsCoords.lng})`;
+      },
+      { timeout: 3500 }
+    );
+  } else {
+    gpsEl.textContent = `Using demo Malawi GPS (${lastGpsCoords.lat}, ${lastGpsCoords.lng})`;
+  }
+}
+
+function simulateFaceIdPreview() {
+  const natId = (document.getElementById("popupNatId").value || "MW-DEMO-001").trim();
+  document.getElementById("faceIdStatus").innerHTML =
+    `<span class="badge b-green">Face ID + National ID (${natId}) Preview Verified — Full Biometric Rollout in Main Product</span>`;
+}
+
+function closeRolePopup(proceed) {
+  document.getElementById("roleVerifyModal").style.display = "none";
+  const target = pendingPersona;
+  pendingPersona = null;
+  if (proceed && target) {
+    openPersonaDirectly(target);
+  }
+}
+
+function macraHeaders(opId = "") {
+  const h = {
+    "Content-Type": "application/json",
+    "X-Role": opId ? "Operator administrator" : "MACRA officer",
+    "X-User-Id": opId ? "USR0001" : "OFF001",
+    "X-MFA-Verified": "true"
+  };
+  if (opId) h["X-Operator-Id"] = opId;
+  return h;
+}
+
+async function openCameraScanner(targetInputId, autoSearch = false) {
+  cameraTargetInputId = targetInputId;
+  cameraAutoSearch = autoSearch;
+  const modal = document.getElementById("cameraModal");
+  const video = document.getElementById("cameraFeed");
+  const statusEl = document.getElementById("cameraStatus");
+  modal.style.display = "block";
+  modal.scrollIntoView({ behavior: "smooth" });
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    statusEl.textContent = "Camera API not available in this browser. Tap 'Capture / Demo Scan' below to scan P0001.";
+    return;
+  }
+
+  try {
+    cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    video.srcObject = cameraStream;
+    statusEl.textContent = "Camera live. Hold a QR code in front of the lens, or tap 'Capture / Demo Scan'.";
+
+    if ("BarcodeDetector" in window) {
+      const detector = new BarcodeDetector({ formats: ["qr_code"] });
+      const scanLoop = async () => {
+        if (!cameraStream) return;
+        try {
+          const codes = await detector.detect(video);
+          if (codes && codes.length > 0) {
+            const raw = codes[0].rawValue.replace(/^QR:/i, "").trim();
+            applyScannedValue(raw);
+            return;
+          }
+        } catch (err) {}
+        requestAnimationFrame(scanLoop);
+      };
+      requestAnimationFrame(scanLoop);
+    }
+  } catch (err) {
+    statusEl.textContent = "Camera permission blocked or unavailable (" + err.message + "). Tap 'Capture / Demo Scan' below to test with P0001.";
+  }
+}
+
+function applyScannedValue(val) {
+  if (cameraTargetInputId) {
+    const inp = document.getElementById(cameraTargetInputId);
+    if (inp) inp.value = val;
+  }
+  closeCameraScanner();
+  if (cameraTargetInputId === "citParcelInput") citizenTrack();
+  if (cameraAutoSearch) searchDashboardParcels();
+}
+
+function simulateQrScanSuccess() {
+  applyScannedValue("P0001");
+}
+
+function closeCameraScanner() {
+  if (cameraStream) {
+    cameraStream.getTracks().forEach(t => t.stop());
+    cameraStream = null;
+  }
+  document.getElementById("cameraModal").style.display = "none";
+}
+
+async function citizenTrack() {
+  const pid = document.getElementById("citParcelInput").value.trim().toUpperCase();
+  if (!pid) return;
+  const box = document.getElementById("citTrackResult");
+  const res = await fetch(`/api/v1/parcels/${encodeURIComponent(pid)}`, {
+    headers: { "X-Role": "Customer", "X-User-Id": "CITIZEN" }
+  });
+  if (!res.ok) {
+    box.innerHTML = `<div class="badge b-red">Parcel ${pid} not found.</div>`;
+    return;
+  }
+  const data = await res.json();
+  const p = data.parcel || {};
+  const calc = data.calculation || {};
+  const slaState = p.sla ? p.sla.sla_state : "Unknown";
+  const bCls = slaState.includes("Serious") ? "b-red" : (slaState.includes("Minor") ? "b-amber" : "b-green");
+  const evList = (data.events || []).map(e => `<li><strong>${e.status}</strong> — ${e.district} (${e.occurred_at})</li>`).join("");
+  const dist = calcRouteDistanceMiles(p.origin_district, p.destination_district);
+  const distText = dist ? `${dist.miles} mi (${dist.km} km)` : "Route distance N/A";
+  const chargeText = formatMwk(p.charge_mwk ?? calc.charge_mwk);
+  const tariffText = calc.expected_charge_mwk != null ? formatMwk(calc.expected_charge_mwk) : "Standard Tariff";
+
+  box.innerHTML = `
+    <div style="background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:14px;">
+      <div class="bar" style="justify-content:space-between;">
+        <div><strong style="font-size:1.1rem; color:var(--accent);">${p.parcel_id}</strong> (${p.service_type})</div>
+        <span class="badge ${bCls}">${slaState}</span>
+      </div>
+      <p style="margin:6px 0;"><strong>Route:</strong> ${p.origin_district} &rarr; ${p.destination_district} (${distText}) | <strong>Status:</strong> ${p.current_status}</p>
+      <p style="margin:6px 0;"><strong>Fee Paid (PayChangu / POS):</strong> <span class="price-pill">${chargeText}</span> | <strong>Approved Tariff:</strong> ${tariffText}</p>
+      <p style="margin:6px 0; font-size:0.85rem; color:var(--muted);">Promised Delivery: ${p.promised_at}</p>
+      <ul style="margin:8px 0 0; padding-left:18px; font-size:0.86rem;">${evList}</ul>
+    </div>
+  `;
+}
+
+async function sendCitizenChat() {
+  const payload = {
+    language: currentLang,
+    parcel_id: document.getElementById("chatParcel").value.trim(),
+    verification_token: document.getElementById("chatToken").value.trim(),
+    message: document.getElementById("chatMsg").value.trim()
+  };
+  const res = await fetch("/api/v1/connect/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json();
+  const cls = data.verified ? "b-green" : "b-amber";
+  document.getElementById("chatReplyBox").innerHTML = `
+    <div style="background:#0f172a; border:1px solid var(--border); border-radius:8px; padding:12px;">
+      <span class="badge ${cls}">${data.verified ? "Verified" : "Verification Needed"}</span>
+      <p style="margin:8px 0 0;">${data.reply}</p>
+    </div>
+  `;
+}
+
+async function submitCitizenComplaint() {
+  const payload = {
+    operator_id: document.getElementById("cmpOp").value,
+    parcel_id: document.getElementById("cmpPid").value.trim() || null,
+    category: document.getElementById("cmpCat").value,
+    description: document.getElementById("cmpDesc").value.trim() || "Reported via Citizen Portal"
+  };
+  const res = await fetch("/api/v1/connect/complaints", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  const out = document.getElementById("cmpOut");
+  out.style.display = "block";
+  out.textContent = JSON.stringify(await res.json(), null, 2);
+}
+
+function switchDriverTab(tab) {
+  document.getElementById("drv-panel-scan").style.display = tab === "scan" ? "block" : "none";
+  document.getElementById("drv-panel-new").style.display = tab === "new" ? "block" : "none";
+  document.getElementById("drvTabScan").classList.toggle("active", tab === "scan");
+  document.getElementById("drvTabNew").classList.toggle("active", tab === "new");
+  if (tab === "new") updateRouteEstimate();
+}
+
+function updateRouteEstimate() {
+  const orig = document.getElementById("pOrigin")?.value;
+  const dest = document.getElementById("pDest")?.value;
+  const svc = document.getElementById("pService")?.value || "Standard";
+  const w = parseFloat(document.getElementById("pWeight")?.value || "1");
+  const banner = document.getElementById("routeEstimateBanner");
+  if (!banner || !orig || !dest) return;
+  const dist = calcRouteDistanceMiles(orig, dest);
+  const base = svc === "Express" ? 7500 : 5000;
+  const est = base + Math.max(0, w - 1) * 1000 + (dist ? Math.round(parseFloat(dist.miles) * 8) : 0);
+  banner.textContent = `Estimated Route: ${orig} → ${dest} (${dist ? dist.miles + " mi / " + dist.km + " km" : "N/A"}) | Indicative Tariff: ${formatMwk(est)} via PayChangu`;
+}
+
+async function submitDriverScan() {
+  const opId = document.getElementById("drvOp").value;
+  const payload = {
+    parcel_id: document.getElementById("drvParcelId").value.trim().toUpperCase(),
+    operator_id: opId,
+    status: document.getElementById("drvStatus").value,
+    district: document.getElementById("drvDistrict").value,
+    collector_name: document.getElementById("drvCollector").value.trim() || null,
+    driver_gps_consented: document.getElementById("drvGps").checked,
+    latitude: lastGpsCoords.lat,
+    longitude: lastGpsCoords.lng,
+    vehicle_ble_hash: "BLE-VEH-MW-4092",
+    verification_ref: document.getElementById("drvProof").value.trim()
+  };
+  const res = await fetch("/api/v1/parcels/events", {
+    method: "POST",
+    headers: macraHeaders(opId),
+    body: JSON.stringify(payload)
+  });
+  document.getElementById("drvScanOut").textContent = JSON.stringify(await res.json(), null, 2);
+}
+
+function updateQueueBadge() {
+  const q = JSON.parse(localStorage.getItem(OFFLINE_KEY) || "[]");
+  document.getElementById("offlineQueueBadge").textContent = `Queue: ${q.length}`;
+}
+
+async function submitParcel() {
+  const opId = document.getElementById("pOperator").value;
+  const gateway = document.getElementById("pPaymentGateway")?.value || "PAYCHANGU_AIRTEL_TNM";
+  const payload = {
+    operator_id: opId,
+    service_type: document.getElementById("pService").value,
+    origin_district: document.getElementById("pOrigin").value,
+    destination_district: document.getElementById("pDest").value,
+    actual_weight_kg: parseFloat(document.getElementById("pWeight").value),
+    charge_mwk: parseFloat(document.getElementById("pCharge").value),
+    sender_name: document.getElementById("pSender").value,
+    sender_phone: "TEST-PHONE-LIVE-S",
+    receiver_name: document.getElementById("pReceiver").value,
+    receiver_phone: "TEST-PHONE-LIVE-R",
+    sender_consent: document.getElementById("pConsent").checked,
+    receiver_consent: document.getElementById("pConsent").checked,
+    captured_offline: document.getElementById("offlineToggle").checked,
+    driver_gps_consented: true,
+    device_tier: document.getElementById("pDeviceTier").value,
+    verification_method: document.getElementById("pDeviceTier").value,
+    payment_gateway: gateway,
+    payment_ref: "PCH-MW-" + Math.floor(100000 + Math.random() * 900000)
+  };
+
+  if (document.getElementById("offlineToggle").checked) {
+    const q = JSON.parse(localStorage.getItem(OFFLINE_KEY) || "[]");
+    q.push(payload);
+    localStorage.setItem(OFFLINE_KEY, JSON.stringify(q));
+    updateQueueBadge();
+    document.getElementById("l1Result").textContent =
+      "Saved locally on device (Offline Queue):\n" + JSON.stringify(payload, null, 2);
+    return;
+  }
+
+  const res = await fetch("/api/v1/parcels", {
+    method: "POST",
+    headers: macraHeaders(opId),
+    body: JSON.stringify(payload)
+  });
+  document.getElementById("l1Result").textContent = JSON.stringify(await res.json(), null, 2);
+}
+
+async function syncOfflineQueue() {
+  const q = JSON.parse(localStorage.getItem(OFFLINE_KEY) || "[]");
+  if (!q.length) return;
+  const results = [];
+  for (const item of q) {
+    const res = await fetch("/api/v1/parcels", {
+      method: "POST",
+      headers: macraHeaders(item.operator_id),
+      body: JSON.stringify(item)
+    });
+    results.push(await res.json());
+  }
+  localStorage.removeItem(OFFLINE_KEY);
+  updateQueueBadge();
+  document.getElementById("l1Result").textContent =
+    "Synced offline parcels:\n" + JSON.stringify(results, null, 2);
+}
+
+async function loadOperatorView() {
+  const opId = document.getElementById("opTenantSelect").value;
+  const res = await fetch("/api/v1/response/dashboard", { headers: macraHeaders(opId) });
+  const data = await res.json();
+  const k = data.kpis;
+  document.getElementById("opKpiGrid").innerHTML = `
+    <div class="card"><div class="kpi-val">${k.total_parcels}</div><div class="kpi-lbl">Company Parcels</div></div>
+    <div class="card"><div class="kpi-val">${k.collected_parcels}</div><div class="kpi-lbl">Collected</div></div>
+    <div class="card"><div class="kpi-val" style="color:var(--amber)">${k.minor_delay_count}</div><div class="kpi-lbl">Minor Delays</div></div>
+    <div class="card"><div class="kpi-val" style="color:var(--red)">${k.serious_delay_count}</div><div class="kpi-lbl">Serious Delays</div></div>
+  `;
+  const pRes = await fetch("/api/v1/parcels?limit=15", { headers: macraHeaders(opId) });
+  const pData = await pRes.json();
+  document.getElementById("opParcelTableBody").innerHTML = (pData.parcels || []).map(p => {
+    const dist = calcRouteDistanceMiles(p.origin_district, p.destination_district);
+    return `
+      <tr>
+        <td><strong>${p.parcel_id}</strong></td>
+        <td>${p.origin_district} &rarr; ${p.destination_district}${dist ? ` (${dist.miles} mi)` : ""}</td>
+        <td><span class="price-pill">${formatMwk(p.charge_mwk)}</span></td>
+        <td>${p.current_status}</td>
+        <td>${p.sla ? p.sla.sla_state : ""}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+async function runBridgeIngest() {
+  const fmt = document.getElementById("bridgeFormat").value;
+  const key = document.getElementById("bridgeApiKey").value;
+  const payload = JSON.parse(document.getElementById("bridgePayload").value);
+  const res = await fetch(`/api/v1/bridge/ingest?format_type=${fmt}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Api-Key": key },
+    body: JSON.stringify(payload)
+  });
+  document.getElementById("bridgeOut").textContent = JSON.stringify(await res.json(), null, 2);
+  loadOperatorView();
+}
+
+async function loadMacraDashboard() {
+  const opFilter = document.getElementById("macraOpFilter").value;
+  const url = "/api/v1/response/dashboard" + (opFilter ? `?operator_id=${opFilter}` : "");
+  const res = await fetch(url, { headers: macraHeaders() });
+  const data = await res.json();
+  const k = data.kpis;
+  document.getElementById("kpiGrid").innerHTML = `
+    <div class="card"><div class="kpi-val">${k.total_parcels}</div><div class="kpi-lbl">Total Consignments</div></div>
+    <div class="card"><div class="kpi-val">${k.collected_parcels}</div><div class="kpi-lbl">Collected</div></div>
+    <div class="card"><div class="kpi-val" style="color:var(--amber)">${k.minor_delay_count}</div><div class="kpi-lbl">Minor Delays (AI Trace)</div></div>
+    <div class="card"><div class="kpi-val" style="color:var(--red)">${k.serious_delay_count}</div><div class="kpi-lbl">Serious Delays</div></div>
+    <div class="card"><div class="kpi-val">${k.tariff_exceptions}</div><div class="kpi-lbl">Tariff Exceptions</div></div>
+    <div class="card"><div class="kpi-val" style="color:var(--green)">${data.audit_integrity.valid ? "VALID" : "TAMPERED"}</div><div class="kpi-lbl">Audit Chain</div></div>
+  `;
+
+  document.getElementById("riskTableBody").innerHTML = (data.risk_scores || []).map(r => {
+    const b = r.risk_band === "High" ? "b-red" : (r.risk_band === "Medium" ? "b-amber" : "b-green");
+    const bd = r.breakdown;
+    return `<tr>
+      <td><strong>${r.operator_id}</strong></td>
+      <td>${r.total_score}/100</td>
+      <td><span class="badge ${b}">${r.risk_band}</span></td>
+      <td>${bd.licence_points}/${bd.fee_points}/${bd.delay_points}/${bd.tariff_points}/${bd.complaint_points}</td>
+      <td>${r.reasons.join(" ")} ${r.data_quality_warnings.join(" ")}</td>
+    </tr>`;
+  }).join("");
+
+  document.getElementById("traceTableBody").innerHTML = (data.traces || []).map(t => `
+    <tr>
+      <td>${t.trace_id}</td>
+      <td><strong>${t.parcel_id}</strong></td>
+      <td>${t.initiator}</td>
+      <td>${t.status}</td>
+      <td>${t.status === "Open" ? `<button class="secondary" onclick="overrideTrace('${t.trace_id}')">Override</button>` : "Closed"}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("alertTableBody").innerHTML = (data.alerts || []).slice(0, 8).map(a => `
+    <tr>
+      <td>${a.alert_id}</td>
+      <td>${a.operator_id}</td>
+      <td>${a.alert_type}</td>
+      <td>${a.severity}</td>
+      <td>${a.status}</td>
+      <td>${a.status === "Open" ? `<button class="secondary" onclick="ackAlert('${a.alert_id}')">Acknowledge</button>` : "Acked"}</td>
+    </tr>
+  `).join("");
+
+  await searchDashboardParcels();
+}
+
+async function searchDashboardParcels() {
+  const q = document.getElementById("dashParcelSearch").value.trim();
+  const opFilter = document.getElementById("macraOpFilter").value;
+  let url = "/api/v1/parcels?limit=25";
+  if (opFilter) url += `&operator_id=${encodeURIComponent(opFilter)}`;
+  if (q) url += `&search=${encodeURIComponent(q)}`;
+
+  const res = await fetch(url, { headers: macraHeaders() });
+  const data = await res.json();
+  const tbody = document.getElementById("dashParcelTableBody");
+  if (!data.parcels || !data.parcels.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">No parcels found matching "${q}".</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = data.parcels.map(p => {
+    const state = p.sla ? p.sla.sla_state : "Unknown";
+    const badgeCls = state.includes("Serious") ? "b-red" : (state.includes("Minor") || state === "At risk" ? "b-amber" : "b-green");
+    const dist = calcRouteDistanceMiles(p.origin_district, p.destination_district);
+    return `<tr>
+      <td><strong>${p.parcel_id}</strong></td>
+      <td>${p.operator_id}</td>
+      <td>${p.origin_district} &rarr; ${p.destination_district}${dist ? `<br><span class="sub">${dist.miles} mi (${dist.km} km)</span>` : ""}</td>
+      <td>${p.service_type}</td>
+      <td>${p.current_status}<br><span class="price-pill">${formatMwk(p.charge_mwk)}</span></td>
+      <td><span class="badge ${badgeCls}">${state}</span></td>
+      <td class="bar">
+        <button class="secondary" onclick="inspectParcelOnDashboard('${p.parcel_id}')">Inspect</button>
+        <button class="secondary" onclick="quickExportEvidence('${p.parcel_id}')">Evidence</button>
+      </td>
+    </tr>`;
+  }).join("");
+}
+
+async function inspectParcelOnDashboard(pid) {
+  const res = await fetch(`/api/v1/parcels/${pid}`, { headers: macraHeaders() });
+  const data = await res.json();
+  document.getElementById("dashDetailTitle").textContent = `Parcel ${pid} — Custody Timeline & SLA`;
+  document.getElementById("dashParcelDetailBox").style.display = "block";
+  document.getElementById("dashParcelDetailOut").textContent = JSON.stringify(data, null, 2);
+}
+
+async function quickExportEvidence(pid) {
+  document.getElementById("evParcelId").value = pid;
+  await exportEvidence();
+}
+
+async function overrideTrace(id) {
+  await fetch(`/api/v1/response/traces/${id}/override?reason=Officer+verified+transit+progress`, {
+    method: "POST",
+    headers: macraHeaders()
+  });
+  loadMacraDashboard();
+}
+
+async function ackAlert(id) {
+  await fetch(`/api/v1/response/alerts/${id}/acknowledge`, {
+    method: "POST",
+    headers: macraHeaders()
+  });
+  loadMacraDashboard();
+}
+
+async function exportEvidence() {
+  const pid = document.getElementById("evParcelId").value.trim();
+  if (!pid) return;
+  const res = await fetch(`/api/v1/response/evidence/${pid}`, { headers: macraHeaders() });
+  const data = await res.json();
+  const out = document.getElementById("evidenceOut");
+  out.style.display = "block";
+  out.textContent = JSON.stringify(data, null, 2);
+}
+
+async function syncLicences(simOutage) {
+  const res = await fetch(`/api/v1/bridge/licensing/sync?simulate_outage=${simOutage}`, {
+    method: "POST",
+    headers: macraHeaders()
+  });
+  document.getElementById("macraExtraTitle").textContent = "MACRA Licensing Registry Sync";
+  document.getElementById("macraExtraBox").style.display = "block";
+  document.getElementById("macraExtraOut").textContent = JSON.stringify(await res.json(), null, 2);
+  loadMacraDashboard();
+}
+
+async function loadAuditChain() {
+  const res = await fetch("/api/v1/response/audit-chain", { headers: macraHeaders() });
+  document.getElementById("macraExtraTitle").textContent = "SHA-256 Tamper-Evident Audit Chain";
+  document.getElementById("macraExtraBox").style.display = "block";
+  document.getElementById("macraExtraOut").textContent = JSON.stringify(await res.json(), null, 2);
+}
+
+async function initApp() {
+  try {
+    const res = await fetch("/api/v1/meta");
+    const data = await res.json();
+    ["pOrigin", "pDest", "drvDistrict"].forEach((selId, idx) => {
+      const sel = document.getElementById(selId);
+      if (!sel) return;
+      sel.innerHTML = data.districts.map(d => `<option value="${d}">${d}</option>`).join("");
+      sel.selectedIndex = idx === 1 ? 17 : 1;
+    });
+  } catch (e) {}
+  updateQueueBadge();
+  updateRouteEstimate();
+}
+
+window.addEventListener("DOMContentLoaded", initApp);
+</script>
+</body>
+</html>

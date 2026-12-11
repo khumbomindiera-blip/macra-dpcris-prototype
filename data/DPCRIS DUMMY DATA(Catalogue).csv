@@ -1,0 +1,42 @@
+sheet,records,primary_key,layers,description
+Operators,6.00,operator_id,2 3,Fictional operators only. No live addresses or phone numbers.
+Branches,12.00,branch_id,1 2 3,Synthetic operational locations.
+Users,14.00,user_id,1 2 5,"No passwords, real credentials or API secrets are included."
+Licences,6.00,licence_id,2 3,Snapshots only. Unverified data does not establish unlicensed operation.
+Renewals,3.00,renewal_id,2 3,Applications and decisions remain authoritative in the mock licensing system.
+Rules,6.00,rule_id,2 5,"Illustrative test settings only. Not approved MACRA rates, tariffs or standards."
+Tariffs,24.00,tariff_id,2 3,Fictional flat charge per parcel for 0 < chargeable weight <= 5 kg. No real tariff approval implied.
+Service_Standards,2.00,standard_id,2,Illustrative time targets from registration to final collection.
+Contacts,720.00,contact_id,1 2 4,Fictional identity tokens and reserved .invalid emails. Never send messages to real services.
+Consents,720.00,consent_id,1 2 4,Consent withdrawal is evaluated against the message time.
+Parcels,360.00,parcel_id,1 2 3 4 5,One row per consignment. Charges exclude taxes and optional surcharges for this test pack.
+Parcel_Events,"1,784.00",event_id,1 2 3,One row per immutable custody event. Received time may follow occurrence for offline capture.
+Notifications,"1,437.00",notification_id,2 3 4 5,Suppressed notifications have zero attempts. Regulatory notices do not use consumer marketing consent.
+Delivery_Attempts,"1,455.00",attempt_id,3 5,Mock delivery logs only. Includes timeout and recovery.
+Traces,3.00,trace_id,2 3 5,AI traces and officer investigations are logged separately from enforcement decisions.
+Fee_Assessments,18.00,assessment_id,2 3,2% is a fictional test rate. Authoritative fee values come from mock licensing assessments.
+Fee_Payments,15.00,payment_id,2 3,Synthetic receipts. No real bank or mobile-money details.
+Fee_Reconciliation,18.00,assessment_id,2 5,Calculated totals link assessments to payments.
+Revenue_Declarations,18.00,declaration_id,2 3,One return per operator per month. Operator B intentionally underdeclares one parcel and MWK 5000 each month.
+Revenue_Reconciliation,18.00,declaration_id,2 5,Period totals from synthetic parcel records. Signed variances distinguish reporting and tariff differences.
+Complaints,48.00,complaint_id,2 3 4 5,"Includes a non-parcel complaint. Evidence references are tokens, not actual attachments."
+Complaint_History,128.00,history_id,2 3 4 5,"Operator replies arrive through agreed messaging, not a separate operator interface."
+Satisfaction,103.00,survey_id,2 4 5,Delivery and complaint-resolution ratings are separate. One response per contact and service episode.
+Claims,8.00,claim_id,2 5,Supplementary compensation records from the supplied workbook structure.
+Alerts,11.00,alert_id,2 5,Seeded workflow alerts for testing; do not represent real enforcement cases.
+Exceptions,38.00,exception_id,2 5,Parcel-level tariff differences; revenue reporting differences are on Revenue_Reconciliation.
+Risk_Scores,6.00,risk_id,2 5,Illustrative indicator points. Stale licensing data is explicit and never proves an offence.
+Corrective_Actions,6.00,action_id,2 3 5,Before and after on-time rates use collected parcels only; improvement is not automatically equivalent to closure.
+Integration_Jobs,7.00,job_id,3,Synthetic API/CSV and licensing feed telemetry; credentials are not included.
+Operator_Format_A,10.00,source_row_id,3,Existing-operator mock API payload A. Maps to Parcels using consignment_no.
+Operator_Format_B,10.00,source_row_id,3,"Existing-operator mock payload B: divide mass_grams by 1000; EXP maps to Express, STD to Standard."
+Rejected_Inputs,5.00,input_id,2 3,Deliberately invalid inputs are isolated from valid business tables.
+Audit_Log,6.00,audit_id,2 5,Audit rows demonstrate logged actions; spreadsheet files do not implement tamper-proof storage.
+Access_Tests,3.00,test_id,2 4 5,"Expected access tests, not proof of implemented security."
+Obligations,6.00,obligation_id,2 5,Supplementary sample obligations only. Not actual licence conditions.
+Ecommerce_Orders,20.00,order_id,2 3,Goods value is separate from courier revenue and is excluded from tariff reconciliation.
+Parcel_Calculations,360.00,parcel_id,2 5,Snapshot as of 17 November 2026 10:00 CAT. Closed and returned items are not classified as currently delayed.
+KPI_By_Operator,6.00,operator_id,5,On-time rate = on-time collected / collected. Satisfaction mean combines response types only in this overview; types remain separate in Satisfaction.
+ReadMe,16.00,topic,All,Usage notes and source limitations.
+Module_Map,8.00,module,All,Module coverage and relevant requirements.
+Test_Scenarios,17.00,scenario_id,All,Intentional conditions used for acceptance demonstrations.
