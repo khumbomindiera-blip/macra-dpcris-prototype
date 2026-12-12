@@ -3,674 +3,680 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MACRA DPCRIS — Malawi Postal &amp; Courier Platform</title>
+  <title>MACRA DPCRIS — Malawi Postal &amp; Courier Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#0B3B60',
+            'on-primary': '#FFFFFF',
+            'primary-hover': '#082D4A',
+            'primary-container': '#E9F1FF',
+            'on-primary-container': '#0B3B60',
+            'secondary': '#334155',
+            'on-secondary': '#FFFFFF',
+            'secondary-container': '#F1F5F9',
+            'on-secondary-container': '#0F172A',
+            'surface': '#F8FAFC',
+            'on-surface': '#0F172A',
+            'on-surface-variant': '#475569',
+            'surface-container-lowest': '#FFFFFF',
+            'surface-container-low': '#F1F5F9',
+            'surface-container': '#E2E8F0',
+            'outline': '#64748B',
+            'outline-variant': '#E2E8F0',
+            'success': '#0D9488',
+            'on-success': '#032121',
+            'success-container': '#ECFDF5',
+            'on-success-container': '#065F46',
+            'warning': '#D97706',
+            'on-warning': '#0F172A',
+            'warning-container': '#FFFBEB',
+            'on-warning-container': '#92400E',
+            'error': '#DC2626',
+            'on-error': '#FFFFFF',
+            'error-container': '#FEF2F2',
+            'on-error-container': '#991B1B',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #0b1220;
-      --panel: #131c31;
-      --panel-soft: #0f172a;
-      --border: #24324d;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --green: #22c55e;
-      --amber: #f59e0b;
-      --red: #ef4444;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    header {
-      background: var(--panel-soft);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    .brand-wrap { display: flex; align-items: center; gap: 10px; }
-    .logo-badge {
-      background: var(--accent);
-      color: #06121e;
-      font-weight: 800;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-    }
-    .brand { font-weight: 700; font-size: 1.05rem; color: #fff; }
-    .sub { font-size: 0.78rem; color: var(--muted); }
-    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
-    select, input, textarea {
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-    input, select, textarea { width: 100%; }
-    .top-actions select { width: auto; padding: 7px 10px; font-size: 0.85rem; }
-
-    main { max-width: 1180px; margin: 20px auto; padding: 0 16px 50px; }
     .view { display: none; }
     .view.active { display: block; }
-
-    .hero { text-align: center; max-width: 720px; margin: 18px auto 26px; }
-    .hero h1 { font-size: 1.75rem; margin-bottom: 8px; color: #fff; }
-    .hero p { color: var(--muted); font-size: 1rem; margin: 0; }
-
-    .role-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-top: 18px;
-    }
-    .role-card {
-      background: var(--panel);
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 22px 18px;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .role-card:hover { transform: translateY(-3px); border-color: var(--accent); }
-    .role-icon { font-size: 2.1rem; margin-bottom: 10px; }
-    .role-title { font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 6px; }
-    .role-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
-    .role-cta {
+    .price-pill {
       display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      font-weight: 700;
-      padding: 8px 12px;
-      border-radius: 8px;
-      text-align: center;
-      font-size: 0.88rem;
-    }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-    .card h2, .card h3 { margin-top: 0; color: #fff; }
-    .row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-    }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .kpi-val { font-size: 1.7rem; font-weight: 800; color: var(--accent); }
-    .kpi-lbl { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; }
-
-    label { display: block; font-size: 0.84rem; color: var(--muted); margin: 8px 0 4px; font-weight: 600; }
-    button.primary {
-      background: var(--accent);
-      color: #06121e;
-      border: none;
-      padding: 11px 18px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-    button.primary:hover { filter: brightness(1.08); }
-    button.secondary {
-      background: #1e293b;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 9px 14px;
-      border-radius: 8px;
+      background: #E9F1FF;
+      color: #0B3B60;
+      border: 1px solid #BFDBFE;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
       font-weight: 600;
-      cursor: pointer;
     }
-    button.secondary:hover { border-color: var(--accent); }
-    button.danger {
-      background: rgba(239, 68, 68, 0.2);
-      color: var(--red);
-      border: 1px solid var(--red);
-      padding: 9px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .bar input { flex: 1; min-width: 210px; }
-
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { color: var(--muted); font-weight: 600; }
-
     .badge {
       display: inline-block;
       padding: 3px 9px;
-      border-radius: 999px;
+      border-radius: 9999px;
       font-size: 0.75rem;
-      font-weight: 700;
+      font-weight: 600;
     }
-    .b-green { background: rgba(34, 197, 94, 0.2); color: var(--green); }
-    .b-amber { background: rgba(245, 158, 11, 0.2); color: var(--amber); }
-    .b-red { background: rgba(239, 68, 68, 0.2); color: var(--red); }
-
-    .price-pill {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
+    .b-green { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+    .b-amber { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
+    .b-red { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
     pre {
-      background: #070d19;
-      border: 1px solid var(--border);
+      background: #0F172A;
+      color: #E2E8F0;
+      border: 1px solid #334155;
       padding: 12px;
       border-radius: 8px;
       overflow-x: auto;
-      font-size: 0.82rem;
-      color: #a5f3fc;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
       white-space: pre-wrap;
     }
-
-    .scanner-box {
-      background: #070d19;
-      border: 2px dashed var(--accent);
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-      margin-top: 12px;
-      display: none;
-    }
-    video#cameraFeed {
-      width: 100%;
-      max-width: 420px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #000;
-    }
-    .sub-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .sub-tabs button.active { background: var(--accent); color: #06121e; border-color: var(--accent); }
-
-    .role-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 40;
-      padding: 16px;
-    }
-    .role-modal {
-      background: var(--panel);
-      border: 1px solid var(--accent);
-      border-radius: 14px;
-      max-width: 480px;
-      width: 100%;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+    th { color: #475569; font-weight: 600; background: #F8FAFC; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .sub-tabs button.active { background: #0B3B60; color: #FFFFFF; border-color: #0B3B60; }
   </style>
 </head>
-<body>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
 
-<header>
-  <div class="brand-wrap" style="cursor:pointer;" onclick="goHome()">
-    <div class="logo-badge">DPCRIS v2</div>
-    <div>
-      <div class="brand" data-i18n="app_title">MACRA Parcel &amp; Courier Portal</div>
-      <div class="sub" data-i18n="app_subtitle">Malawi Communications Regulatory Authority | Proposal Prototype</div>
-    </div>
-  </div>
-  <div class="top-actions">
-    <button class="secondary" onclick="goHome()" data-i18n="btn_switch_role">Switch Role</button>
-    <select id="langSelect" onchange="setLanguage(this.value)" aria-label="Language">
-      <option value="en">Language: English</option>
-      <option value="ny">Chiyankhulo: Chichewa</option>
-      <option value="tum">Chiyowoyero: Tumbuka</option>
-    </select>
-  </div>
-</header>
-
-<main>
-  <!-- STEP 0: WHO ARE YOU? -->
-  <section id="view-home" class="view active">
-    <div class="hero">
-      <h1 data-i18n="who_title">Welcome to DPCRIS Malawi — Who are you?</h1>
-      <p data-i18n="who_sub">Choose your role below to open a simple screen built for your task on phone or computer.</p>
-    </div>
-
-    <div class="role-grid">
-      <div class="role-card" onclick="selectPersona('citizen')">
-        <div>
-          <div class="role-icon">&#128230;</div>
-          <div class="role-title" data-i18n="role_citizen_title">Sender or Receiver (Citizen)</div>
-          <div class="role-desc" data-i18n="role_citizen_desc">Track your parcel, see MWK fee &amp; route distance, scan QR code, ask the AI helper, or report a problem.</div>
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+        <div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"></path>
+            <path d="M12 22V12"></path>
+            <path d="M21 7l-9 5-9-5"></path>
+            <circle cx="12" cy="12" r="2" fill="currentColor"></circle>
+          </svg>
         </div>
-        <div class="role-cta" data-i18n="role_citizen_btn">Open Citizen Tracking &rarr;</div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold text-base text-on-surface leading-tight" data-i18n="app_title">MACRA Parcel &amp; Courier Portal</span>
+            <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-primary-container text-on-primary-container">DPCRIS v2</span>
+          </div>
+          <span class="text-xs text-on-surface-variant" data-i18n="app_subtitle">Malawi Communications Regulatory Authority | Proposal Prototype</span>
+        </div>
       </div>
 
-      <div class="role-card" onclick="selectPersona('driver')">
-        <div>
-          <div class="role-icon">&#128666;</div>
-          <div class="role-title" data-i18n="role_driver_title">Courier Agent or Driver</div>
-          <div class="role-desc" data-i18n="role_driver_desc">Register a parcel (offline-ready) with PayChangu MWK payment, open camera to scan QR codes, and confirm handover.</div>
-        </div>
-        <div class="role-cta" data-i18n="role_driver_btn">Open Field &amp; Driver App &rarr;</div>
-      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="goHome()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low text-sm font-semibold transition-colors">
+          <svg class="w-4 h-4 text-on-surface-variant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 3h5v5"></path><path d="M8 3H3v5"></path><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"></path><path d="m15 9 6-6"></path>
+          </svg>
+          <span data-i18n="btn_switch_role">Switch Role</span>
+        </button>
 
-      <div class="role-card" onclick="selectPersona('operator')">
-        <div>
-          <div class="role-icon">&#127970;</div>
-          <div class="role-title" data-i18n="role_op_title">Courier Company (Operator)</div>
-          <div class="role-desc" data-i18n="role_op_desc">View your company's parcels, upload manifest feeds (Format A/B), and monitor delivery SLAs.</div>
-        </div>
-        <div class="role-cta" data-i18n="role_op_btn">Open Operator Portal &rarr;</div>
-      </div>
-
-      <div class="role-card" onclick="selectPersona('macra')">
-        <div>
-          <div class="role-icon">&#128737;&#65039;</div>
-          <div class="role-title" data-i18n="role_macra_title">MACRA Regulator / Officer</div>
-          <div class="role-desc" data-i18n="role_macra_desc">Search any parcel across Malawi, check MWK charges &amp; route miles, inspect risk scores, and export audit evidence.</div>
-        </div>
-        <div class="role-cta" data-i18n="role_macra_btn">Open MACRA Command Centre &rarr;</div>
+        <select id="langSelect" onchange="setLanguage(this.value)" aria-label="Language" class="rounded-lg border-outline-variant bg-surface-container-low text-on-surface text-sm font-semibold py-1.5 pl-3 pr-8 focus:border-primary focus:ring-primary">
+          <option value="en">EN — English</option>
+          <option value="ny">NY — Chichewa</option>
+          <option value="tum">TUM — Tumbuka</option>
+        </select>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- VIEW 1: CITIZEN -->
-  <section id="view-citizen" class="view">
-    <div class="card">
-      <h2 data-i18n="cit_track_heading">Track Your Parcel</h2>
-      <p class="sub" data-i18n="cit_track_sub">Enter your Parcel ID (e.g. P0001) or tap Scan QR with your phone camera.</p>
-      <div class="bar">
-        <input id="citParcelInput" value="P0001" placeholder="P0001" onkeydown="if(event.key==='Enter') citizenTrack()" />
-        <button class="primary" onclick="citizenTrack()" data-i18n="btn_track">Track Parcel</button>
-        <button class="secondary" onclick="openCameraScanner('citParcelInput')" data-i18n="btn_scan_qr">&#128247; Scan QR Camera</button>
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- STEP 0: WHO ARE YOU? -->
+    <section id="view-home" class="view active">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container text-on-primary-container text-xs font-semibold mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+          <span>National Postal &amp; Courier Registry</span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-on-surface mb-2" data-i18n="who_title">
+          Welcome to DPCRIS Malawi — Who are you?
+        </h1>
+        <p class="text-base text-on-surface-variant" data-i18n="who_sub">
+          Choose your role below to open a task-focused workspace on desktop or mobile.
+        </p>
       </div>
-      <div id="citTrackResult" style="margin-top:14px;"></div>
-    </div>
 
-    <div class="row">
-      <div class="card">
-        <h3 data-i18n="cit_ai_heading">Ask DPCRIS AI Assistant (Verified)</h3>
-        <p class="sub" data-i18n="cit_ai_sub">Enter your Parcel ID and 4-digit OTP (demo OTP: 4182) to check status in your language.</p>
-        <div class="row">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        <!-- Role 1: Citizen -->
+        <article onclick="selectPersona('citizen')" class="cursor-pointer bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm hover:border-primary hover:shadow-md transition-all flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-4">
+            <div class="w-11 h-11 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+                <path d="m3.3 7 8.7 5 8.7-5"></path>
+                <path d="M12 22V12"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 class="font-display text-lg font-semibold text-on-surface mb-1" data-i18n="role_citizen_title">Sender or Receiver (Citizen)</h2>
+              <p class="text-sm text-on-surface-variant" data-i18n="role_citizen_desc">
+                Track your parcel, see MWK fee &amp; route distance, scan QR code, ask the AI helper, or report a problem.
+              </p>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-outline-variant">
+            <span class="w-full inline-flex items-center justify-between px-3.5 py-2 rounded-lg bg-primary-container text-on-primary-container text-sm font-semibold">
+              <span data-i18n="role_citizen_btn">Open Citizen Tracking</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </span>
+          </div>
+        </article>
+
+        <!-- Role 2: Driver / Agent -->
+        <article onclick="selectPersona('driver')" class="cursor-pointer bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm hover:border-primary hover:shadow-md transition-all flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-4">
+            <div class="w-11 h-11 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path>
+                <path d="M15 18H9"></path>
+                <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path>
+                <circle cx="17" cy="18" r="2"></circle>
+                <circle cx="7" cy="18" r="2"></circle>
+              </svg>
+            </div>
+            <div>
+              <h2 class="font-display text-lg font-semibold text-on-surface mb-1" data-i18n="role_driver_title">Courier Agent or Driver</h2>
+              <p class="text-sm text-on-surface-variant" data-i18n="role_driver_desc">
+                Register a parcel (offline-ready) with PayChangu MWK payment, open camera to scan QR codes, and confirm handover.
+              </p>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-outline-variant">
+            <span class="w-full inline-flex items-center justify-between px-3.5 py-2 rounded-lg bg-primary-container text-on-primary-container text-sm font-semibold">
+              <span data-i18n="role_driver_btn">Open Field &amp; Driver App</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </span>
+          </div>
+        </article>
+
+        <!-- Role 3: Operator -->
+        <article onclick="selectPersona('operator')" class="cursor-pointer bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm hover:border-primary hover:shadow-md transition-all flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-4">
+            <div class="w-11 h-11 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="16" height="20" x="4" y="2" rx="2" ry="2"></rect>
+                <path d="M9 22v-4h6v4"></path>
+                <path d="M8 6h.01"></path><path d="M16 6h.01"></path><path d="M12 6h.01"></path>
+                <path d="M12 10h.01"></path><path d="M12 14h.01"></path>
+                <path d="M16 10h.01"></path><path d="M16 14h.01"></path>
+                <path d="M8 10h.01"></path><path d="M8 14h.01"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 class="font-display text-lg font-semibold text-on-surface mb-1" data-i18n="role_op_title">Courier Company (Operator)</h2>
+              <p class="text-sm text-on-surface-variant" data-i18n="role_op_desc">
+                View your company's parcels, upload manifest feeds (Format A/B), and monitor delivery SLAs.
+              </p>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-outline-variant">
+            <span class="w-full inline-flex items-center justify-between px-3.5 py-2 rounded-lg bg-primary-container text-on-primary-container text-sm font-semibold">
+              <span data-i18n="role_op_btn">Open Operator Portal</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </span>
+          </div>
+        </article>
+
+        <!-- Role 4: MACRA -->
+        <article onclick="selectPersona('macra')" class="cursor-pointer bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm hover:border-primary hover:shadow-md transition-all flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-4">
+            <div class="w-11 h-11 rounded-lg bg-primary text-on-primary flex items-center justify-center" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 class="font-display text-lg font-semibold text-on-surface mb-1" data-i18n="role_macra_title">MACRA Regulator / Officer</h2>
+              <p class="text-sm text-on-surface-variant" data-i18n="role_macra_desc">
+                Search any parcel across Malawi, check MWK charges &amp; route miles, inspect risk scores, and export audit evidence.
+              </p>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-outline-variant">
+            <span class="w-full inline-flex items-center justify-between px-3.5 py-2 rounded-lg bg-primary text-on-primary text-sm font-semibold">
+              <span data-i18n="role_macra_btn">Open MACRA Command Centre</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </span>
+          </div>
+        </article>
+      </div>
+
+      <footer class="mt-10 pt-6 border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-on-surface-variant">
+        <span>Regulated under the Communications Act (Malawi) &bull; PayChangu MWK Settlement Enabled</span>
+        <span class="font-mono font-medium">SYSTEM STATUS: OPERATIONAL</span>
+      </footer>
+    </section>
+
+    <!-- VIEW 1: CITIZEN -->
+    <section id="view-citizen" class="view">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm mb-6">
+        <h2 class="font-display text-xl font-bold text-on-surface mb-1" data-i18n="cit_track_heading">Track Your Parcel</h2>
+        <p class="text-sm text-on-surface-variant mb-4" data-i18n="cit_track_sub">Enter your Parcel ID (e.g. P0001) or tap Scan QR with your phone camera.</p>
+        <div class="flex flex-wrap gap-3">
+          <input id="citParcelInput" value="P0001" placeholder="P0001" onkeydown="if(event.key==='Enter') citizenTrack()" class="flex-1 min-w-[200px] font-mono rounded-lg border-outline-variant bg-surface text-on-surface" />
+          <button type="button" onclick="citizenTrack()" class="px-4 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-sm font-semibold" data-i18n="btn_track">Track Parcel</button>
+          <button type="button" onclick="openCameraScanner('citParcelInput')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container text-sm font-semibold" data-i18n="btn_scan_qr">Scan QR Camera</button>
+        </div>
+        <div id="citTrackResult" class="mt-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+          <h3 class="font-display text-lg font-semibold text-on-surface mb-1" data-i18n="cit_ai_heading">Ask DPCRIS AI Assistant (Verified)</h3>
+          <p class="text-sm text-on-surface-variant mb-4" data-i18n="cit_ai_sub">Enter your Parcel ID and 4-digit OTP (demo OTP: 4182) to check status in your language.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+            <div>
+              <label class="block text-xs font-semibold text-on-surface-variant mb-1" data-i18n="lbl_parcel_id">Parcel ID</label>
+              <input id="chatParcel" value="P0001" class="w-full font-mono rounded-lg border-outline-variant bg-surface text-on-surface" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-on-surface-variant mb-1" data-i18n="lbl_otp">Phone Token / 4-Digit OTP</label>
+              <input id="chatToken" value="4182" class="w-full font-mono rounded-lg border-outline-variant bg-surface text-on-surface" />
+            </div>
+          </div>
+          <label class="block text-xs font-semibold text-on-surface-variant mb-1" data-i18n="lbl_question">Your Question</label>
+          <input id="chatMsg" value="Where is my parcel P0001 right now?" class="w-full rounded-lg border-outline-variant bg-surface text-on-surface mb-3" />
+          <button type="button" onclick="sendCitizenChat()" class="px-4 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-sm font-semibold" data-i18n="btn_ask_ai">Ask Assistant</button>
+          <div id="chatReplyBox" class="mt-3"></div>
+        </div>
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+          <h3 class="font-display text-lg font-semibold text-on-surface mb-3" data-i18n="cit_cmp_heading">Report a Delay or Issue</h3>
+          <label class="block text-xs font-semibold text-on-surface-variant mb-1" data-i18n="lbl_operator">Courier Operator</label>
+          <select id="cmpOp" class="w-full rounded-lg border-outline-variant bg-surface text-on-surface mb-3">
+            <option value="OP0001">OP0001 — Demo Operator A</option>
+            <option value="OP0002">OP0002 — Demo Operator B</option>
+            <option value="OP0003">OP0003 — Demo Operator C</option>
+          </select>
+          <label class="block text-xs font-semibold text-on-surface-variant mb-1" data-i18n="lbl_parcel_opt">Parcel ID (Optional)</label>
+          <input id="cmpPid" value="P0001" class="w-full font-mono rounded-lg border-outline-variant bg-surface text-on-surface mb-3" />
+          <label class="block text-xs font-semibold text-on-surface-variant mb-1" data-i18n="lbl_issue_type">Issue Category</label>
+          <select id="cmpCat" class="w-full rounded-lg border-outline-variant bg-surface text-on-surface mb-3">
+            <option value="Delayed delivery">Delayed delivery</option>
+            <option value="Overcharge">Overcharge above tariff</option>
+            <option value="Damaged or lost item">Damaged or lost item</option>
+            <option value="Poor service">Poor customer service</option>
+          </select>
+          <label class="block text-xs font-semibold text-on-surface-variant mb-1" data-i18n="lbl_details">Details</label>
+          <input id="cmpDesc" placeholder="Describe what happened..." class="w-full rounded-lg border-outline-variant bg-surface text-on-surface mb-3" />
+          <button type="button" onclick="submitCitizenComplaint()" class="px-4 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-sm font-semibold" data-i18n="btn_submit_cmp">Submit Complaint</button>
+          <pre id="cmpOut" style="display:none; margin-top:12px;"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: DRIVER & FIELD AGENT -->
+    <section id="view-driver" class="view">
+      <div class="sub-tabs flex flex-wrap gap-2 mb-4">
+        <button type="button" id="drvTabScan" onclick="switchDriverTab('scan')" class="active px-4 py-2 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant text-sm font-semibold" data-i18n="drv_tab_scan">1. Scan &amp; Update Parcel</button>
+        <button type="button" id="drvTabNew" onclick="switchDriverTab('new')" class="px-4 py-2 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant text-sm font-semibold" data-i18n="drv_tab_new">2. Register New Parcel (Offline-Ready)</button>
+      </div>
+
+      <div id="drv-panel-scan" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+        <h2 class="font-display text-xl font-bold text-on-surface mb-1" data-i18n="drv_scan_heading">Scan Parcel QR &amp; Update Custody</h2>
+        <p class="text-sm text-on-surface-variant mb-4" data-i18n="drv_scan_sub">Use your phone/PC camera to scan a parcel QR code, or type the Parcel ID below.</p>
+        <div class="flex flex-wrap gap-3 mb-4">
+          <input id="drvParcelId" value="P0001" placeholder="Scan or enter Parcel ID (e.g. P0001)" class="flex-1 min-w-[200px] font-mono rounded-lg border-outline-variant bg-surface text-on-surface" />
+          <button type="button" onclick="openCameraScanner('drvParcelId')" class="px-4 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-sm font-semibold" data-i18n="btn_open_cam">Open Camera Scanner</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
           <div>
-            <label data-i18n="lbl_parcel_id">Parcel ID</label>
-            <input id="chatParcel" value="P0001" />
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" data-i18n="lbl_operator">Courier Operator</label>
+            <select id="drvOp" class="w-full rounded-lg border-outline-variant bg-surface text-on-surface">
+              <option value="OP0001">OP0001 — Demo Operator A</option>
+              <option value="OP0002">OP0002 — Demo Operator B</option>
+              <option value="OP0003">OP0003 — Demo Operator C</option>
+            </select>
           </div>
           <div>
-            <label data-i18n="lbl_otp">Phone Token / 4-Digit OTP</label>
-            <input id="chatToken" value="4182" />
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" data-i18n="lbl_new_status">New Custody Event</label>
+            <select id="drvStatus" class="w-full rounded-lg border-outline-variant bg-surface text-on-surface">
+              <option value="Dispatched">Dispatched (Departed Origin)</option>
+              <option value="In transit">In Transit (Checkpoint Scan)</option>
+              <option value="Arrived at collection point">Arrived at Collection Point</option>
+              <option value="Collected">Collected / Delivered to Receiver</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" data-i18n="lbl_district">Current District</label>
+            <select id="drvDistrict" class="w-full rounded-lg border-outline-variant bg-surface text-on-surface"></select>
           </div>
         </div>
-        <label data-i18n="lbl_question">Your Question</label>
-        <input id="chatMsg" value="Where is my parcel P0001 right now?" />
-        <div style="margin-top:12px;">
-          <button class="primary" onclick="sendCitizenChat()" data-i18n="btn_ask_ai">Ask Assistant</button>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" data-i18n="lbl_collector">Receiver / Collector Name (if Collected)</label>
+            <input id="drvCollector" placeholder="e.g. Grace Phiri" class="w-full rounded-lg border-outline-variant bg-surface text-on-surface" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" data-i18n="lbl_handover_proof">Handover Proof (SMS OTP or National ID Ref)</label>
+            <input id="drvProof" value="OTP-4182" class="w-full rounded-lg border-outline-variant bg-surface text-on-surface" />
+          </div>
+          <div class="flex items-end pb-2">
+            <label class="inline-flex items-center gap-2 text-sm font-medium text-on-surface cursor-pointer">
+              <input type="checkbox" id="drvGps" checked class="rounded border-outline-variant text-primary focus:ring-primary" />
+              <span data-i18n="lbl_gps_consent">Share Driver GPS &amp; Vehicle Beacon</span>
+            </label>
+          </div>
         </div>
-        <div id="chatReplyBox" style="margin-top:12px;"></div>
+
+        <button type="button" onclick="submitDriverScan()" class="px-4 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-sm font-semibold" data-i18n="btn_save_scan">Save Scan &amp; Notify Customer</button>
+        <pre id="drvScanOut" class="mt-4">Ready to scan parcel...</pre>
       </div>
 
-      <div class="card">
-        <h3 data-i18n="cit_cmp_heading">Report a Delay or Issue</h3>
-        <label data-i18n="lbl_operator">Courier Operator</label>
-        <select id="cmpOp">
-          <option value="OP0001">OP0001 — Demo Operator A</option>
-          <option value="OP0002">OP0002 — Demo Operator B</option>
-          <option value="OP0003">OP0003 — Demo Operator C</option>
-        </select>
-        <label data-i18n="lbl_parcel_opt">Parcel ID (Optional)</label>
-        <input id="cmpPid" value="P0001" />
-        <label data-i18n="lbl_issue_type">Issue Category</label>
-        <select id="cmpCat">
-          <option value="Delayed delivery">Delayed delivery</option>
-          <option value="Overcharge">Overcharge above tariff</option>
-          <option value="Damaged or lost item">Damaged or lost item</option>
-          <option value="Poor service">Poor customer service</option>
-        </select>
-        <label data-i18n="lbl_details">Details</label>
-        <input id="cmpDesc" placeholder="Describe what happened..." />
-        <div style="margin-top:12px;">
-          <button class="primary" onclick="submitCitizenComplaint()" data-i18n="btn_submit_cmp">Submit Complaint</button>
+      <div id="drv-panel-new" style="display:none;" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+        <h2 class="font-display text-xl font-bold text-on-surface mb-3" data-i18n="drv_reg_heading">Register New Parcel (Works Offline)</h2>
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <label class="inline-flex items-center gap-2 text-sm font-medium cursor-pointer">
+            <input type="checkbox" id="offlineToggle" class="rounded border-outline-variant text-primary focus:ring-primary" />
+            <span data-i18n="lbl_offline_mode">Offline Mode (Save on Device)</span>
+          </label>
+          <span id="offlineQueueBadge" class="badge b-amber">Queue: 0</span>
+          <button type="button" onclick="syncOfflineQueue()" class="px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant text-xs font-semibold" data-i18n="btn_sync_now">Sync Now</button>
         </div>
-        <pre id="cmpOut" style="display:none; margin-top:10px;"></pre>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" data-i18n="lbl_operator">Operator</label>
+            <select id="pOperator" class="w-full rounded-lg border-outline-variant bg-surface text-on-surface">
+              <option value="OP0001">OP0001 — Demo Operator A</option>
+              <option value="OP0002">OP0002 — Demo Operator B</option>
+              <option value="OP0003">OP0003 — Demo Operator C</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" data-i18n="lbl_service">Service Speed</label>
+            <select id="pService" onchange="updateRouteEstimate()" class="w-full rounded-lg border-outline-variant bg-surface text-on-surface">
+              <option value="Standard">Standard (48h)</option>
+              <option value="Express">Express (10h)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" data-i18n="lbl_origin">Origin District</label>
+            <select id="pOrigin" onchange="updateRouteEstimate()" class="w-full rounded-lg border-outline-variant bg-surface text-on-surface"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" data-i18n="lbl_dest">Destination District</label>
+            <select id="pDest" onchange="updateRouteEstimate()" class="w-full rounded-lg border-outline-variant bg-surface text-on-surface"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" data-i18n="lbl_weight">Weight (kg)</label>
+            <input id="pWeight" type="number" step="0.1" value="2.0" oninput="updateRouteEstimate()" class="w-full font-mono rounded-lg border-outline-variant bg-surface text-on-surface" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" data-i18n="lbl_charge">Fee Charged (MWK)</label>
+            <input id="pCharge" type="number" value="5500" class="w-full font-mono rounded-lg border-outline-variant bg-surface text-on-surface" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" data-i18n="lbl_sender">Sender Name</label>
+            <input id="pSender" value="Chikondi Banda" class="w-full rounded-lg border-outline-variant bg-surface text-on-surface" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" data-i18n="lbl_receiver">Receiver Name</label>
+            <input id="pReceiver" value="Kondwani Nyirenda" class="w-full rounded-lg border-outline-variant bg-surface text-on-surface" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1">Payment Gateway (PayChangu MWK)</label>
+            <select id="pPaymentGateway" class="w-full rounded-lg border-outline-variant bg-surface text-on-surface">
+              <option value="PAYCHANGU_AIRTEL_TNM">PayChangu — Airtel Money / TNM Mpamba</option>
+              <option value="PAYCHANGU_CARD_BANK">PayChangu — Card / Bank Transfer</option>
+              <option value="CASH_POS_RECEIPT">Branch POS / Cash Receipt</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" data-i18n="lbl_device_tier">Customer Phone Type</label>
+            <select id="pDeviceTier" class="w-full rounded-lg border-outline-variant bg-surface text-on-surface">
+              <option value="KEYPAD_OTP">Keypad / Basic Phone (SMS OTP)</option>
+              <option value="SMARTPHONE_ID_SELFIE">Smartphone (ID + Photo Proof)</option>
+            </select>
+          </div>
+          <div class="flex items-end pb-2">
+            <label class="inline-flex items-center gap-2 text-sm font-medium cursor-pointer">
+              <input type="checkbox" id="pConsent" checked class="rounded border-outline-variant text-primary focus:ring-primary" />
+              <span data-i18n="lbl_sms_consent">Sender &amp; Receiver Consent to SMS/WhatsApp Alerts</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="routeEstimateBanner" class="text-xs font-semibold text-primary mb-3"></div>
+        <button type="button" onclick="submitParcel()" class="px-4 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-sm font-semibold" data-i18n="btn_create_parcel">Create Parcel &amp; Generate QR</button>
+        <pre id="l1Result" class="mt-4">Ready...</pre>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- VIEW 2: DRIVER & FIELD AGENT -->
-  <section id="view-driver" class="view">
-    <div class="sub-tabs">
-      <button class="secondary active" id="drvTabScan" onclick="switchDriverTab('scan')" data-i18n="drv_tab_scan">&#128247; 1. Scan &amp; Update Parcel</button>
-      <button class="secondary" id="drvTabNew" onclick="switchDriverTab('new')" data-i18n="drv_tab_new">&#10133; 2. Register New Parcel (Offline-Ready)</button>
-    </div>
-
-    <div id="drv-panel-scan" class="card">
-      <h2 data-i18n="drv_scan_heading">Scan Parcel QR &amp; Update Custody</h2>
-      <p class="sub" data-i18n="drv_scan_sub">Use your phone/PC camera to scan a parcel QR code, or type the Parcel ID below.</p>
-      <div class="bar">
-        <input id="drvParcelId" value="P0001" placeholder="Scan or enter Parcel ID (e.g. P0001)" />
-        <button class="primary" onclick="openCameraScanner('drvParcelId')" data-i18n="btn_open_cam">&#128247; Open Camera Scanner</button>
-      </div>
-
-      <div class="row" style="margin-top:12px;">
-        <div>
-          <label data-i18n="lbl_operator">Courier Operator</label>
-          <select id="drvOp">
+    <!-- VIEW 3: OPERATOR -->
+    <section id="view-operator" class="view">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h2 class="font-display text-xl font-bold text-on-surface" data-i18n="op_heading">Courier Operator Operations</h2>
+          <select id="opTenantSelect" onchange="loadOperatorView()" class="rounded-lg border-outline-variant bg-surface text-on-surface text-sm font-medium">
             <option value="OP0001">OP0001 — Demo Operator A</option>
             <option value="OP0002">OP0002 — Demo Operator B</option>
             <option value="OP0003">OP0003 — Demo Operator C</option>
           </select>
         </div>
-        <div>
-          <label data-i18n="lbl_new_status">New Custody Event</label>
-          <select id="drvStatus">
-            <option value="Dispatched">Dispatched (Departed Origin)</option>
-            <option value="In transit">In Transit (Checkpoint Scan)</option>
-            <option value="Arrived at collection point">Arrived at Collection Point</option>
-            <option value="Collected">Collected / Delivered to Receiver</option>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="opKpiGrid"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+          <h3 class="font-display text-lg font-semibold text-on-surface mb-3" data-i18n="op_bridge_heading">Upload Manifest Batch (Format A / B API)</h3>
+          <label class="block text-xs font-semibold text-on-surface-variant mb-1">Format</label>
+          <select id="bridgeFormat" class="w-full rounded-lg border-outline-variant bg-surface text-on-surface mb-3">
+            <option value="FORMAT_A">Format A (JSON: consignment_no, weight_kg)</option>
+            <option value="FORMAT_B">Format B (Legacy: waybill, mass_grams, EXP/STD)</option>
           </select>
-        </div>
-        <div>
-          <label data-i18n="lbl_district">Current District</label>
-          <select id="drvDistrict"></select>
-        </div>
-      </div>
-
-      <div class="row">
-        <div>
-          <label data-i18n="lbl_collector">Receiver / Collector Name (if Collected)</label>
-          <input id="drvCollector" placeholder="e.g. Grace Phiri" />
-        </div>
-        <div>
-          <label data-i18n="lbl_handover_proof">Handover Proof (SMS OTP or National ID Ref)</label>
-          <input id="drvProof" value="OTP-4182" />
-        </div>
-        <div>
-          <label style="display:flex; align-items:center; gap:8px; margin-top:28px;">
-            <input type="checkbox" id="drvGps" checked style="width:auto;" />
-            <span data-i18n="lbl_gps_consent">Share Driver GPS &amp; Vehicle Beacon</span>
-          </label>
-        </div>
-      </div>
-
-      <div style="margin-top:14px;">
-        <button class="primary" onclick="submitDriverScan()" data-i18n="btn_save_scan">Save Scan &amp; Notify Customer</button>
-      </div>
-      <pre id="drvScanOut" style="margin-top:12px;">Ready to scan parcel...</pre>
-    </div>
-
-    <div id="drv-panel-new" class="card" style="display:none;">
-      <h2 data-i18n="drv_reg_heading">Register New Parcel (Works Offline)</h2>
-      <div class="bar" style="margin-bottom:10px;">
-        <label style="margin:0; display:flex; align-items:center; gap:6px; cursor:pointer;">
-          <input type="checkbox" id="offlineToggle" style="width:auto;" />
-          <span data-i18n="lbl_offline_mode">Offline Mode (Save on Device)</span>
-        </label>
-        <span id="offlineQueueBadge" class="badge b-amber">Queue: 0</span>
-        <button class="secondary" onclick="syncOfflineQueue()" data-i18n="btn_sync_now">Sync Now</button>
-      </div>
-
-      <div class="row">
-        <div>
-          <label data-i18n="lbl_operator">Operator</label>
-          <select id="pOperator">
-            <option value="OP0001">OP0001 — Demo Operator A</option>
-            <option value="OP0002">OP0002 — Demo Operator B</option>
-            <option value="OP0003">OP0003 — Demo Operator C</option>
-          </select>
-        </div>
-        <div>
-          <label data-i18n="lbl_service">Service Speed</label>
-          <select id="pService" onchange="updateRouteEstimate()"><option value="Standard">Standard (48h)</option><option value="Express">Express (10h)</option></select>
-        </div>
-        <div><label data-i18n="lbl_origin">Origin District</label><select id="pOrigin" onchange="updateRouteEstimate()"></select></div>
-        <div><label data-i18n="lbl_dest">Destination District</label><select id="pDest" onchange="updateRouteEstimate()"></select></div>
-      </div>
-
-      <div class="row">
-        <div><label data-i18n="lbl_weight">Weight (kg)</label><input id="pWeight" type="number" step="0.1" value="2.0" oninput="updateRouteEstimate()" /></div>
-        <div><label data-i18n="lbl_charge">Fee Charged (MWK)</label><input id="pCharge" type="number" value="5500" /></div>
-        <div><label data-i18n="lbl_sender">Sender Name</label><input id="pSender" value="Chikondi Banda" /></div>
-        <div><label data-i18n="lbl_receiver">Receiver Name</label><input id="pReceiver" value="Kondwani Nyirenda" /></div>
-      </div>
-
-      <div class="row">
-        <div>
-          <label>Payment Gateway (PayChangu MWK)</label>
-          <select id="pPaymentGateway">
-            <option value="PAYCHANGU_AIRTEL_TNM">PayChangu — Airtel Money / TNM Mpamba</option>
-            <option value="PAYCHANGU_CARD_BANK">PayChangu — Card / Bank Transfer</option>
-            <option value="CASH_POS_RECEIPT">Branch POS / Cash Receipt</option>
-          </select>
-        </div>
-        <div>
-          <label data-i18n="lbl_device_tier">Customer Phone Type</label>
-          <select id="pDeviceTier">
-            <option value="KEYPAD_OTP">Keypad / Basic Phone (SMS OTP)</option>
-            <option value="SMARTPHONE_ID_SELFIE">Smartphone (ID + Photo Proof)</option>
-          </select>
-        </div>
-        <div>
-          <label style="display:flex; align-items:center; gap:8px; margin-top:28px;">
-            <input type="checkbox" id="pConsent" checked style="width:auto;" />
-            <span data-i18n="lbl_sms_consent">Sender &amp; Receiver Consent to SMS/WhatsApp Alerts</span>
-          </label>
-        </div>
-      </div>
-
-      <div id="routeEstimateBanner" class="sub" style="margin-top:10px; color:var(--accent);"></div>
-
-      <div style="margin-top:14px;">
-        <button class="primary" onclick="submitParcel()" data-i18n="btn_create_parcel">Create Parcel &amp; Generate QR</button>
-      </div>
-      <pre id="l1Result" style="margin-top:12px;">Ready...</pre>
-    </div>
-  </section>
-
-  <!-- VIEW 3: OPERATOR -->
-  <section id="view-operator" class="view">
-    <div class="card">
-      <div class="bar" style="justify-content:space-between;">
-        <h2 style="margin:0;" data-i18n="op_heading">Courier Operator Operations</h2>
-        <select id="opTenantSelect" style="width:auto;" onchange="loadOperatorView()">
-          <option value="OP0001">OP0001 — Demo Operator A</option>
-          <option value="OP0002">OP0002 — Demo Operator B</option>
-          <option value="OP0003">OP0003 — Demo Operator C</option>
-        </select>
-      </div>
-      <div class="kpi-grid" id="opKpiGrid" style="margin-top:14px;"></div>
-    </div>
-
-    <div class="row">
-      <div class="card">
-        <h3 data-i18n="op_bridge_heading">Upload Manifest Batch (Format A / B API)</h3>
-        <label>Format</label>
-        <select id="bridgeFormat">
-          <option value="FORMAT_A">Format A (JSON: consignment_no, weight_kg)</option>
-          <option value="FORMAT_B">Format B (Legacy: waybill, mass_grams, EXP/STD)</option>
-        </select>
-        <label>Operator API Key</label>
-        <input id="bridgeApiKey" value="op1-live-key-2026" />
-        <label>Batch JSON</label>
-        <textarea id="bridgePayload" rows="5">[
+          <label class="block text-xs font-semibold text-on-surface-variant mb-1">Operator API Key</label>
+          <input id="bridgeApiKey" value="op1-live-key-2026" class="w-full font-mono rounded-lg border-outline-variant bg-surface text-on-surface mb-3" />
+          <label class="block text-xs font-semibold text-on-surface-variant mb-1">Batch JSON</label>
+          <textarea id="bridgePayload" rows="5" class="w-full font-mono rounded-lg border-outline-variant bg-surface text-on-surface mb-3">[
   {"consignment_no": "P9001", "weight_kg": 1.5, "service_name": "Express", "origin": "Blantyre", "destination": "Mzuzu", "charge_mwk": 8000}
 ]</textarea>
-        <div style="margin-top:10px;">
-          <button class="primary" onclick="runBridgeIngest()" data-i18n="btn_ingest">Send Manifest Batch</button>
+          <button type="button" onclick="runBridgeIngest()" class="px-4 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-sm font-semibold" data-i18n="btn_ingest">Send Manifest Batch</button>
+          <pre id="bridgeOut" class="mt-3">Ready...</pre>
         </div>
-        <pre id="bridgeOut" style="margin-top:10px;">Ready...</pre>
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+          <h3 class="font-display text-lg font-semibold text-on-surface mb-3" data-i18n="op_parcels_heading">Your Recent Consignments</h3>
+          <div class="overflow-x-auto">
+            <table>
+              <thead><tr><th>Parcel</th><th>Route</th><th>Fee (MWK)</th><th>Status</th><th>SLA</th></tr></thead>
+              <tbody id="opParcelTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: MACRA COMMAND CENTRE -->
+    <section id="view-macra" class="view">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-on-surface" data-i18n="macra_heading">MACRA Regulatory Command Centre</h2>
+          <p class="text-sm text-on-surface-variant">National postal &amp; courier oversight across licensed operators in Malawi</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <select id="macraOpFilter" onchange="loadMacraDashboard()" class="rounded-lg border-outline-variant bg-surface-container-lowest text-on-surface text-sm font-medium">
+            <option value="">All Licensed Operators</option>
+            <option value="OP0001">OP0001 — Demo Operator A</option>
+            <option value="OP0002">OP0002 — Demo Operator B</option>
+            <option value="OP0003">OP0003 — Demo Operator C</option>
+          </select>
+          <button type="button" onclick="syncLicences(false)" class="px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-sm font-semibold" data-i18n="btn_sync_lic">Sync Licensing Registry</button>
+          <button type="button" onclick="loadAuditChain()" class="px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-sm font-semibold" data-i18n="btn_verify_audit">Verify Audit Chain</button>
+        </div>
       </div>
 
-      <div class="card">
-        <h3 data-i18n="op_parcels_heading">Your Recent Consignments</h3>
-        <div style="overflow-x:auto;">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-6" id="kpiGrid"></div>
+
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm mb-6">
+        <h3 class="font-display text-lg font-semibold text-on-surface mb-3" data-i18n="macra_search_heading">Search Any Parcel by ID or District</h3>
+        <div class="flex flex-wrap gap-2">
+          <input id="dashParcelSearch" placeholder="Type Parcel ID (e.g. P0001, P0004) or District (e.g. Lilongwe, Mzuzu)..." onkeydown="if(event.key==='Enter') searchDashboardParcels()" class="flex-1 min-w-[220px] rounded-lg border-outline-variant bg-surface text-on-surface" />
+          <button type="button" onclick="searchDashboardParcels()" class="px-4 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-sm font-semibold" data-i18n="btn_search">Search Parcel</button>
+          <button type="button" onclick="openCameraScanner('dashParcelSearch', true)" class="px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-sm font-semibold" data-i18n="btn_scan_qr">Scan QR</button>
+          <button type="button" onclick="document.getElementById('dashParcelSearch').value=''; searchDashboardParcels();" class="px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-sm font-semibold" data-i18n="btn_show_all">Show All</button>
+        </div>
+        <div class="overflow-x-auto mt-4">
           <table>
-            <thead><tr><th>Parcel</th><th>Route</th><th>Fee (MWK)</th><th>Status</th><th>SLA</th></tr></thead>
-            <tbody id="opParcelTableBody"></tbody>
+            <thead>
+              <tr>
+                <th>Parcel ID</th>
+                <th>Operator</th>
+                <th>Route &amp; Miles</th>
+                <th>Service</th>
+                <th>Status &amp; Fee</th>
+                <th>SLA State</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="dashParcelTableBody"></tbody>
+          </table>
+        </div>
+        <div id="dashParcelDetailBox" style="display:none;" class="mt-4 pt-4 border-t border-outline-variant">
+          <div class="flex items-center justify-between mb-2">
+            <strong id="dashDetailTitle" class="font-mono text-sm text-primary">Parcel Custody &amp; Evidence</strong>
+            <button type="button" onclick="document.getElementById('dashParcelDetailBox').style.display='none'" class="px-3 py-1 rounded-lg bg-surface-container-low border border-outline-variant text-xs font-semibold">Close</button>
+          </div>
+          <pre id="dashParcelDetailOut"></pre>
+        </div>
+      </div>
+
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm mb-6">
+        <h3 class="font-display text-lg font-semibold text-on-surface mb-3" data-i18n="macra_risk_heading">Explainable Operator Risk Scores (Rule RULE_SCORE:v1)</h3>
+        <div class="overflow-x-auto">
+          <table>
+            <thead><tr><th>Operator</th><th>Score</th><th>Band</th><th>Breakdown (Lic/Fee/Delay/Tariff/Cmp)</th><th>Explainable Reasons &amp; Warnings</th></tr></thead>
+            <tbody id="riskTableBody"></tbody>
           </table>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- VIEW 4: MACRA COMMAND CENTRE -->
-  <section id="view-macra" class="view">
-    <div class="bar" style="justify-content:space-between; margin-bottom:14px;">
-      <h2 style="margin:0;" data-i18n="macra_heading">MACRA Regulatory Command Centre</h2>
-      <div class="bar">
-        <select id="macraOpFilter" style="width:auto;" onchange="loadMacraDashboard()">
-          <option value="">All Licensed Operators</option>
-          <option value="OP0001">OP0001 — Demo Operator A</option>
-          <option value="OP0002">OP0002 — Demo Operator B</option>
-          <option value="OP0003">OP0003 — Demo Operator C</option>
-        </select>
-        <button class="secondary" onclick="syncLicences(false)" data-i18n="btn_sync_lic">Sync Licensing Registry</button>
-        <button class="secondary" onclick="loadAuditChain()" data-i18n="btn_verify_audit">Verify Audit Chain</button>
-      </div>
-    </div>
-
-    <div class="kpi-grid" id="kpiGrid"></div>
-
-    <div class="card">
-      <h3 data-i18n="macra_search_heading">Search Any Parcel by ID or District</h3>
-      <div class="bar">
-        <input id="dashParcelSearch" placeholder="Type Parcel ID (e.g. P0001, P0004) or District (e.g. Lilongwe, Mzuzu)..." onkeydown="if(event.key==='Enter') searchDashboardParcels()" />
-        <button class="primary" onclick="searchDashboardParcels()" data-i18n="btn_search">Search Parcel</button>
-        <button class="secondary" onclick="openCameraScanner('dashParcelSearch', true)" data-i18n="btn_scan_qr">&#128247; Scan QR</button>
-        <button class="secondary" onclick="document.getElementById('dashParcelSearch').value=''; searchDashboardParcels();" data-i18n="btn_show_all">Show All</button>
-      </div>
-      <div style="overflow-x:auto; margin-top:12px;">
-        <table>
-          <thead>
-            <tr>
-              <th>Parcel ID</th>
-              <th>Operator</th>
-              <th>Route &amp; Miles</th>
-              <th>Service</th>
-              <th>Status &amp; Fee</th>
-              <th>SLA State</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="dashParcelTableBody"></tbody>
-        </table>
-      </div>
-      <div id="dashParcelDetailBox" style="display:none; margin-top:14px; border-top:1px solid var(--border); padding-top:12px;">
-        <div class="bar" style="justify-content:space-between; margin-bottom:8px;">
-          <strong id="dashDetailTitle" style="color:var(--accent);">Parcel Custody &amp; Evidence</strong>
-          <button class="secondary" onclick="document.getElementById('dashParcelDetailBox').style.display='none'">Close</button>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+          <h3 class="font-display text-lg font-semibold text-on-surface mb-3" data-i18n="macra_trace_heading">Automated AI Traces &amp; Officer Override</h3>
+          <div class="overflow-x-auto">
+            <table>
+              <thead><tr><th>Trace</th><th>Parcel</th><th>Initiator</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="traceTableBody"></tbody>
+            </table>
+          </div>
         </div>
-        <pre id="dashParcelDetailOut"></pre>
-      </div>
-    </div>
 
-    <div class="card">
-      <h3 data-i18n="macra_risk_heading">Explainable Operator Risk Scores (Rule RULE_SCORE:v1)</h3>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead><tr><th>Operator</th><th>Score</th><th>Band</th><th>Breakdown (Lic/Fee/Delay/Tariff/Cmp)</th><th>Explainable Reasons &amp; Warnings</th></tr></thead>
-          <tbody id="riskTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="card">
-        <h3 data-i18n="macra_trace_heading">Automated AI Traces &amp; Officer Override</h3>
-        <table>
-          <thead><tr><th>Trace</th><th>Parcel</th><th>Initiator</th><th>Status</th><th>Action</th></tr></thead>
-          <tbody id="traceTableBody"></tbody>
-        </table>
-      </div>
-      <div class="card">
-        <h3 data-i18n="macra_alert_heading">Regulatory Alerts &amp; Evidence Export</h3>
-        <table>
-          <thead><tr><th>Alert</th><th>Operator</th><th>Type</th><th>Severity</th><th>Status</th><th>Action</th></tr></thead>
-          <tbody id="alertTableBody"></tbody>
-        </table>
-        <div class="bar" style="margin-top:12px;">
-          <input id="evParcelId" value="P0001" placeholder="Parcel ID e.g. P0001" />
-          <button class="secondary" onclick="exportEvidence()" data-i18n="btn_export_ev">Export Evidence JSON</button>
-        </div>
-        <pre id="evidenceOut" style="display:none; margin-top:10px;"></pre>
-      </div>
-    </div>
-
-    <div id="macraExtraBox" class="card" style="display:none;">
-      <div class="bar" style="justify-content:space-between;">
-        <h3 id="macraExtraTitle" style="margin:0;">System Verification</h3>
-        <button class="secondary" onclick="document.getElementById('macraExtraBox').style.display='none'">Close</button>
-      </div>
-      <pre id="macraExtraOut" style="margin-top:10px;"></pre>
-    </div>
-  </section>
-
-  <!-- LIVE CAMERA QR SCANNER OVERLAY -->
-  <div id="cameraModal" class="scanner-box">
-    <h3 style="margin-top:0; color:var(--accent);" data-i18n="cam_title">Point Camera at Parcel QR Code</h3>
-    <video id="cameraFeed" autoplay playsinline></video>
-    <p id="cameraStatus" class="sub">Starting camera...</p>
-    <div class="bar" style="justify-content:center; margin-top:10px;">
-      <button class="primary" onclick="simulateQrScanSuccess()" data-i18n="btn_sim_scan">&#9989; Capture / Demo Scan (P0001)</button>
-      <button class="danger" onclick="closeCameraScanner()" data-i18n="btn_close_cam">Close Camera</button>
-    </div>
-  </div>
-
-  <!-- NON-MACRA CONCEPT POPUP: FACE ID + NATIONAL ID & GPS -->
-  <div id="roleVerifyModal" class="role-modal-backdrop">
-    <div class="role-modal">
-      <h3 style="margin-top:0; color:var(--accent);">Identity &amp; Location Check (Concept Preview)</h3>
-      <p class="sub" style="margin-bottom:10px;">
-        Shown for Citizen, Driver &amp; Operator roles (skipped for MACRA officers). Full biometric Face ID + Malawi National ID matching &amp; live GPS telemetry are planned for the full production rollout.
-      </p>
-      <div style="background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:12px;">
-        <div style="font-weight:700; color:#fff; margin-bottom:6px;">1. Face ID + National ID (Main Product Roadmap)</div>
-        <label style="margin-top:4px;">National ID Reference (Optional Demo)</label>
-        <input id="popupNatId" placeholder="e.g. MW-ID-849201A (Optional for demo)" />
-        <div class="bar" style="margin-top:8px;">
-          <button type="button" class="secondary" onclick="simulateFaceIdPreview()">&#129489; Preview Face ID + ID Match</button>
-          <span id="faceIdStatus" class="sub">Optional preview for judges</span>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+          <h3 class="font-display text-lg font-semibold text-on-surface mb-3" data-i18n="macra_alert_heading">Regulatory Alerts &amp; Evidence Export</h3>
+          <div class="overflow-x-auto">
+            <table>
+              <thead><tr><th>Alert</th><th>Operator</th><th>Type</th><th>Severity</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="alertTableBody"></tbody>
+            </table>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <input id="evParcelId" value="P0001" placeholder="Parcel ID e.g. P0001" class="flex-1 min-w-[160px] font-mono rounded-lg border-outline-variant bg-surface text-on-surface" />
+            <button type="button" onclick="exportEvidence()" class="px-3 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-sm font-semibold" data-i18n="btn_export_ev">Export Evidence JSON</button>
+          </div>
+          <pre id="evidenceOut" style="display:none; margin-top:12px;"></pre>
         </div>
       </div>
-      <div style="background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:14px;">
-        <div style="font-weight:700; color:#fff; margin-bottom:6px;">2. GPS Location Pop-Up Check</div>
-        <div id="gpsPopupStatus" class="sub">Checking device GPS location...</div>
+
+      <div id="macraExtraBox" style="display:none;" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h3 id="macraExtraTitle" class="font-display text-lg font-semibold text-on-surface">System Verification</h3>
+          <button type="button" onclick="document.getElementById('macraExtraBox').style.display='none'" class="px-3 py-1 rounded-lg bg-surface-container-low border border-outline-variant text-xs font-semibold">Close</button>
+        </div>
+        <pre id="macraExtraOut"></pre>
       </div>
-      <div class="bar" style="justify-content:flex-end;">
-        <button type="button" class="secondary" onclick="closeRolePopup(false)">Skip &amp; Continue</button>
-        <button type="button" class="primary" onclick="closeRolePopup(true)">Continue to Workspace &rarr;</button>
+    </section>
+
+    <!-- LIVE CAMERA QR SCANNER OVERLAY -->
+    <div id="cameraModal" style="display:none;" class="fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center p-4">
+      <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-xl text-center">
+        <h3 class="font-display text-lg font-bold text-primary mb-3" data-i18n="cam_title">Point Camera at Parcel QR Code</h3>
+        <video id="cameraFeed" autoplay playsinline class="w-full rounded-lg border border-outline-variant bg-on-surface mb-3"></video>
+        <p id="cameraStatus" class="text-xs text-on-surface-variant mb-4">Starting camera...</p>
+        <div class="flex flex-wrap justify-center gap-2">
+          <button type="button" onclick="simulateQrScanSuccess()" class="px-4 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-sm font-semibold" data-i18n="btn_sim_scan">Capture / Demo Scan (P0001)</button>
+          <button type="button" onclick="closeCameraScanner()" class="px-4 py-2 rounded-lg bg-error-container text-on-error-container border border-error/30 text-sm font-semibold" data-i18n="btn_close_cam">Close Camera</button>
+        </div>
       </div>
     </div>
-  </div>
-</main>
+
+    <!-- NON-MACRA CONCEPT POPUP: FACE ID + NATIONAL ID & GPS -->
+    <div id="roleVerifyModal" style="display:none;" class="fixed inset-0 z-40 bg-on-surface/40 flex items-center justify-center p-4">
+      <div role="dialog" aria-modal="true" class="w-full max-w-lg bg-surface-container-lowest border border-outline-variant rounded-xl shadow-xl overflow-hidden">
+        <div class="flex items-start justify-between gap-3 px-6 py-4 border-b border-outline-variant">
+          <div>
+            <h3 class="font-display text-lg font-bold text-on-surface">Identity &amp; Location Check</h3>
+            <p class="text-xs text-on-surface-variant">Concept preview for Citizen, Courier Driver, and Operator sessions</p>
+          </div>
+          <button type="button" onclick="closeRolePopup(false)" aria-label="Close dialog" class="p-1 rounded text-on-surface-variant hover:bg-surface-container-low">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+          </button>
+        </div>
+
+        <div class="p-6 flex flex-col gap-4">
+          <div class="bg-surface border border-outline-variant rounded-lg p-4">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-sm font-semibold text-on-surface">Face ID + Malawi National ID</span>
+              <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container text-[11px] font-semibold">Phase 2 Roadmap</span>
+            </div>
+            <label class="block text-xs font-medium text-on-surface-variant mb-1">National ID Reference (Optional Demo)</label>
+            <input id="popupNatId" placeholder="e.g. MW-ID-849201A (Optional for demo)" class="w-full font-mono rounded-lg border-outline-variant bg-surface-container-lowest text-on-surface text-sm mb-2" />
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="simulateFaceIdPreview()" class="px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-xs font-semibold">Preview Face ID + ID Match</button>
+              <span id="faceIdStatus" class="text-xs text-on-surface-variant">Optional preview for reviewers</span>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-outline-variant rounded-lg p-4">
+            <div class="text-sm font-semibold text-on-surface mb-1">GPS Location Check</div>
+            <div id="gpsPopupStatus" class="text-xs font-mono text-on-surface-variant">Checking device GPS location...</div>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeRolePopup(false)" class="px-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm font-semibold">Skip &amp; Continue</button>
+            <button type="button" onclick="closeRolePopup(true)" class="px-4 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-sm font-semibold">Continue to Workspace</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
 
 <script>
 const OFFLINE_KEY = "dpcris_offline_queue_v1";
@@ -738,19 +744,19 @@ const I18N = {
     app_subtitle: "Malawi Communications Regulatory Authority | Proposal Prototype",
     btn_switch_role: "Switch Role",
     who_title: "Welcome to DPCRIS Malawi — Who are you?",
-    who_sub: "Choose your role below to open a simple screen built for your task on phone or computer.",
+    who_sub: "Choose your role below to open a task-focused workspace on desktop or mobile.",
     role_citizen_title: "Sender or Receiver (Citizen)",
     role_citizen_desc: "Track your parcel, see MWK fee & route distance, scan QR code, ask the AI helper, or report a problem.",
-    role_citizen_btn: "Open Citizen Tracking \u2192",
+    role_citizen_btn: "Open Citizen Tracking",
     role_driver_title: "Courier Agent or Driver",
     role_driver_desc: "Register a parcel (offline-ready) with PayChangu MWK payment, open camera to scan QR codes, and confirm handover.",
-    role_driver_btn: "Open Field & Driver App \u2192",
+    role_driver_btn: "Open Field & Driver App",
     role_op_title: "Courier Company (Operator)",
     role_op_desc: "View your company's parcels, upload manifest feeds (Format A/B), and monitor delivery SLAs.",
-    role_op_btn: "Open Operator Portal \u2192",
+    role_op_btn: "Open Operator Portal",
     role_macra_title: "MACRA Regulator / Officer",
     role_macra_desc: "Search any parcel across Malawi, check MWK charges & route miles, inspect risk scores, and export audit evidence.",
-    role_macra_btn: "Open MACRA Command Centre \u2192",
+    role_macra_btn: "Open MACRA Command Centre",
     cit_track_heading: "Track Your Parcel",
     cit_track_sub: "Enter your Parcel ID (e.g. P0001) or tap Scan QR with your phone camera.",
     btn_track: "Track Parcel",
@@ -817,16 +823,16 @@ const I18N = {
     who_sub: "Sankhani udindo wanu pansipa kuti mutsegule tsamba losavuta kugwiritsa ntchito pa foni kapena kompyuta.",
     role_citizen_title: "Wotumiza kapena Wolandira (Nzika)",
     role_citizen_desc: "Londolozani paselo yanu, onani mtengo wa MWK ndi mtunda, sikani QR kodi, kapena tumizani dandaulo.",
-    role_citizen_btn: "Tsegulani Tsamba la Nzika \u2192",
+    role_citizen_btn: "Tsegulani Tsamba la Nzika",
     role_driver_title: "Dalaivala kapena Wogwira Ntchito ya Makalata",
     role_driver_desc: "Lembetsani paselo (offline) ndi PayChangu MWK, sikani QR kodi ndi kamera, ndi kupereka paselo.",
-    role_driver_btn: "Tsegulani App ya Dalaivala \u2192",
+    role_driver_btn: "Tsegulani App ya Dalaivala",
     role_op_title: "Kampani ya Makalata (Operator)",
     role_op_desc: "Onani mapaselo a kampani yanu, tumizani mndandanda (Format A/B), ndi kuona nthawi yofikira.",
-    role_op_btn: "Tsegulani Tsamba la Kampani \u2192",
+    role_op_btn: "Tsegulani Tsamba la Kampani",
     role_macra_title: "Woyang'anira wa MACRA",
     role_macra_desc: "Fufuzani paselo iliyonse m'Malawi, onani mitengo ya MWK ndi ma mailosi, ndi kutulutsa umboni.",
-    role_macra_btn: "Tsegulani Likulu la MACRA \u2192",
+    role_macra_btn: "Tsegulani Likulu la MACRA",
     cit_track_heading: "Londolozani Paselo Yanu",
     cit_track_sub: "Lembani nambala ya paselo (mwachitsanzo P0001) kapena dinani Sikani QR ndi kamera.",
     btn_track: "Fufuzani Paselo",
@@ -893,16 +899,16 @@ const I18N = {
     who_sub: "Sankhani udindo winu pasi apa kuti mujure peji lipusu kugwiliskira ntchito pa foni panji kompyuta.",
     role_citizen_title: "Wakupereka panji Wakupokera (Mwenekaya)",
     role_citizen_desc: "Londozyani paselo yinu, wonani mtengo wa MWK na mtunda, sikani QR kodi, panji tumizgani dandaulo.",
-    role_citizen_btn: "Jurani Peji la Mwenekaya \u2192",
+    role_citizen_btn: "Jurani Peji la Mwenekaya",
     role_driver_title: "Dalaivala panji Wakugwira Ntchito ya Makalata",
     role_driver_desc: "Lembeskani paselo (offline) na PayChangu MWK, sikani QR kodi na kamera, na kupereka paselo.",
-    role_driver_btn: "Jurani App ya Dalaivala \u2192",
+    role_driver_btn: "Jurani App ya Dalaivala",
     role_op_title: "Kampani ya Makalata (Operator)",
     role_op_desc: "Wonani mapaselo gha kampani yinu, tumizgani ndondomeko (Format A/B), na kuwona nyengo yakufikira.",
-    role_op_btn: "Jurani Peji la Kampani \u2192",
+    role_op_btn: "Jurani Peji la Kampani",
     role_macra_title: "Wakulaura wa MACRA",
     role_macra_desc: "Fufuzani paselo yiliyose mu Malawi, wonani mitengo ya MWK na ma mailosi, na kufumiska ukaboni.",
-    role_macra_btn: "Jurani Likuru la MACRA \u2192",
+    role_macra_btn: "Jurani Likuru la MACRA",
     cit_track_heading: "Londozyani Paselo Yinu",
     cit_track_sub: "Lembani nambala ya paselo (mwachiyelezgero P0001) panji tinthani Sikani QR na kamera.",
     btn_track: "Fufuzani Paselo",
@@ -950,7 +956,7 @@ const I18N = {
     macra_heading: "Likuru Lakulaura la MACRA",
     btn_sync_lic: "Koleraniskani Zilolezo",
     btn_verify_audit: "Simikizgirani Mbiri ya Audit",
-    macra_search_heading: "Fufuzani Paselo Yiliyose na Nambala panji Boma",
+    macra_search_heading: "Fufuzani Paselo Iliyonse na Nambala panji Boma",
     btn_search: "Fufuzani Paselo",
     btn_show_all: "Longorani Vyose",
     macra_risk_heading: "Mulingo wa Chiopsezo cha Makampani (RULE_SCORE:v1)",
@@ -965,6 +971,8 @@ const I18N = {
 
 function setLanguage(lang) {
   currentLang = lang;
+  const sel = document.getElementById("langSelect");
+  if (sel && sel.value !== lang) sel.value = lang;
   const dict = I18N[lang] || I18N.en;
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.getAttribute("data-i18n");
@@ -1011,9 +1019,9 @@ function selectPersona(persona) {
     return openPersonaDirectly(persona);
   }
   pendingPersona = persona;
-  document.getElementById("faceIdStatus").textContent = "Optional preview for judges";
+  document.getElementById("faceIdStatus").textContent = "Optional preview for reviewers";
   const gpsEl = document.getElementById("gpsPopupStatus");
-  gpsEl.textContent = "Requesting GPS location...";
+  gpsEl.textContent = "Checking device GPS location...";
   document.getElementById("roleVerifyModal").style.display = "flex";
 
   if (navigator.geolocation) {
@@ -1039,7 +1047,7 @@ function selectPersona(persona) {
 function simulateFaceIdPreview() {
   const natId = (document.getElementById("popupNatId").value || "MW-DEMO-001").trim();
   document.getElementById("faceIdStatus").innerHTML =
-    `<span class="badge b-green">Face ID + National ID (${natId}) Preview Verified — Full Biometric Rollout in Main Product</span>`;
+    `<span class="badge b-green">Face ID + National ID (${natId}) Preview Verified</span>`;
 }
 
 function closeRolePopup(proceed) {
@@ -1068,8 +1076,7 @@ async function openCameraScanner(targetInputId, autoSearch = false) {
   const modal = document.getElementById("cameraModal");
   const video = document.getElementById("cameraFeed");
   const statusEl = document.getElementById("cameraStatus");
-  modal.style.display = "block";
-  modal.scrollIntoView({ behavior: "smooth" });
+  modal.style.display = "flex";
 
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
     statusEl.textContent = "Camera API not available in this browser. Tap 'Capture / Demo Scan' below to scan P0001.";
@@ -1147,15 +1154,15 @@ async function citizenTrack() {
   const tariffText = calc.expected_charge_mwk != null ? formatMwk(calc.expected_charge_mwk) : "Standard Tariff";
 
   box.innerHTML = `
-    <div style="background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:14px;">
-      <div class="bar" style="justify-content:space-between;">
-        <div><strong style="font-size:1.1rem; color:var(--accent);">${p.parcel_id}</strong> (${p.service_type})</div>
+    <div class="bg-surface border border-outline-variant rounded-xl p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div><strong class="font-mono text-base text-primary">${p.parcel_id}</strong> <span class="text-sm text-on-surface-variant">(${p.service_type})</span></div>
         <span class="badge ${bCls}">${slaState}</span>
       </div>
-      <p style="margin:6px 0;"><strong>Route:</strong> ${p.origin_district} &rarr; ${p.destination_district} (${distText}) | <strong>Status:</strong> ${p.current_status}</p>
-      <p style="margin:6px 0;"><strong>Fee Paid (PayChangu / POS):</strong> <span class="price-pill">${chargeText}</span> | <strong>Approved Tariff:</strong> ${tariffText}</p>
-      <p style="margin:6px 0; font-size:0.85rem; color:var(--muted);">Promised Delivery: ${p.promised_at}</p>
-      <ul style="margin:8px 0 0; padding-left:18px; font-size:0.86rem;">${evList}</ul>
+      <p class="text-sm mb-1"><strong>Route:</strong> ${p.origin_district} &rarr; ${p.destination_district} (${distText}) &bull; <strong>Status:</strong> ${p.current_status}</p>
+      <p class="text-sm mb-1"><strong>Fee Paid (PayChangu / POS):</strong> <span class="price-pill">${chargeText}</span> &bull; <strong>Approved Tariff:</strong> ${tariffText}</p>
+      <p class="text-xs text-on-surface-variant mb-2">Promised Delivery: ${p.promised_at}</p>
+      <ul class="list-disc pl-5 text-xs text-on-surface space-y-1">${evList}</ul>
     </div>
   `;
 }
@@ -1175,9 +1182,9 @@ async function sendCitizenChat() {
   const data = await res.json();
   const cls = data.verified ? "b-green" : "b-amber";
   document.getElementById("chatReplyBox").innerHTML = `
-    <div style="background:#0f172a; border:1px solid var(--border); border-radius:8px; padding:12px;">
+    <div class="bg-surface border border-outline-variant rounded-lg p-3">
       <span class="badge ${cls}">${data.verified ? "Verified" : "Verification Needed"}</span>
-      <p style="margin:8px 0 0;">${data.reply}</p>
+      <p class="text-sm mt-2">${data.reply}</p>
     </div>
   `;
 }
@@ -1313,10 +1320,10 @@ async function loadOperatorView() {
   const data = await res.json();
   const k = data.kpis;
   document.getElementById("opKpiGrid").innerHTML = `
-    <div class="card"><div class="kpi-val">${k.total_parcels}</div><div class="kpi-lbl">Company Parcels</div></div>
-    <div class="card"><div class="kpi-val">${k.collected_parcels}</div><div class="kpi-lbl">Collected</div></div>
-    <div class="card"><div class="kpi-val" style="color:var(--amber)">${k.minor_delay_count}</div><div class="kpi-lbl">Minor Delays</div></div>
-    <div class="card"><div class="kpi-val" style="color:var(--red)">${k.serious_delay_count}</div><div class="kpi-lbl">Serious Delays</div></div>
+    <div class="bg-surface border border-outline-variant rounded-xl p-4"><div class="font-mono text-2xl font-bold text-primary">${k.total_parcels}</div><div class="text-xs text-on-surface-variant uppercase mt-1">Company Parcels</div></div>
+    <div class="bg-surface border border-outline-variant rounded-xl p-4"><div class="font-mono text-2xl font-bold text-success">${k.collected_parcels}</div><div class="text-xs text-on-surface-variant uppercase mt-1">Collected</div></div>
+    <div class="bg-surface border border-outline-variant rounded-xl p-4"><div class="font-mono text-2xl font-bold text-warning">${k.minor_delay_count}</div><div class="text-xs text-on-surface-variant uppercase mt-1">Minor Delays</div></div>
+    <div class="bg-surface border border-outline-variant rounded-xl p-4"><div class="font-mono text-2xl font-bold text-error">${k.serious_delay_count}</div><div class="text-xs text-on-surface-variant uppercase mt-1">Serious Delays</div></div>
   `;
   const pRes = await fetch("/api/v1/parcels?limit=15", { headers: macraHeaders(opId) });
   const pData = await pRes.json();
@@ -1324,8 +1331,8 @@ async function loadOperatorView() {
     const dist = calcRouteDistanceMiles(p.origin_district, p.destination_district);
     return `
       <tr>
-        <td><strong>${p.parcel_id}</strong></td>
-        <td>${p.origin_district} &rarr; ${p.destination_district}${dist ? ` (${dist.miles} mi)` : ""}</td>
+        <td><strong class="font-mono">${p.parcel_id}</strong></td>
+        <td>${p.origin_district} &rarr; ${p.destination_district}${dist ? ` <span class="text-xs text-on-surface-variant">(${dist.miles} mi)</span>` : ""}</td>
         <td><span class="price-pill">${formatMwk(p.charge_mwk)}</span></td>
         <td>${p.current_status}</td>
         <td>${p.sla ? p.sla.sla_state : ""}</td>
@@ -1354,44 +1361,44 @@ async function loadMacraDashboard() {
   const data = await res.json();
   const k = data.kpis;
   document.getElementById("kpiGrid").innerHTML = `
-    <div class="card"><div class="kpi-val">${k.total_parcels}</div><div class="kpi-lbl">Total Consignments</div></div>
-    <div class="card"><div class="kpi-val">${k.collected_parcels}</div><div class="kpi-lbl">Collected</div></div>
-    <div class="card"><div class="kpi-val" style="color:var(--amber)">${k.minor_delay_count}</div><div class="kpi-lbl">Minor Delays (AI Trace)</div></div>
-    <div class="card"><div class="kpi-val" style="color:var(--red)">${k.serious_delay_count}</div><div class="kpi-lbl">Serious Delays</div></div>
-    <div class="card"><div class="kpi-val">${k.tariff_exceptions}</div><div class="kpi-lbl">Tariff Exceptions</div></div>
-    <div class="card"><div class="kpi-val" style="color:var(--green)">${data.audit_integrity.valid ? "VALID" : "TAMPERED"}</div><div class="kpi-lbl">Audit Chain</div></div>
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm"><div class="font-mono text-2xl font-bold text-primary">${k.total_parcels}</div><div class="text-xs text-on-surface-variant uppercase mt-1">Total Consignments</div></div>
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm"><div class="font-mono text-2xl font-bold text-on-surface">${k.collected_parcels}</div><div class="text-xs text-on-surface-variant uppercase mt-1">Collected</div></div>
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm"><div class="font-mono text-2xl font-bold text-warning">${k.minor_delay_count}</div><div class="text-xs text-on-surface-variant uppercase mt-1">Minor Delays (AI Trace)</div></div>
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm"><div class="font-mono text-2xl font-bold text-error">${k.serious_delay_count}</div><div class="text-xs text-on-surface-variant uppercase mt-1">Serious Delays</div></div>
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm"><div class="font-mono text-2xl font-bold text-on-surface">${k.tariff_exceptions}</div><div class="text-xs text-on-surface-variant uppercase mt-1">Tariff Exceptions</div></div>
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm"><div class="font-mono text-xl font-bold text-success">${data.audit_integrity.valid ? "VALID" : "TAMPERED"}</div><div class="text-xs text-on-surface-variant uppercase mt-1">Audit Chain</div></div>
   `;
 
   document.getElementById("riskTableBody").innerHTML = (data.risk_scores || []).map(r => {
     const b = r.risk_band === "High" ? "b-red" : (r.risk_band === "Medium" ? "b-amber" : "b-green");
     const bd = r.breakdown;
     return `<tr>
-      <td><strong>${r.operator_id}</strong></td>
-      <td>${r.total_score}/100</td>
+      <td><strong class="font-mono">${r.operator_id}</strong></td>
+      <td class="font-mono font-semibold">${r.total_score}/100</td>
       <td><span class="badge ${b}">${r.risk_band}</span></td>
-      <td>${bd.licence_points}/${bd.fee_points}/${bd.delay_points}/${bd.tariff_points}/${bd.complaint_points}</td>
-      <td>${r.reasons.join(" ")} ${r.data_quality_warnings.join(" ")}</td>
+      <td class="font-mono text-xs">${bd.licence_points}/${bd.fee_points}/${bd.delay_points}/${bd.tariff_points}/${bd.complaint_points}</td>
+      <td class="text-xs">${r.reasons.join(" ")} ${r.data_quality_warnings.join(" ")}</td>
     </tr>`;
   }).join("");
 
   document.getElementById("traceTableBody").innerHTML = (data.traces || []).map(t => `
     <tr>
-      <td>${t.trace_id}</td>
-      <td><strong>${t.parcel_id}</strong></td>
+      <td class="font-mono text-xs">${t.trace_id}</td>
+      <td><strong class="font-mono">${t.parcel_id}</strong></td>
       <td>${t.initiator}</td>
       <td>${t.status}</td>
-      <td>${t.status === "Open" ? `<button class="secondary" onclick="overrideTrace('${t.trace_id}')">Override</button>` : "Closed"}</td>
+      <td>${t.status === "Open" ? `<button type="button" onclick="overrideTrace('${t.trace_id}')" class="px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant text-xs font-semibold">Override</button>` : "Closed"}</td>
     </tr>
   `).join("");
 
   document.getElementById("alertTableBody").innerHTML = (data.alerts || []).slice(0, 8).map(a => `
     <tr>
-      <td>${a.alert_id}</td>
-      <td>${a.operator_id}</td>
+      <td class="font-mono text-xs">${a.alert_id}</td>
+      <td class="font-mono">${a.operator_id}</td>
       <td>${a.alert_type}</td>
       <td>${a.severity}</td>
       <td>${a.status}</td>
-      <td>${a.status === "Open" ? `<button class="secondary" onclick="ackAlert('${a.alert_id}')">Acknowledge</button>` : "Acked"}</td>
+      <td>${a.status === "Open" ? `<button type="button" onclick="ackAlert('${a.alert_id}')" class="px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant text-xs font-semibold">Acknowledge</button>` : "Acked"}</td>
     </tr>
   `).join("");
 
@@ -1409,7 +1416,7 @@ async function searchDashboardParcels() {
   const data = await res.json();
   const tbody = document.getElementById("dashParcelTableBody");
   if (!data.parcels || !data.parcels.length) {
-    tbody.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">No parcels found matching "${q}".</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" class="text-on-surface-variant">No parcels found matching "${q}".</td></tr>`;
     return;
   }
   tbody.innerHTML = data.parcels.map(p => {
@@ -1417,15 +1424,15 @@ async function searchDashboardParcels() {
     const badgeCls = state.includes("Serious") ? "b-red" : (state.includes("Minor") || state === "At risk" ? "b-amber" : "b-green");
     const dist = calcRouteDistanceMiles(p.origin_district, p.destination_district);
     return `<tr>
-      <td><strong>${p.parcel_id}</strong></td>
-      <td>${p.operator_id}</td>
-      <td>${p.origin_district} &rarr; ${p.destination_district}${dist ? `<br><span class="sub">${dist.miles} mi (${dist.km} km)</span>` : ""}</td>
+      <td><strong class="font-mono">${p.parcel_id}</strong></td>
+      <td class="font-mono text-xs">${p.operator_id}</td>
+      <td>${p.origin_district} &rarr; ${p.destination_district}${dist ? `<br><span class="text-xs text-on-surface-variant">${dist.miles} mi (${dist.km} km)</span>` : ""}</td>
       <td>${p.service_type}</td>
-      <td>${p.current_status}<br><span class="price-pill">${formatMwk(p.charge_mwk)}</span></td>
+      <td>${p.current_status}<br><span class="price-pill mt-1">${formatMwk(p.charge_mwk)}</span></td>
       <td><span class="badge ${badgeCls}">${state}</span></td>
-      <td class="bar">
-        <button class="secondary" onclick="inspectParcelOnDashboard('${p.parcel_id}')">Inspect</button>
-        <button class="secondary" onclick="quickExportEvidence('${p.parcel_id}')">Evidence</button>
+      <td class="flex flex-wrap gap-1.5">
+        <button type="button" onclick="inspectParcelOnDashboard('${p.parcel_id}')" class="px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant text-xs font-semibold">Inspect</button>
+        <button type="button" onclick="quickExportEvidence('${p.parcel_id}')" class="px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant text-xs font-semibold">Evidence</button>
       </td>
     </tr>`;
   }).join("");
