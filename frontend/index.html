@@ -1745,6 +1745,23 @@ window.addEventListener("DOMContentLoaded", initApp);
 
   const EXTRA_DICT = {
     en: {
+      "Role Verification & Location Check": "Role Verification & Location Check",
+      "Select your session role below (Sender / Receiver, Driver / Agent, or Operator)": "Select your session role below (Sender / Receiver, Driver / Agent, or Operator)",
+      "Sender / Receiver": "Sender / Receiver",
+      "Driver / Agent": "Driver / Agent",
+      "Operator": "Operator",
+      "Face ID + Malawi National ID": "Face ID + Malawi National ID",
+      "Phase 2 Roadmap": "Phase 2 Roadmap",
+      "Biometric Liveness": "Biometric Liveness",
+      "NRB API Integration": "NRB API Integration",
+      "National ID Card": "National ID Card",
+      "Optional Demo ID e.g. MW-NRB-8492": "Optional Demo ID e.g. MW-NRB-8492",
+      "Test Biometric Match": "Test Biometric Match",
+      "In production Phase 2, National Registration Bureau (NRB) biometric matching verifies parcel custody and PayChangu agent payouts.": "In production Phase 2, National Registration Bureau (NRB) biometric matching verifies parcel custody and PayChangu agent payouts.",
+      "GPS Telemetry Active": "GPS Telemetry Active",
+      "Live Browser GPS": "Live Browser GPS",
+      "Skip & Continue": "Skip & Continue",
+      "Continue to Workspace...": "Continue to Workspace...",
       "Minor delay": "Minor delay",
       "Route:": "Route:",
       "Status:": "Status:",
@@ -1765,6 +1782,23 @@ window.addEventListener("DOMContentLoaded", initApp);
       "Operator Ops": "Operator Ops"
     },
     ny: {
+      "Role Verification & Location Check": "Kutsimikizira Udindo ndi Malo",
+      "Select your session role below (Sender / Receiver, Driver / Agent, or Operator)": "Sankhani udindo wanu pansipa (Wotumiza / Wolandira, Dalaivala / Wothandizira, kapena Woyendetsa)",
+      "Sender / Receiver": "Wotumiza / Wolandira",
+      "Driver / Agent": "Dalaivala / Wothandizira",
+      "Operator": "Woyendetsa",
+      "Face ID + Malawi National ID": "Face ID + Chiphaso cha Nzika cha Malawi",
+      "Phase 2 Roadmap": "Ndondomeko ya Gawo 2",
+      "Biometric Liveness": "Kuzindikira Nkhope Yamoyo",
+      "NRB API Integration": "Kulumikizana ndi NRB API",
+      "National ID Card": "Khadi la ID ya Dziko",
+      "Optional Demo ID e.g. MW-NRB-8492": "ID ya Chitsanzo (mwachitsanzo MW-NRB-8492)",
+      "Test Biometric Match": "Yesani Kufanana kwa Biometric",
+      "In production Phase 2, National Registration Bureau (NRB) biometric matching verifies parcel custody and PayChangu agent payouts.": "Mu Gawo 2 logwira ntchito, kufananiza kwa biometric kwa NRB kumatsimikizira kusungidwa kwa paselo ndi malipiro a othandizira kudzera mu PayChangu.",
+      "GPS Telemetry Active": "GPS Ikugwira Ntchito",
+      "Live Browser GPS": "GPS ya Msakatuli Nthawi Yomweyo",
+      "Skip & Continue": "Dumphani ndi Kupitiriza",
+      "Continue to Workspace...": "Pitirizani ku Tsamba Logwirira Ntchito...",
       "Minor delay": "Kuchedwa pang'ono",
       "Route:": "Njira:",
       "Status:": "Mkhalidwe:",
@@ -1785,6 +1819,23 @@ window.addEventListener("DOMContentLoaded", initApp);
       "Operator Ops": "Ntchito za Opaleshoni"
     },
     tum: {
+      "Role Verification & Location Check": "Kukhozga Udindo na Malo",
+      "Select your session role below (Sender / Receiver, Driver / Agent, or Operator)": "Sankhani udindo winu pasi apa (Wakutumizga / Wakupokera, Dalaivala / Mwimiliri, panji Wakwendeska)",
+      "Sender / Receiver": "Wakutumizga / Wakupokera",
+      "Driver / Agent": "Dalaivala / Mwimiliri",
+      "Operator": "Wakwendeska",
+      "Face ID + Malawi National ID": "Face ID + ID ya Chalo cha Malawi",
+      "Phase 2 Roadmap": "Ndondomeko ya Chigawo 2",
+      "Biometric Liveness": "Kuzindikira Munthu Wamoyo",
+      "NRB API Integration": "Kukolerana na NRB API",
+      "National ID Card": "Khadi la ID ya Chalo",
+      "Optional Demo ID e.g. MW-NRB-8492": "ID ya Chiyelezgero (mwachiyelezgero MW-NRB-8492)",
+      "Test Biometric Match": "Ezyani Kukolerana kwa Biometric",
+      "In production Phase 2, National Registration Bureau (NRB) biometric matching verifies parcel custody and PayChangu agent payouts.": "Mu Chigawo 2 cha ntchito, kukolerana kwa biometric kwa NRB kukukhozga kusungika kwa katundu na malipiro gha ŵimiliri kwizira mu PayChangu.",
+      "GPS Telemetry Active": "GPS Yikugwira Ntchito",
+      "Live Browser GPS": "GPS ya Msakatuli Pa Nyengo Yeneyiyo",
+      "Skip & Continue": "Jumphani na Kulutilira",
+      "Continue to Workspace...": "Lutilirani ku Malo Ghantchito...",
       "Minor delay": "Kuchedwa pachoko",
       "Route:": "Nthowa:",
       "Status:": "Mbiri:",
@@ -1853,6 +1904,13 @@ window.addEventListener("DOMContentLoaded", initApp);
       nodes.forEach((node) => {
         let text = node.nodeValue;
         let changed = false;
+
+        // Clean up any leftover "Nzika" in Chichewa UI text
+        if (lang === "ny" && /\bNzika\b/.test(text)) {
+          text = text.replace(/\bNzika\b/g, "Wotumiza / Wolandira");
+          changed = true;
+        }
+
         Object.keys(EXTRA_DICT.en).forEach((canonicalKey) => {
           const targetVal = map[canonicalKey];
           if (!targetVal) return;
@@ -1869,6 +1927,7 @@ window.addEventListener("DOMContentLoaded", initApp);
             }
           });
         });
+
         if (changed && text !== node.nodeValue) {
           node.nodeValue = text;
         }
