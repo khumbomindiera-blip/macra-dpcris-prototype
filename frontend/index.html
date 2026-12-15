@@ -1740,6 +1740,9 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 <script id="dpcris-i18n-completion-patch">
 (function () {
+  if (window.__dpcrisI18nPatchInstalled) return;
+  window.__dpcrisI18nPatchInstalled = true;
+
   const EXTRA_DICT = {
     en: {
       "Minor delay": "Minor delay",
@@ -1803,6 +1806,10 @@ window.addEventListener("DOMContentLoaded", initApp);
     }
   };
 
+  let isApplying = false;
+  let scheduledTimer = null;
+  let observer = null;
+
   function getActiveLang() {
     const sel = document.querySelector("header select, select[aria-label*='language' i], #langSelect");
     const val = (sel && sel.value) || window.currentLang || localStorage.getItem("dpcris_lang") || "en";
@@ -1813,77 +1820,90 @@ window.addEventListener("DOMContentLoaded", initApp);
   }
 
   function applyExtraTranslations() {
-    const lang = getActiveLang();
-    const map = EXTRA_DICT[lang] || EXTRA_DICT.en;
-    const enMap = EXTRA_DICT.en;
+    if (isApplying || !document.body) return;
+    isApplying = true;
+    if (observer) observer.disconnect();
 
-    const reverseLookup = {};
-    Object.keys(enMap).forEach((k) => {
-      reverseLookup[enMap[k].toLowerCase()] = k;
-    });
-    ["ny", "tum"].forEach((code) => {
-      Object.entries(EXTRA_DICT[code]).forEach(([key, translated]) => {
-        reverseLookup[translated.toLowerCase()] = key;
+    try {
+      const lang = getActiveLang();
+      const map = EXTRA_DICT[lang] || EXTRA_DICT.en;
+      const enMap = EXTRA_DICT.en;
+
+      const reverseLookup = {};
+      Object.keys(enMap).forEach((k) => {
+        reverseLookup[enMap[k].toLowerCase()] = k;
       });
-    });
-
-    // Translate text nodes (excluding script/style/select)
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    const nodes = [];
-    let n;
-    while ((n = walker.nextNode())) {
-      const parentTag = n.parentElement && n.parentElement.tagName;
-      if (!parentTag || ["SCRIPT", "STYLE", "OPTION", "TEXTAREA"].includes(parentTag)) continue;
-      const raw = n.nodeValue;
-      if (!raw || !raw.trim()) continue;
-      nodes.push(n);
-    }
-
-    nodes.forEach((node) => {
-      let text = node.nodeValue;
-      Object.entries(EXTRA_DICT.en).forEach(([canonicalKey]) => {
-        const targetVal = map[canonicalKey];
-        if (!targetVal) return;
-        const candidates = [
-          canonicalKey,
-          EXTRA_DICT.ny[canonicalKey],
-          EXTRA_DICT.tum[canonicalKey]
-        ].filter(Boolean);
-
-        candidates.forEach((cand) => {
-          if (cand !== targetVal && text.includes(cand)) {
-            text = text.split(cand).join(targetVal);
-          }
+      ["ny", "tum"].forEach((code) => {
+        Object.entries(EXTRA_DICT[code]).forEach(([key, translated]) => {
+          reverseLookup[translated.toLowerCase()] = key;
         });
       });
-      if (text !== node.nodeValue) {
-        node.nodeValue = text;
-      }
-    });
 
-    // Translate <option> items
-    document.querySelectorAll("select option").forEach((opt) => {
-      const current = (opt.textContent || "").trim();
-      const key = reverseLookup[current.toLowerCase()];
-      if (key && map[key]) {
-        opt.textContent = map[key];
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) {
+        const parentTag = n.parentElement && n.parentElement.tagName;
+        if (!parentTag || ["SCRIPT", "STYLE", "OPTION", "TEXTAREA"].includes(parentTag)) continue;
+        const raw = n.nodeValue;
+        if (!raw || !raw.trim()) continue;
+        nodes.push(n);
       }
-    });
 
-    // Translate input / textarea placeholders
-    document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((el) => {
-      const ph = (el.getAttribute("placeholder") || "").trim();
-      const key = reverseLookup[ph.toLowerCase()];
-      if (key && map[key]) {
-        el.setAttribute("placeholder", map[key]);
+      nodes.forEach((node) => {
+        let text = node.nodeValue;
+        let changed = false;
+        Object.keys(EXTRA_DICT.en).forEach((canonicalKey) => {
+          const targetVal = map[canonicalKey];
+          if (!targetVal) return;
+          const candidates = [
+            canonicalKey,
+            EXTRA_DICT.ny[canonicalKey],
+            EXTRA_DICT.tum[canonicalKey]
+          ].filter(Boolean);
+
+          candidates.forEach((cand) => {
+            if (cand !== targetVal && text.includes(cand)) {
+              text = text.split(cand).join(targetVal);
+              changed = true;
+            }
+          });
+        });
+        if (changed && text !== node.nodeValue) {
+          node.nodeValue = text;
+        }
+      });
+
+      document.querySelectorAll("select option").forEach((opt) => {
+        const current = (opt.textContent || "").trim();
+        const key = reverseLookup[current.toLowerCase()];
+        if (key && map[key] && opt.textContent !== map[key]) {
+          opt.textContent = map[key];
+        }
+      });
+
+      document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((el) => {
+        const ph = (el.getAttribute("placeholder") || "").trim();
+        const key = reverseLookup[ph.toLowerCase()];
+        if (key && map[key] && el.getAttribute("placeholder") !== map[key]) {
+          el.setAttribute("placeholder", map[key]);
+        }
+      });
+    } finally {
+      isApplying = false;
+      if (observer && document.body) {
+        observer.observe(document.body, { childList: true, subtree: true });
       }
-    });
+    }
   }
 
-  // Re-run whenever DOM updates (e.g. after Fufuzani Paselo renders tracking card) or language changes
-  const observer = new MutationObserver(() => {
-    applyExtraTranslations();
-  });
+  function scheduleTranslations() {
+    if (isApplying) return;
+    if (scheduledTimer) clearTimeout(scheduledTimer);
+    scheduledTimer = setTimeout(applyExtraTranslations, 150);
+  }
+
+  observer = new MutationObserver(scheduleTranslations);
 
   document.addEventListener("DOMContentLoaded", () => {
     applyExtraTranslations();
@@ -1892,7 +1912,7 @@ window.addEventListener("DOMContentLoaded", initApp);
 
   document.addEventListener("change", (e) => {
     if (e.target && e.target.tagName === "SELECT") {
-      setTimeout(applyExtraTranslations, 50);
+      scheduleTranslations();
     }
   });
 
