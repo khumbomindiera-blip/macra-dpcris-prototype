@@ -175,6 +175,33 @@
     }
   }
 </style>
+<style id="dpcris-modal-scroll-fix">
+  /* Keep modal backdrop locked so background page does not scroll under modal */
+  [id*="modal"], [class*="modal-backdrop"], [role="dialog"] {
+    overscroll-behavior: contain;
+  }
+
+  @media (max-width: 640px) {
+    [role="dialog"], [id*="Modal"] > div, [id*="modal"] > div {
+      max-height: 82dvh !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      overscroll-behavior: contain !important;
+      margin-top: 0.75rem !important;
+      margin-bottom: 4.5rem !important;
+      padding-bottom: 1.5rem !important;
+    }
+
+    /* Ensure primary submit/open button inside modal is easy to reach without bottom-bar collision */
+    [role="dialog"] button[type="submit"],
+    [id*="Modal"] button[onclick*="open"],
+    [id*="modal"] button[onclick*="open"] {
+      position: sticky !important;
+      bottom: 0.25rem !important;
+      z-index: 20 !important;
+    }
+  }
+</style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
 
@@ -195,7 +222,7 @@
             <span class="font-display font-bold text-base text-on-surface leading-tight" data-i18n="app_title">MACRA Parcel &amp; Courier Portal</span>
             <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-primary-container text-on-primary-container">DPCRIS v2</span>
           </div>
-          <span class="text-xs text-on-surface-variant" data-i18n="app_subtitle">Malawi Communications Regulatory Authority | Proposal Prototype</span>
+          <span class="text-xs text-on-surface-variant" data-i18n="app_subtitle">Malawi Communications Regulatory Authority</span>
         </div>
       </div>
 
@@ -898,7 +925,7 @@ function formatMwk(val) {
 const I18N = {
   en: {
     app_title: "MACRA Parcel & Courier Portal",
-    app_subtitle: "Malawi Communications Regulatory Authority | Proposal Prototype",
+    app_subtitle: "Malawi Communications Regulatory Authority",
     btn_switch_role: "Switch Role",
     who_title: "Welcome to DPCRIS Malawi — Who are you?",
     who_sub: "Choose your access portal below. Senders / Receivers, Drivers, and Operators share one verified session switcher; MACRA Officers enter the national oversight command centre.",
@@ -1690,4 +1717,5 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 </html>
+
 
