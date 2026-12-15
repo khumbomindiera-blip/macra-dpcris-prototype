@@ -873,7 +873,7 @@
             Skip &amp; Continue
           </button>
           <button type="button" onclick="closeRolePopup(true)" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-sm font-semibold transition-colors">
-            <span id="modalContinueLabel">Continue to Sender / Receiver Workspace</span>
+            <span id="modalContinueLabel">Continue to Parcel Tracking</span>
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
             </svg>
@@ -1241,7 +1241,7 @@ function selectModalRoleTab(role) {
     }
   });
   const labels = {
-    citizen: "Continue to Sender / Receiver Workspace",
+    citizen: "Continue to Parcel Tracking",
     driver: "Continue to Driver / Agent Workspace",
     operator: "Continue to Operator Workspace"
   };
@@ -1761,8 +1761,8 @@ window.addEventListener("DOMContentLoaded", initApp);
       "GPS Telemetry Active": "GPS Telemetry Active",
       "Live Browser GPS": "Live Browser GPS",
       "Skip & Continue": "Skip & Continue",
-      "Continue to Workspace...": "Continue to Workspace...",
       "Minor delay": "Minor delay",
+      "Serious delay": "Serious delay",
       "Route:": "Route:",
       "Status:": "Status:",
       "Fee Paid (PayChangu / POS):": "Fee Paid (PayChangu / POS):",
@@ -1783,10 +1783,10 @@ window.addEventListener("DOMContentLoaded", initApp);
     },
     ny: {
       "Role Verification & Location Check": "Kutsimikizira Udindo ndi Malo",
-      "Select your session role below (Sender / Receiver, Driver / Agent, or Operator)": "Sankhani udindo wanu pansipa (Wotumiza / Wolandira, Dalaivala / Wothandizira, kapena Woyendetsa)",
+      "Select your session role below (Sender / Receiver, Driver / Agent, or Operator)": "Sankhani udindo wanu pansipa (Wotumiza / Wolandira, Dalaivala / Wothandizira, kapena Woyang'anira Kampani)",
       "Sender / Receiver": "Wotumiza / Wolandira",
       "Driver / Agent": "Dalaivala / Wothandizira",
-      "Operator": "Woyendetsa",
+      "Operator": "Woyang'anira Kampani",
       "Face ID + Malawi National ID": "Face ID + Chiphaso cha Nzika cha Malawi",
       "Phase 2 Roadmap": "Ndondomeko ya Gawo 2",
       "Biometric Liveness": "Kuzindikira Nkhope Yamoyo",
@@ -1798,8 +1798,8 @@ window.addEventListener("DOMContentLoaded", initApp);
       "GPS Telemetry Active": "GPS Ikugwira Ntchito",
       "Live Browser GPS": "GPS ya Msakatuli Nthawi Yomweyo",
       "Skip & Continue": "Dumphani ndi Kupitiriza",
-      "Continue to Workspace...": "Pitirizani ku Tsamba Logwirira Ntchito...",
       "Minor delay": "Kuchedwa pang'ono",
+      "Serious delay": "Kuchedwa kwakukulu",
       "Route:": "Njira:",
       "Status:": "Mkhalidwe:",
       "Fee Paid (PayChangu / POS):": "Malipiro Olipidwa (PayChangu / POS):",
@@ -1816,14 +1816,14 @@ window.addEventListener("DOMContentLoaded", initApp);
       "Describe what happened...": "Fotokozani zomwe zachitika...",
       "Session Verified": "Gawo Latsimikiziridwa",
       "ID & GPS Check": "Kufufuza ID ndi GPS",
-      "Operator Ops": "Ntchito za Opaleshoni"
+      "Operator Ops": "Woyang'anira Kampani (Ops)"
     },
     tum: {
       "Role Verification & Location Check": "Kukhozga Udindo na Malo",
-      "Select your session role below (Sender / Receiver, Driver / Agent, or Operator)": "Sankhani udindo winu pasi apa (Wakutumizga / Wakupokera, Dalaivala / Mwimiliri, panji Wakwendeska)",
+      "Select your session role below (Sender / Receiver, Driver / Agent, or Operator)": "Sankhani udindo winu pasi apa (Wakutumizga / Wakupokera, Dalaivala / Mwimiliri, panji Wakuwona Kampani)",
       "Sender / Receiver": "Wakutumizga / Wakupokera",
       "Driver / Agent": "Dalaivala / Mwimiliri",
-      "Operator": "Wakwendeska",
+      "Operator": "Wakuwona Kampani",
       "Face ID + Malawi National ID": "Face ID + ID ya Chalo cha Malawi",
       "Phase 2 Roadmap": "Ndondomeko ya Chigawo 2",
       "Biometric Liveness": "Kuzindikira Munthu Wamoyo",
@@ -1835,8 +1835,8 @@ window.addEventListener("DOMContentLoaded", initApp);
       "GPS Telemetry Active": "GPS Yikugwira Ntchito",
       "Live Browser GPS": "GPS ya Msakatuli Pa Nyengo Yeneyiyo",
       "Skip & Continue": "Jumphani na Kulutilira",
-      "Continue to Workspace...": "Lutilirani ku Malo Ghantchito...",
       "Minor delay": "Kuchedwa pachoko",
+      "Serious delay": "Kuchedwa chomene",
       "Route:": "Nthowa:",
       "Status:": "Mbiri:",
       "Fee Paid (PayChangu / POS):": "Ndalama Zakulipira (PayChangu / POS):",
@@ -1853,7 +1853,7 @@ window.addEventListener("DOMContentLoaded", initApp);
       "Describe what happened...": "Longosorani ivyo vyachitika...",
       "Session Verified": "Nyengo Yakukhozgeka",
       "ID & GPS Check": "Kuwona ID na GPS",
-      "Operator Ops": "Milimo ya Opaleshoni"
+      "Operator Ops": "Wakuwona Kampani (Ops)"
     }
   };
 
@@ -1870,6 +1870,35 @@ window.addEventListener("DOMContentLoaded", initApp);
     return "en";
   }
 
+  function getActivePersona() {
+    if (typeof window.pendingPersona === "string" && window.pendingPersona) {
+      return window.pendingPersona.toLowerCase();
+    }
+    const activeTab = document.querySelector('[role="tab"][aria-selected="true"], [data-role].active, [data-persona].active');
+    if (activeTab) {
+      return (activeTab.getAttribute("data-role") || activeTab.getAttribute("data-persona") || activeTab.textContent || "").toLowerCase();
+    }
+    return "citizen";
+  }
+
+  function getContinueLabel(lang, persona) {
+    const isCitizen = persona.includes("citizen") || persona.includes("sender") || persona.includes("receiver");
+    const isDriver = persona.includes("driver") || persona.includes("agent");
+    if (lang === "ny") {
+      if (isCitizen) return "Pitirizani ku Kulondolera Paselo";
+      if (isDriver) return "Pitirizani ku Tsamba la Dalaivala / Wothandizira";
+      return "Pitirizani ku Tsamba la Woyang'anira Kampani";
+    }
+    if (lang === "tum") {
+      if (isCitizen) return "Lutilirani ku Kulondezga Katundu";
+      if (isDriver) return "Lutilirani ku Malo gha Dalaivala / Mwimiliri";
+      return "Lutilirani ku Malo gha Wakuwona Kampani";
+    }
+    if (isCitizen) return "Continue to Parcel Tracking";
+    if (isDriver) return "Continue to Driver / Agent Workspace";
+    return "Continue to Operator Workspace";
+  }
+
   function applyExtraTranslations() {
     if (isApplying || !document.body) return;
     isApplying = true;
@@ -1877,8 +1906,18 @@ window.addEventListener("DOMContentLoaded", initApp);
 
     try {
       const lang = getActiveLang();
+      const persona = getActivePersona();
       const map = EXTRA_DICT[lang] || EXTRA_DICT.en;
       const enMap = EXTRA_DICT.en;
+
+      // 1. Directly update the modal Continue button by ID (#modalContinueLabel)
+      const continueEl = document.getElementById("modalContinueLabel");
+      if (continueEl) {
+        const desired = getContinueLabel(lang, persona);
+        if (continueEl.textContent.trim() !== desired) {
+          continueEl.textContent = desired;
+        }
+      }
 
       const reverseLookup = {};
       Object.keys(enMap).forEach((k) => {
@@ -1896,6 +1935,7 @@ window.addEventListener("DOMContentLoaded", initApp);
       while ((n = walker.nextNode())) {
         const parentTag = n.parentElement && n.parentElement.tagName;
         if (!parentTag || ["SCRIPT", "STYLE", "OPTION", "TEXTAREA"].includes(parentTag)) continue;
+        if (continueEl && continueEl.contains(n)) continue;
         const raw = n.nodeValue;
         if (!raw || !raw.trim()) continue;
         nodes.push(n);
@@ -1905,31 +1945,28 @@ window.addEventListener("DOMContentLoaded", initApp);
         let text = node.nodeValue;
         let changed = false;
 
-        // Clean up any leftover "Nzika" in Chichewa UI text
-        if (lang === "ny" && /\bNzika\b/.test(text)) {
-          text = text.replace(/\bNzika\b/g, "Wotumiza / Wolandira");
+        if (/Continue to .*Workspace\.*/i.test(text) || /^Continue to Workspace\.*$/i.test(text.trim())) {
+          text = getContinueLabel(lang, persona);
           changed = true;
         }
 
-        if (lang === "tum" && /Continue to .*Workspace\.*/i.test(text)) {
-          text = text.replace(/Continue to .*Workspace\.*/gi, "Lutilirani ku Malo Ghantchito...");
-          changed = true;
-        }
-
-        if (lang === "en" && /Continue to .*Workspace\.*/i.test(text)) {
-          if (/sender|receiver|citizen/i.test(text)) {
-            text = text.replace(/Continue to .*Workspace\.*/gi, "Continue to Parcel Tracking");
+        if (lang === "ny") {
+          if (text.includes("Chiphaso cha Wotumiza / Wolandira cha Malawi")) {
+            text = text.replace(/Chiphaso cha Wotumiza \/ Wolandira cha Malawi/g, "Chiphaso cha Nzika cha Malawi");
             changed = true;
           }
-        }
-
-        if (lang === "tum" && (/Continue to .*Workspace\.*/i.test(text) || /Lutilirani ku Malo Ghantchito\.*/i.test(text))) {
-          const isSenderReceiverTum = /sender|receiver|wakutumizga|wakupokera|citizen|nzika/i.test(text);
-          const targetTum = isSenderReceiverTum
-            ? "Lutilirani ku Kulondezga Katundu"
-            : "Lutilirani ku Malo Ghantchito...";
-          text = text.replace(/(Continue to .*Workspace\.*|Lutilirani ku Malo Ghantchito\.*)/gi, targetTum);
-          changed = true;
+          if (text.includes("Woyendetsa Ops")) {
+            text = text.replace(/Woyendetsa Ops/g, "Woyang'anira Kampani (Ops)");
+            changed = true;
+          }
+          if (/\bWoyendetsa\b/.test(text)) {
+            text = text.replace(/\bWoyendetsa\b/g, "Woyang'anira Kampani");
+            changed = true;
+          }
+          if (/\bNzika\b/.test(text)) {
+            text = text.replace(/\bNzika\b/g, "Wotumiza / Wolandira");
+            changed = true;
+          }
         }
 
         Object.keys(EXTRA_DICT.en).forEach((canonicalKey) => {
@@ -1980,7 +2017,7 @@ window.addEventListener("DOMContentLoaded", initApp);
   function scheduleTranslations() {
     if (isApplying) return;
     if (scheduledTimer) clearTimeout(scheduledTimer);
-    scheduledTimer = setTimeout(applyExtraTranslations, 150);
+    scheduledTimer = setTimeout(applyExtraTranslations, 100);
   }
 
   observer = new MutationObserver(scheduleTranslations);
@@ -1988,6 +2025,12 @@ window.addEventListener("DOMContentLoaded", initApp);
   document.addEventListener("DOMContentLoaded", () => {
     applyExtraTranslations();
     observer.observe(document.body, { childList: true, subtree: true });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (e.target && e.target.closest('[role="tab"], button')) {
+      scheduleTranslations();
+    }
   });
 
   document.addEventListener("change", (e) => {
@@ -2001,6 +2044,7 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 </html>
+
 
 
 
