@@ -1911,6 +1911,11 @@ window.addEventListener("DOMContentLoaded", initApp);
           changed = true;
         }
 
+        if (lang === "tum" && /Continue to .*Workspace\.*/i.test(text)) {
+          text = text.replace(/Continue to .*Workspace\.*/gi, "Lutilirani ku Malo Ghantchito...");
+          changed = true;
+        }
+
         Object.keys(EXTRA_DICT.en).forEach((canonicalKey) => {
           const targetVal = map[canonicalKey];
           if (!targetVal) return;
@@ -1980,6 +1985,7 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 </html>
+
 
 
 
