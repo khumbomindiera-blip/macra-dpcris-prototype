@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -97,6 +97,84 @@
     th { color: #475569; font-weight: 600; background: #F8FAFC; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
     .sub-tabs button.active { background: #0B3B60; color: #FFFFFF; border-color: #0B3B60; }
   </style>
+<style id="dpcris-mobile-ux-fix">
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  @media (max-width: 640px) {
+    /* Prevent sticky top header from clipping title or squeezing controls */
+    header, header > div, nav {
+      height: auto !important;
+      min-height: 3.5rem !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+
+    header > div {
+      flex-wrap: wrap !important;
+      gap: 0.5rem !important;
+      padding: 0.625rem 0.75rem !important;
+    }
+
+    /* Brand title block takes full top row cleanly without vertical word-stacking */
+    header > div > div:first-child {
+      flex: 1 1 100% !important;
+      min-width: 0 !important;
+    }
+
+    header h1, header .font-bold, header [class*="text-lg"], header [class*="text-base"] {
+      font-size: 0.925rem !important;
+      line-height: 1.25 !important;
+      white-space: normal !important;
+    }
+
+    /* Condense long regulatory subtitle on small phones so it doesn't wrap 4 lines */
+    header p {
+      font-size: 0.7rem !important;
+      line-height: 1.2 !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      max-width: 88vw !important;
+    }
+
+    /* Right-side Switch Role + Language controls sit neatly on row 2 without clipping */
+    header > div > div:last-child {
+      flex: 1 1 100% !important;
+      justify-content: flex-end !important;
+      gap: 0.5rem !important;
+      width: 100% !important;
+    }
+
+    header button, header select {
+      font-size: 0.75rem !important;
+      padding: 0.375rem 0.625rem !important;
+      max-width: 48% !important;
+    }
+
+    /* Prevent hero heading overlap */
+    main h1, main h2:first-of-type {
+      font-size: 1.5rem !important;
+      line-height: 1.25 !important;
+      word-break: break-word !important;
+    }
+
+    /* Stack the 3 role action buttons cleanly on mobile so "Sender / Receiver" doesn't wrap awkwardly */
+    article .grid-cols-3 {
+      grid-template-columns: 1fr !important;
+      gap: 0.5rem !important;
+    }
+
+    /* Make workspace switcher tabs horizontally scrollable on phones */
+    [id^="wsTab-"] {
+      font-size: 0.75rem !important;
+      padding: 0.45rem 0.65rem !important;
+      white-space: nowrap !important;
+    }
+  }
+</style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
 
@@ -151,7 +229,7 @@
           Welcome to DPCRIS Malawi — Who are you?
         </h1>
         <p class="text-base text-on-surface-variant" data-i18n="who_sub">
-          Choose your access portal below. Citizens, Drivers, and Operators share one verified session switcher; MACRA Officers enter the national oversight command centre.
+          Choose your access portal below. Senders / Receivers, Drivers, and Operators share one verified session switcher; MACRA Officers enter the national oversight command centre.
         </p>
       </div>
 
@@ -168,7 +246,7 @@
                 </svg>
               </div>
               <div class="flex flex-wrap gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-xs font-semibold text-on-surface">Citizen</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-xs font-semibold text-on-surface">Sender / Receiver</span>
                 <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-xs font-semibold text-on-surface">Driver / Agent</span>
                 <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-xs font-semibold text-on-surface">Operator</span>
               </div>
@@ -176,7 +254,7 @@
 
             <div>
               <h2 class="font-display text-xl font-bold text-on-surface mb-1.5" data-i18n="group_public_title">
-                Citizen, Courier Driver &amp; Operator Portal
+                Sender / Receiver, Driver &amp; Operator Portal
               </h2>
               <p class="text-sm text-on-surface-variant mb-4" data-i18n="group_public_desc">
                 One unified workspace with instant role tabs: track parcels &amp; MWK tariffs, scan QR codes &amp; confirm delivery handovers, or upload operator manifest feeds.
@@ -185,7 +263,7 @@
               <!-- Quick direct-role pill shortcuts inside the card -->
               <div class="grid grid-cols-3 gap-2 pt-2" onclick="event.stopPropagation()">
                 <button type="button" onclick="openPublicIndustryModal('citizen')" class="py-2 px-2.5 rounded-lg bg-surface hover:bg-primary-container border border-outline-variant hover:border-primary text-xs font-semibold text-on-surface text-center transition-colors">
-                  Citizen Tracking
+                  Sender / Receiver
                 </button>
                 <button type="button" onclick="openPublicIndustryModal('driver')" class="py-2 px-2.5 rounded-lg bg-surface hover:bg-primary-container border border-outline-variant hover:border-primary text-xs font-semibold text-on-surface text-center transition-colors">
                   Driver / Agent
@@ -247,7 +325,7 @@
     <div id="nonMacraWorkspaceBar" style="display:none;" class="mb-6 bg-surface-container-lowest border border-outline-variant rounded-xl p-2 flex flex-wrap items-center justify-between gap-3 shadow-sm">
       <div class="grid grid-cols-3 gap-1.5 p-1 rounded-lg bg-surface-container-low border border-outline-variant flex-1 min-w-[280px]" role="tablist" aria-label="Switch Non-MACRA workspace role">
         <button type="button" id="wsTab-citizen" onclick="openPersonaDirectly('citizen')" class="py-2 px-3 rounded-md text-xs sm:text-sm font-semibold transition-colors">
-          Citizen Tracking
+          Sender / Receiver
         </button>
         <button type="button" id="wsTab-driver" onclick="openPersonaDirectly('driver')" class="py-2 px-3 rounded-md text-xs sm:text-sm font-semibold transition-colors">
           Driver / Agent
@@ -658,7 +736,7 @@
           <!-- Non-MACRA Role Selector Tabs (Citizen | Driver / Agent | Operator) -->
           <div class="grid grid-cols-3 gap-1 p-1 rounded-lg bg-surface-container-low border border-outline-variant" role="tablist" aria-label="Select Non-MACRA role">
             <button type="button" role="tab" data-role-tab="citizen" onclick="selectModalRoleTab('citizen')" aria-selected="true" class="role-tab py-1.5 px-2 rounded-md bg-surface-container-lowest text-on-surface shadow-sm text-xs font-semibold transition-colors">
-              Citizen
+              Sender / Receiver
             </button>
             <button type="button" role="tab" data-role-tab="driver" onclick="selectModalRoleTab('driver')" aria-selected="false" class="role-tab py-1.5 px-2 rounded-md text-on-surface-variant hover:text-on-surface text-xs font-semibold transition-colors">
               Driver / Agent
@@ -745,7 +823,7 @@
             Skip &amp; Continue
           </button>
           <button type="button" onclick="closeRolePopup(true)" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-sm font-semibold transition-colors">
-            <span id="modalContinueLabel">Continue to Citizen Workspace</span>
+            <span id="modalContinueLabel">Continue to Sender / Receiver Workspace</span>
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
             </svg>
@@ -823,8 +901,8 @@ const I18N = {
     app_subtitle: "Malawi Communications Regulatory Authority | Proposal Prototype",
     btn_switch_role: "Switch Role",
     who_title: "Welcome to DPCRIS Malawi — Who are you?",
-    who_sub: "Choose your access portal below. Citizens, Drivers, and Operators share one verified session switcher; MACRA Officers enter the national oversight command centre.",
-    group_public_title: "Citizen, Courier Driver & Operator Portal",
+    who_sub: "Choose your access portal below. Senders / Receivers, Drivers, and Operators share one verified session switcher; MACRA Officers enter the national oversight command centre.",
+    group_public_title: "Sender / Receiver, Driver & Operator Portal",
     group_public_desc: "One unified workspace with instant role tabs: track parcels & MWK tariffs, scan QR codes & confirm delivery handovers, or upload operator manifest feeds.",
     group_public_btn: "Verify & Open Public / Industry Workspace",
     role_macra_title: "MACRA Regulator / Officer",
@@ -1113,7 +1191,7 @@ function selectModalRoleTab(role) {
     }
   });
   const labels = {
-    citizen: "Continue to Citizen Workspace",
+    citizen: "Continue to Sender / Receiver Workspace",
     driver: "Continue to Driver / Agent Workspace",
     operator: "Continue to Operator Workspace"
   };
@@ -1612,3 +1690,4 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 </html>
+
