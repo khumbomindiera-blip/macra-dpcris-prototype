@@ -1916,6 +1916,22 @@ window.addEventListener("DOMContentLoaded", initApp);
           changed = true;
         }
 
+        if (lang === "en" && /Continue to .*Workspace\.*/i.test(text)) {
+          if (/sender|receiver|citizen/i.test(text)) {
+            text = text.replace(/Continue to .*Workspace\.*/gi, "Continue to Parcel Tracking");
+            changed = true;
+          }
+        }
+
+        if (lang === "tum" && (/Continue to .*Workspace\.*/i.test(text) || /Lutilirani ku Malo Ghantchito\.*/i.test(text))) {
+          const isSenderReceiverTum = /sender|receiver|wakutumizga|wakupokera|citizen|nzika/i.test(text);
+          const targetTum = isSenderReceiverTum
+            ? "Lutilirani ku Kulondezga Katundu"
+            : "Lutilirani ku Malo Ghantchito...";
+          text = text.replace(/(Continue to .*Workspace\.*|Lutilirani ku Malo Ghantchito\.*)/gi, targetTum);
+          changed = true;
+        }
+
         Object.keys(EXTRA_DICT.en).forEach((canonicalKey) => {
           const targetVal = map[canonicalKey];
           if (!targetVal) return;
@@ -1985,6 +2001,7 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 </html>
+
 
 
 
