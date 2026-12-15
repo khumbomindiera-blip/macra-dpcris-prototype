@@ -1738,8 +1738,170 @@ async function initApp() {
 
 window.addEventListener("DOMContentLoaded", initApp);
 </script>
+<script id="dpcris-i18n-completion-patch">
+(function () {
+  const EXTRA_DICT = {
+    en: {
+      "Minor delay": "Minor delay",
+      "Route:": "Route:",
+      "Status:": "Status:",
+      "Fee Paid (PayChangu / POS):": "Fee Paid (PayChangu / POS):",
+      "Approved Tariff:": "Approved Tariff:",
+      "Standard Tariff": "Standard Tariff",
+      "Promised Delivery:": "Promised Delivery:",
+      "Registered": "Registered",
+      "Dispatched": "Dispatched",
+      "In transit": "In transit",
+      "Delayed delivery": "Delayed delivery",
+      "Overcharge above tariff": "Overcharge above tariff",
+      "Damaged or lost item": "Damaged or lost item",
+      "Poor customer service": "Poor customer service",
+      "Describe what happened...": "Describe what happened...",
+      "Session Verified": "Session Verified",
+      "ID & GPS Check": "ID & GPS Check",
+      "Operator Ops": "Operator Ops"
+    },
+    ny: {
+      "Minor delay": "Kuchedwa pang'ono",
+      "Route:": "Njira:",
+      "Status:": "Mkhalidwe:",
+      "Fee Paid (PayChangu / POS):": "Malipiro Olipidwa (PayChangu / POS):",
+      "Approved Tariff:": "Mtengo Wovomerezeka:",
+      "Standard Tariff": "Mtengo Wokhazikika",
+      "Promised Delivery:": "Nthawi Yokhazikika Yoperekera:",
+      "Registered": "Zalembetsedwa",
+      "Dispatched": "Zatumizidwa",
+      "In transit": "Zili panjira",
+      "Delayed delivery": "Kupereka kwachedwa",
+      "Overcharge above tariff": "Kulipiritsa kopitilira mtengo wovomerezeka",
+      "Damaged or lost item": "Katundu wawonongeka kapena watayika",
+      "Poor customer service": "Ntchito yosakhutiritsa ya makasitomala",
+      "Describe what happened...": "Fotokozani zomwe zachitika...",
+      "Session Verified": "Gawo Latsimikiziridwa",
+      "ID & GPS Check": "Kufufuza ID ndi GPS",
+      "Operator Ops": "Ntchito za Opaleshoni"
+    },
+    tum: {
+      "Minor delay": "Kuchedwa pachoko",
+      "Route:": "Nthowa:",
+      "Status:": "Mbiri:",
+      "Fee Paid (PayChangu / POS):": "Ndalama Zakulipira (PayChangu / POS):",
+      "Approved Tariff:": "Mtengo Wakuzomerezgeka:",
+      "Standard Tariff": "Mtengo Wakuyana",
+      "Promised Delivery:": "Nyengo Yakuperekera:",
+      "Registered": "Vyalembesgeka",
+      "Dispatched": "Vyatumizgika",
+      "In transit": "Vili pa ulendo",
+      "Delayed delivery": "Kupereka kwachedwa",
+      "Overcharge above tariff": "Kulipiriska kuluska mtengo wakuzomerezgeka",
+      "Damaged or lost item": "Katundu wanangika panji watayika",
+      "Poor customer service": "Uteŵeti uwemi yayi wa makasitomala",
+      "Describe what happened...": "Longosorani ivyo vyachitika...",
+      "Session Verified": "Nyengo Yakukhozgeka",
+      "ID & GPS Check": "Kuwona ID na GPS",
+      "Operator Ops": "Milimo ya Opaleshoni"
+    }
+  };
+
+  function getActiveLang() {
+    const sel = document.querySelector("header select, select[aria-label*='language' i], #langSelect");
+    const val = (sel && sel.value) || window.currentLang || localStorage.getItem("dpcris_lang") || "en";
+    const norm = String(val).toLowerCase();
+    if (norm.startsWith("ny") || norm.includes("chichewa")) return "ny";
+    if (norm.startsWith("tum") || norm.includes("tumbuka")) return "tum";
+    return "en";
+  }
+
+  function applyExtraTranslations() {
+    const lang = getActiveLang();
+    const map = EXTRA_DICT[lang] || EXTRA_DICT.en;
+    const enMap = EXTRA_DICT.en;
+
+    const reverseLookup = {};
+    Object.keys(enMap).forEach((k) => {
+      reverseLookup[enMap[k].toLowerCase()] = k;
+    });
+    ["ny", "tum"].forEach((code) => {
+      Object.entries(EXTRA_DICT[code]).forEach(([key, translated]) => {
+        reverseLookup[translated.toLowerCase()] = key;
+      });
+    });
+
+    // Translate text nodes (excluding script/style/select)
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    let n;
+    while ((n = walker.nextNode())) {
+      const parentTag = n.parentElement && n.parentElement.tagName;
+      if (!parentTag || ["SCRIPT", "STYLE", "OPTION", "TEXTAREA"].includes(parentTag)) continue;
+      const raw = n.nodeValue;
+      if (!raw || !raw.trim()) continue;
+      nodes.push(n);
+    }
+
+    nodes.forEach((node) => {
+      let text = node.nodeValue;
+      Object.entries(EXTRA_DICT.en).forEach(([canonicalKey]) => {
+        const targetVal = map[canonicalKey];
+        if (!targetVal) return;
+        const candidates = [
+          canonicalKey,
+          EXTRA_DICT.ny[canonicalKey],
+          EXTRA_DICT.tum[canonicalKey]
+        ].filter(Boolean);
+
+        candidates.forEach((cand) => {
+          if (cand !== targetVal && text.includes(cand)) {
+            text = text.split(cand).join(targetVal);
+          }
+        });
+      });
+      if (text !== node.nodeValue) {
+        node.nodeValue = text;
+      }
+    });
+
+    // Translate <option> items
+    document.querySelectorAll("select option").forEach((opt) => {
+      const current = (opt.textContent || "").trim();
+      const key = reverseLookup[current.toLowerCase()];
+      if (key && map[key]) {
+        opt.textContent = map[key];
+      }
+    });
+
+    // Translate input / textarea placeholders
+    document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((el) => {
+      const ph = (el.getAttribute("placeholder") || "").trim();
+      const key = reverseLookup[ph.toLowerCase()];
+      if (key && map[key]) {
+        el.setAttribute("placeholder", map[key]);
+      }
+    });
+  }
+
+  // Re-run whenever DOM updates (e.g. after Fufuzani Paselo renders tracking card) or language changes
+  const observer = new MutationObserver(() => {
+    applyExtraTranslations();
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    applyExtraTranslations();
+    observer.observe(document.body, { childList: true, subtree: true });
+  });
+
+  document.addEventListener("change", (e) => {
+    if (e.target && e.target.tagName === "SELECT") {
+      setTimeout(applyExtraTranslations, 50);
+    }
+  });
+
+  window.applyExtraTranslations = applyExtraTranslations;
+})();
+</script>
 </body>
 </html>
+
 
 
 
