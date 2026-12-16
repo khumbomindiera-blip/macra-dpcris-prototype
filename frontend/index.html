@@ -225,6 +225,33 @@
     }
   }
 </style>
+<style id="dpcris-tab-bar-fix">
+  @media (max-width: 640px) {
+    /* Target role switcher bar containers holding [id^="wsTab-"] */
+    [id^="wsTab-"] {
+      white-space: normal !important;
+      word-break: break-word !important;
+      overflow-wrap: anywhere !important;
+      text-align: center !important;
+      line-height: 1.2 !important;
+      font-size: 0.72rem !important;
+      padding: 0.45rem 0.35rem !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      flex: 1 1 0 !important;
+    }
+
+    /* Ensure parent flex/grid of wsTab-* doesn't force horizontal overflow or overlap */
+    #wsTab-citizen, #wsTab-driver, #wsTab-operator {
+      white-space: normal !important;
+      overflow-wrap: anywhere !important;
+      line-height: 1.18 !important;
+      font-size: 0.7rem !important;
+      padding: 0.45rem 0.3rem !important;
+      min-width: 0 !important;
+    }
+  }
+</style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
 
@@ -2098,6 +2125,7 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 </html>
+
 
 
 
