@@ -257,6 +257,83 @@
 <style id="dpcris-macra-parcels-css">.macra-pf-bar{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.85rem}.macra-pf-pill{font-size:.74rem;font-weight:600;padding:.3rem .7rem;border-radius:9999px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;cursor:pointer;transition:all .15s}.macra-pf-pill:hover{border-color:#1d4ed8;color:#1d4ed8}.macra-pf-pill.active{background:#0f172a;border-color:#0f172a;color:#fff}</style>
 <style id="dpcris-macra-operators-css">.macra-op-form{background:#f8fafc;border:1px solid #cbd5e1;border-radius:.75rem;padding:1rem;margin-bottom:1rem}.macra-op-card{background:#fff;border:1px solid #e2e8f0;border-radius:.75rem;padding:1rem;display:flex;flex-direction:column;gap:.45rem}.macra-op-id{font-size:.72rem;font-weight:700;color:#64748b;letter-spacing:.03em}.macra-op-name{font-size:.98rem;font-weight:700;color:#0f172a;margin:0}.macra-op-actions{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.35rem}.macra-op-rm{font-size:.72rem;font-weight:600;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:.45rem;padding:.2rem .55rem;cursor:pointer}.macra-op-rm:hover{background:#fee2e2}.macra-op-badge{font-size:.66rem;font-weight:600;color:#334155;background:#f1f5f9;border-radius:9999px;padding:.15rem .5rem}</style>
 <style id="dpcris-macra-risk-css">.macra-rf-bar{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}.macra-rf-pill{display:inline-flex;align-items:center;gap:.4rem;font-size:.74rem;font-weight:600;padding:.32rem .72rem;border-radius:.45rem;border:1px solid #cbd5e1;background:#fff;color:#334155;cursor:pointer;transition:border-color .15s,background-color .15s}.macra-rf-pill:hover{border-color:#0f172a;color:#0f172a}.macra-rf-pill.active{background:#0f172a;border-color:#0f172a;color:#fff}.macra-rf-dot{width:6px;height:6px;border-radius:9999px;background:#64748b}.macra-rf-pill[data-rf="high"] .macra-rf-dot{background:#7f1d1d}.macra-rf-pill[data-rf="medium"] .macra-rf-dot{background:#78350f}.macra-rf-pill[data-rf="low"] .macra-rf-dot{background:#1e3a5f}.macra-rf-pill.active .macra-rf-dot{background:#e2e8f0}#riskTableBody .rounded-full,#riskTableBody [class*="bg-green"],#riskTableBody [class*="bg-emerald"],#riskTableBody [class*="bg-amber"],#riskTableBody [class*="bg-yellow"],#riskTableBody [class*="bg-red"]{background:#f8fafc !important;color:#0f172a !important;border:1px solid #cbd5e1 !important}</style>
+<style id="dpcris-macra-theme-css">
+  /* Global institutional badge neutralization across all MACRA workspaces */
+  .macra-ws-panel table span[class*="rounded"],
+  .macra-ws-panel table div[class*="rounded"],
+  .macra-ws-panel table .badge,
+  .macra-ws-panel table .pill,
+  .macra-ws-panel table [class*="status-"],
+  .macra-ws-panel table [class*="tier-"],
+  .macra-ws-panel table [class*="risk-"],
+  .macra-ws-panel table [class*="sla-"],
+  #dashParcelTableBody span,
+  #riskTableBody span,
+  #alertTableBody span,
+  #traceTableBody span {
+    background-color: #f8fafc !important;
+    background-image: none !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em !important;
+  }
+
+  /* Muted left-accent stripes for status hierarchy (no neon fills) */
+  .macra-ws-panel table [class*="red"],
+  .macra-ws-panel table [class*="rose"],
+  .macra-ws-panel table [class*="danger"],
+  .macra-ws-panel table [class*="high"],
+  .macra-ws-panel table [class*="crit"],
+  .macra-ws-panel table [class*="fail"],
+  .macra-ws-panel table [class*="breach"] {
+    border-left: 3px solid #7f1d1d !important;
+    color: #450a0a !important;
+  }
+
+  .macra-ws-panel table [class*="amber"],
+  .macra-ws-panel table [class*="yellow"],
+  .macra-ws-panel table [class*="orange"],
+  .macra-ws-panel table [class*="warn"],
+  .macra-ws-panel table [class*="risk"],
+  .macra-ws-panel table [class*="delay"],
+  .macra-ws-panel table [class*="medium"],
+  .macra-ws-panel table [class*="med"] {
+    border-left: 3px solid #78350f !important;
+    color: #451a03 !important;
+  }
+
+  .macra-ws-panel table [class*="green"],
+  .macra-ws-panel table [class*="emerald"],
+  .macra-ws-panel table [class*="teal"],
+  .macra-ws-panel table [class*="ok"],
+  .macra-ws-panel table [class*="low"],
+  .macra-ws-panel table [class*="pass"],
+  .macra-ws-panel table [class*="deliver"],
+  .macra-ws-panel table [class*="ontime"] {
+    border-left: 3px solid #14532d !important;
+    color: #052e16 !important;
+  }
+
+  .macra-ws-panel table [class*="blue"],
+  .macra-ws-panel table [class*="sky"],
+  .macra-ws-panel table [class*="indigo"],
+  .macra-ws-panel table [class*="info"],
+  .macra-ws-panel table [class*="transit"] {
+    border-left: 3px solid #1e3a5f !important;
+    color: #0f172a !important;
+  }
+
+  /* Keep the top-level Demo/Synthetic Data pill understated too */
+  .macra-ws-panel [class*="bg-blue-100"],
+  .macra-ws-panel [class*="bg-sky-100"] {
+    background-color: #f1f5f9 !important;
+    color: #334155 !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+</style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
 
@@ -2470,6 +2547,7 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 </html>
+
 
 
 
