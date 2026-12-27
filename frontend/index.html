@@ -719,17 +719,42 @@
           </div>
           <div id="macra-ws-parcels" class="macra-ws-panel">
             <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
-              <h3 class="font-display text-lg font-semibold text-on-surface mb-3" data-i18n="macra_search_heading">Search Any Parcel by ID or District</h3>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h3 class="font-display text-lg font-semibold text-on-surface" data-i18n="macra_search_heading">Search Any Parcel by ID or District</h3>
+                <span id="parcelMatchCount" class="macra-ov-pill">0 consignments</span>
+              </div>
               <div class="flex flex-wrap gap-2">
                 <input id="dashParcelSearch" placeholder="Type Parcel ID (e.g. P0001, P0004) or District (e.g. Lilongwe, Mzuzu)..." onkeydown="if(event.key==='Enter') searchDashboardParcels()" class="flex-1 min-w-[220px] rounded-lg border-outline-variant bg-surface text-on-surface" />
                 <button type="button" onclick="searchDashboardParcels()" class="px-4 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-sm font-semibold" data-i18n="btn_search">Search Parcel</button>
                 <button type="button" onclick="openCameraScanner('dashParcelSearch', true)" class="px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-sm font-semibold" data-i18n="btn_scan_qr">Scan QR</button>
-                <button type="button" onclick="document.getElementById('dashParcelSearch').value=''; searchDashboardParcels();" class="px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-sm font-semibold" data-i18n="btn_show_all">Show All</button>
+                <button type="button" onclick="document.getElementById('dashParcelSearch').value=''; searchDashboardParcels(); setParcelStatusFilter('all');" class="px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-sm font-semibold" data-i18n="btn_show_all">Show All</button>
               </div>
-              <div class="overflow-x-auto mt-4"><table><thead><tr><th>Parcel ID</th><th>Operator</th><th>Route &amp; Miles</th><th>Service</th><th>Status &amp; Fee</th><th>SLA State</th><th>Actions</th></tr></thead><tbody id="dashParcelTableBody"></tbody></table></div>
-              <div id="dashParcelDetailBox" style="display:none;" class="mt-4 pt-4 border-t border-outline-variant"><div class="flex items-center justify-between mb-2"><strong id="dashDetailTitle" class="font-mono text-sm text-primary">Parcel Custody &amp; Evidence</strong><button type="button" onclick="document.getElementById('dashParcelDetailBox').style.display='none'" class="px-3 py-1 rounded-lg bg-surface-container-low border border-outline-variant text-xs font-semibold">Close</button></div><pre id="dashParcelDetailOut"></pre></div>
+              <div class="macra-pf-bar" id="parcelFilterBar" role="group" aria-label="Filter parcels by status">
+                <button type="button" class="macra-pf-pill active" data-pf="all" onclick="setParcelStatusFilter('all')">All</button>
+                <button type="button" class="macra-pf-pill" data-pf="delivered" onclick="setParcelStatusFilter('delivered')">Delivered</button>
+                <button type="button" class="macra-pf-pill" data-pf="transit" onclick="setParcelStatusFilter('transit')">In Transit</button>
+                <button type="button" class="macra-pf-pill" data-pf="delayed" onclick="setParcelStatusFilter('delayed')">Delayed</button>
+                <button type="button" class="macra-pf-pill" data-pf="alert" onclick="setParcelStatusFilter('alert')">SLA / Alert</button>
+              </div>
+              <div class="overflow-x-auto mt-3">
+                <table>
+                  <thead><tr><th>Parcel ID</th><th>Operator</th><th>Route &amp; Miles</th><th>Service</th><th>Status &amp; Fee</th><th>SLA State</th><th>Actions</th></tr></thead>
+                  <tbody id="dashParcelTableBody"></tbody>
+                </table>
+              </div>
+              <div id="dashParcelDetailBox" style="display:none;" class="mt-4 pt-4 border-t border-outline-variant">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <strong id="dashDetailTitle" class="font-mono text-sm text-primary">Parcel Custody &amp; Evidence</strong>
+                  <div class="flex items-center gap-2">
+                    <button type="button" id="copyParcelJsonBtn" onclick="copyParcelDetailJson()" class="px-3 py-1 rounded-lg bg-surface-container-low border border-outline-variant text-xs font-semibold">Copy JSON</button>
+                    <button type="button" onclick="document.getElementById('dashParcelDetailBox').style.display='none'" class="px-3 py-1 rounded-lg bg-surface-container-low border border-outline-variant text-xs font-semibold">Close</button>
+                  </div>
+                </div>
+                <pre id="dashParcelDetailOut"></pre>
+              </div>
             </div>
           </div>
+
           <div id="macra-ws-operators" class="macra-ws-panel">
             <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
               <div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><h3 class="font-display text-lg font-semibold text-on-surface">Licensed Courier &amp; Postal Operators</h3><p class="text-xs text-on-surface-variant">Select an operator to filter oversight records or synchronize with the licensing registry.</p></div><button type="button" onclick="syncLicences(false)" class="px-3 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-sm font-semibold" data-i18n="btn_sync_lic">Sync Licensing Registry</button></div>
@@ -2224,6 +2249,7 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 </html>
+
 
 
 
