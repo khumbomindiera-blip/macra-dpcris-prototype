@@ -254,6 +254,7 @@
 </style>
 <style id="dpcris-macra-spa-css">.macra-spa-shell{display:grid;grid-template-columns:248px minmax(0,1fr);gap:1.5rem;align-items:start}.macra-sidebar{background:#0f172a;color:#f8fafc;border-radius:.75rem;padding:1rem;position:sticky;top:5rem;display:flex;flex-direction:column;gap:1rem}.macra-sidebar-header{border-bottom:1px solid rgba(148,163,184,.25);padding-bottom:.75rem}.macra-sidebar-kicker{display:block;font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#93c5fd}.macra-sidebar-title{font-size:1.05rem;font-weight:700;color:#fff;margin:.15rem 0 0}.macra-nav-list{display:flex;flex-direction:column;gap:.25rem}.macra-nav-item{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;padding:.55rem .75rem;border-radius:.5rem;font-size:.85rem;font-weight:500;color:#cbd5e1;background:transparent;border:1px solid transparent;cursor:pointer}.macra-nav-item:hover{background:rgba(255,255,255,.08);color:#fff}.macra-nav-item.active{background:#1d4ed8;color:#fff;font-weight:600}.macra-nav-dot{width:6px;height:6px;border-radius:9999px;background:currentColor;opacity:.7;flex-shrink:0}.macra-sidebar-footer{border-top:1px solid rgba(148,163,184,.25);padding-top:.75rem;display:flex;flex-direction:column;gap:.5rem}.macra-main{min-width:0}.macra-ws-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:1px solid #e2e8f0}.macra-env-badge{font-size:.7rem;font-weight:600;color:#1e3a8a;background:#dbeafe;border:1px solid #bfdbfe;padding:.25rem .6rem;border-radius:9999px}.macra-ws-panel{display:none}.macra-ws-panel.active{display:block}.macra-quick-card{background:#fff;border:1px solid #e2e8f0;border-radius:.75rem;padding:1rem;cursor:pointer}.macra-quick-card:hover{border-color:#1d4ed8}@media(max-width:900px){.macra-spa-shell{grid-template-columns:1fr}.macra-sidebar{position:static}.macra-nav-list{flex-direction:row;flex-wrap:wrap;gap:.35rem}.macra-nav-item{width:auto;font-size:.75rem;padding:.4rem .65rem}.macra-sidebar-footer{flex-direction:row;flex-wrap:wrap}.macra-sidebar-footer button{width:auto;flex:1 1 140px}}</style>
 <style id="dpcris-macra-overview-css">.macra-ov-kpi8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}@media(max-width:640px){.macra-ov-kpi8{grid-template-columns:repeat(2,minmax(0,1fr))}}.macra-ov-kpi{background:#fff;border:1px solid #e2e8f0;border-left:3px solid #0f172a;border-radius:.5rem;padding:.7rem .85rem}.macra-ov-klabel{display:block;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#64748b}.macra-ov-kval{display:block;font-size:1.25rem;font-weight:700;color:#0f172a;margin-top:.15rem}.macra-ov-kval.ok{color:#15803d}.macra-ov-kval.info{color:#1d4ed8}.macra-ov-kval.warn{color:#b45309}.macra-ov-kval.crit{color:#b91c1c}.macra-ov-card{background:#fff;border:1px solid #e2e8f0;border-radius:.75rem;padding:1rem;display:flex;flex-direction:column;gap:.65rem}.macra-ov-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.macra-ov-title{font-size:.9rem;font-weight:700;color:#0f172a;margin:0}.macra-ov-tag,.macra-ov-pill{font-size:.7rem;font-weight:600;padding:.15rem .5rem;border-radius:9999px;background:#f1f5f9;color:#334155}.macra-ov-link{font-size:.72rem;font-weight:600;color:#1d4ed8;background:none;border:none;cursor:pointer;padding:0}.macra-ov-link:hover{text-decoration:underline}.macra-stack{display:flex;flex-direction:column;gap:.45rem}.macra-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:.78rem;padding:.4rem .55rem;border-radius:.45rem;background:#f8fafc;border:1px solid #e2e8f0}.macra-bars{display:flex;flex-direction:column;gap:.5rem}.macra-bar-row{font-size:.75rem}.macra-bar-meta{display:flex;justify-content:space-between;margin-bottom:.2rem;color:#334155;font-weight:600}.macra-bar-track{height:7px;background:#e2e8f0;border-radius:9999px;overflow:hidden}.macra-bar-fill{height:100%;background:#1d4ed8;border-radius:9999px}.macra-empty{font-size:.78rem;color:#64748b;padding:.5rem 0}</style>
+<style id="dpcris-macra-parcels-css">.macra-pf-bar{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.85rem}.macra-pf-pill{font-size:.74rem;font-weight:600;padding:.3rem .7rem;border-radius:9999px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;cursor:pointer;transition:all .15s}.macra-pf-pill:hover{border-color:#1d4ed8;color:#1d4ed8}.macra-pf-pill.active{background:#0f172a;border-color:#0f172a;color:#fff}</style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
 
@@ -2181,8 +2182,49 @@ window.addEventListener("DOMContentLoaded", initApp);
   document.addEventListener("DOMContentLoaded", () => { wrapDashboardLoader(); syncOverviewFromDom(); setTimeout(syncOverviewFromDom, 600); });
 })();
 </script>
+<script id="dpcris-macra-parcels-js">
+(function(){
+  let currentPf = "all";
+  function applyFilter(){
+    const rows = Array.from(document.querySelectorAll("#dashParcelTableBody tr"));
+    let shown = 0;
+    rows.forEach(tr => {
+      const text = (tr.textContent || "").toLowerCase();
+      let match = true;
+      if (currentPf === "delivered") match = /collected|delivered/.test(text);
+      else if (currentPf === "transit") match = /transit|dispatched/.test(text);
+      else if (currentPf === "delayed") match = /delay|late|kuchedwa/.test(text);
+      else if (currentPf === "alert") match = /serious|critical|failed|overcharge|violation|breach/.test(text);
+      tr.style.display = match ? "" : "none";
+      if (match) shown++;
+    });
+    const cnt = document.getElementById("parcelMatchCount");
+    if (cnt) cnt.textContent = shown + (shown === 1 ? " consignment" : " consignments");
+  }
+  window.setParcelStatusFilter = function(pf){
+    currentPf = pf || "all";
+    document.querySelectorAll(".macra-pf-pill").forEach(b => b.classList.toggle("active", b.getAttribute("data-pf") === currentPf));
+    applyFilter();
+  };
+  window.copyParcelDetailJson = async function(){
+    const pre = document.getElementById("dashParcelDetailOut");
+    const btn = document.getElementById("copyParcelJsonBtn");
+    if (!pre || !pre.textContent) return;
+    try {
+      await navigator.clipboard.writeText(pre.textContent);
+      if (btn) { const old = btn.textContent; btn.textContent = "Copied"; setTimeout(() => { btn.textContent = old; }, 1200); }
+    } catch (_) {}
+  };
+  const tbody = document.getElementById("dashParcelTableBody");
+  if (tbody && window.MutationObserver) {
+    new MutationObserver(() => applyFilter()).observe(tbody, { childList: true });
+  }
+  document.addEventListener("DOMContentLoaded", applyFilter);
+})();
+</script>
 </body>
 </html>
+
 
 
 
