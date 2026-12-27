@@ -256,7 +256,7 @@
 <style id="dpcris-macra-overview-css">.macra-ov-kpi8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}@media(max-width:640px){.macra-ov-kpi8{grid-template-columns:repeat(2,minmax(0,1fr))}}.macra-ov-kpi{background:#fff;border:1px solid #e2e8f0;border-left:3px solid #0f172a;border-radius:.5rem;padding:.7rem .85rem}.macra-ov-klabel{display:block;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#64748b}.macra-ov-kval{display:block;font-size:1.25rem;font-weight:700;color:#0f172a;margin-top:.15rem}.macra-ov-kval.ok{color:#15803d}.macra-ov-kval.info{color:#1d4ed8}.macra-ov-kval.warn{color:#b45309}.macra-ov-kval.crit{color:#b91c1c}.macra-ov-card{background:#fff;border:1px solid #e2e8f0;border-radius:.75rem;padding:1rem;display:flex;flex-direction:column;gap:.65rem}.macra-ov-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.macra-ov-title{font-size:.9rem;font-weight:700;color:#0f172a;margin:0}.macra-ov-tag,.macra-ov-pill{font-size:.7rem;font-weight:600;padding:.15rem .5rem;border-radius:9999px;background:#f1f5f9;color:#334155}.macra-ov-link{font-size:.72rem;font-weight:600;color:#1d4ed8;background:none;border:none;cursor:pointer;padding:0}.macra-ov-link:hover{text-decoration:underline}.macra-stack{display:flex;flex-direction:column;gap:.45rem}.macra-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:.78rem;padding:.4rem .55rem;border-radius:.45rem;background:#f8fafc;border:1px solid #e2e8f0}.macra-bars{display:flex;flex-direction:column;gap:.5rem}.macra-bar-row{font-size:.75rem}.macra-bar-meta{display:flex;justify-content:space-between;margin-bottom:.2rem;color:#334155;font-weight:600}.macra-bar-track{height:7px;background:#e2e8f0;border-radius:9999px;overflow:hidden}.macra-bar-fill{height:100%;background:#1d4ed8;border-radius:9999px}.macra-empty{font-size:.78rem;color:#64748b;padding:.5rem 0}</style>
 <style id="dpcris-macra-parcels-css">.macra-pf-bar{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.85rem}.macra-pf-pill{font-size:.74rem;font-weight:600;padding:.3rem .7rem;border-radius:9999px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;cursor:pointer;transition:all .15s}.macra-pf-pill:hover{border-color:#1d4ed8;color:#1d4ed8}.macra-pf-pill.active{background:#0f172a;border-color:#0f172a;color:#fff}</style>
 <style id="dpcris-macra-operators-css">.macra-op-form{background:#f8fafc;border:1px solid #cbd5e1;border-radius:.75rem;padding:1rem;margin-bottom:1rem}.macra-op-card{background:#fff;border:1px solid #e2e8f0;border-radius:.75rem;padding:1rem;display:flex;flex-direction:column;gap:.45rem}.macra-op-id{font-size:.72rem;font-weight:700;color:#64748b;letter-spacing:.03em}.macra-op-name{font-size:.98rem;font-weight:700;color:#0f172a;margin:0}.macra-op-actions{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.35rem}.macra-op-rm{font-size:.72rem;font-weight:600;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:.45rem;padding:.2rem .55rem;cursor:pointer}.macra-op-rm:hover{background:#fee2e2}.macra-op-badge{font-size:.66rem;font-weight:600;color:#334155;background:#f1f5f9;border-radius:9999px;padding:.15rem .5rem}</style>
-<style id="dpcris-macra-risk-css">.macra-rk-legend{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.25rem;margin-bottom:.65rem}.macra-rk-badge{font-size:.68rem;font-weight:700;padding:.2rem .55rem;border-radius:9999px}.macra-rk-badge.high{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}.macra-rk-badge.med{background:#fffbeb;color:#b45309;border:1px solid #fde68a}.macra-rk-badge.low{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}.macra-rf-bar{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.35rem}.macra-rf-pill{font-size:.74rem;font-weight:600;padding:.3rem .7rem;border-radius:9999px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;cursor:pointer;transition:all .15s}.macra-rf-pill:hover{border-color:#1d4ed8;color:#1d4ed8}.macra-rf-pill.active{background:#0f172a;border-color:#0f172a;color:#fff}</style>
+<style id="dpcris-macra-risk-css">.macra-rf-bar{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}.macra-rf-pill{display:inline-flex;align-items:center;gap:.4rem;font-size:.74rem;font-weight:600;padding:.32rem .72rem;border-radius:.45rem;border:1px solid #cbd5e1;background:#fff;color:#334155;cursor:pointer;transition:border-color .15s,background-color .15s}.macra-rf-pill:hover{border-color:#0f172a;color:#0f172a}.macra-rf-pill.active{background:#0f172a;border-color:#0f172a;color:#fff}.macra-rf-dot{width:6px;height:6px;border-radius:9999px;background:#64748b}.macra-rf-pill[data-rf="high"] .macra-rf-dot{background:#7f1d1d}.macra-rf-pill[data-rf="medium"] .macra-rf-dot{background:#78350f}.macra-rf-pill[data-rf="low"] .macra-rf-dot{background:#1e3a5f}.macra-rf-pill.active .macra-rf-dot{background:#e2e8f0}#riskTableBody .rounded-full,#riskTableBody [class*="bg-green"],#riskTableBody [class*="bg-emerald"],#riskTableBody [class*="bg-amber"],#riskTableBody [class*="bg-yellow"],#riskTableBody [class*="bg-red"]{background:#f8fafc !important;color:#0f172a !important;border:1px solid #cbd5e1 !important}</style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
 
@@ -805,17 +805,11 @@
                 </div>
               </div>
 
-              <div class="macra-rk-legend" aria-label="Risk tier legend">
-                <span class="macra-rk-badge high">High Risk</span>
-                <span class="macra-rk-badge med">Medium Risk</span>
-                <span class="macra-rk-badge low">Low Risk</span>
-              </div>
-
               <div class="macra-rf-bar" id="riskFilterBar" role="group" aria-label="Filter operators by risk tier">
                 <button type="button" class="macra-rf-pill active" data-rf="all" onclick="setRiskLevelFilter('all')">All Tiers</button>
-                <button type="button" class="macra-rf-pill" data-rf="high" onclick="setRiskLevelFilter('high')">High</button>
-                <button type="button" class="macra-rf-pill" data-rf="medium" onclick="setRiskLevelFilter('medium')">Medium</button>
-                <button type="button" class="macra-rf-pill" data-rf="low" onclick="setRiskLevelFilter('low')">Low</button>
+                <button type="button" class="macra-rf-pill" data-rf="high" onclick="setRiskLevelFilter('high')"><span class="macra-rf-dot"></span>High</button>
+                <button type="button" class="macra-rf-pill" data-rf="medium" onclick="setRiskLevelFilter('medium')"><span class="macra-rf-dot"></span>Medium</button>
+                <button type="button" class="macra-rf-pill" data-rf="low" onclick="setRiskLevelFilter('low')"><span class="macra-rf-dot"></span>Low</button>
               </div>
 
               <div class="overflow-x-auto mt-3">
@@ -2476,6 +2470,7 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 </html>
+
 
 
 
