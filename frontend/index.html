@@ -253,6 +253,7 @@
   }
 </style>
 <style id="dpcris-macra-spa-css">.macra-spa-shell{display:grid;grid-template-columns:248px minmax(0,1fr);gap:1.5rem;align-items:start}.macra-sidebar{background:#0f172a;color:#f8fafc;border-radius:.75rem;padding:1rem;position:sticky;top:5rem;display:flex;flex-direction:column;gap:1rem}.macra-sidebar-header{border-bottom:1px solid rgba(148,163,184,.25);padding-bottom:.75rem}.macra-sidebar-kicker{display:block;font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#93c5fd}.macra-sidebar-title{font-size:1.05rem;font-weight:700;color:#fff;margin:.15rem 0 0}.macra-nav-list{display:flex;flex-direction:column;gap:.25rem}.macra-nav-item{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;padding:.55rem .75rem;border-radius:.5rem;font-size:.85rem;font-weight:500;color:#cbd5e1;background:transparent;border:1px solid transparent;cursor:pointer}.macra-nav-item:hover{background:rgba(255,255,255,.08);color:#fff}.macra-nav-item.active{background:#1d4ed8;color:#fff;font-weight:600}.macra-nav-dot{width:6px;height:6px;border-radius:9999px;background:currentColor;opacity:.7;flex-shrink:0}.macra-sidebar-footer{border-top:1px solid rgba(148,163,184,.25);padding-top:.75rem;display:flex;flex-direction:column;gap:.5rem}.macra-main{min-width:0}.macra-ws-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:1px solid #e2e8f0}.macra-env-badge{font-size:.7rem;font-weight:600;color:#1e3a8a;background:#dbeafe;border:1px solid #bfdbfe;padding:.25rem .6rem;border-radius:9999px}.macra-ws-panel{display:none}.macra-ws-panel.active{display:block}.macra-quick-card{background:#fff;border:1px solid #e2e8f0;border-radius:.75rem;padding:1rem;cursor:pointer}.macra-quick-card:hover{border-color:#1d4ed8}@media(max-width:900px){.macra-spa-shell{grid-template-columns:1fr}.macra-sidebar{position:static}.macra-nav-list{flex-direction:row;flex-wrap:wrap;gap:.35rem}.macra-nav-item{width:auto;font-size:.75rem;padding:.4rem .65rem}.macra-sidebar-footer{flex-direction:row;flex-wrap:wrap}.macra-sidebar-footer button{width:auto;flex:1 1 140px}}</style>
+<style id="dpcris-macra-overview-css">.macra-ov-kpi8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}@media(max-width:640px){.macra-ov-kpi8{grid-template-columns:repeat(2,minmax(0,1fr))}}.macra-ov-kpi{background:#fff;border:1px solid #e2e8f0;border-left:3px solid #0f172a;border-radius:.5rem;padding:.7rem .85rem}.macra-ov-klabel{display:block;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#64748b}.macra-ov-kval{display:block;font-size:1.25rem;font-weight:700;color:#0f172a;margin-top:.15rem}.macra-ov-kval.ok{color:#15803d}.macra-ov-kval.info{color:#1d4ed8}.macra-ov-kval.warn{color:#b45309}.macra-ov-kval.crit{color:#b91c1c}.macra-ov-card{background:#fff;border:1px solid #e2e8f0;border-radius:.75rem;padding:1rem;display:flex;flex-direction:column;gap:.65rem}.macra-ov-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.macra-ov-title{font-size:.9rem;font-weight:700;color:#0f172a;margin:0}.macra-ov-tag,.macra-ov-pill{font-size:.7rem;font-weight:600;padding:.15rem .5rem;border-radius:9999px;background:#f1f5f9;color:#334155}.macra-ov-link{font-size:.72rem;font-weight:600;color:#1d4ed8;background:none;border:none;cursor:pointer;padding:0}.macra-ov-link:hover{text-decoration:underline}.macra-stack{display:flex;flex-direction:column;gap:.45rem}.macra-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:.78rem;padding:.4rem .55rem;border-radius:.45rem;background:#f8fafc;border:1px solid #e2e8f0}.macra-bars{display:flex;flex-direction:column;gap:.5rem}.macra-bar-row{font-size:.75rem}.macra-bar-meta{display:flex;justify-content:space-between;margin-bottom:.2rem;color:#334155;font-weight:600}.macra-bar-track{height:7px;background:#e2e8f0;border-radius:9999px;overflow:hidden}.macra-bar-fill{height:100%;background:#1d4ed8;border-radius:9999px}.macra-empty{font-size:.78rem;color:#64748b;padding:.5rem 0}</style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
 
@@ -2110,8 +2111,79 @@ window.addEventListener("DOMContentLoaded", initApp);
 })();
 </script>
 <script id="dpcris-macra-spa-js">(function(){const M={overview:["National Regulatory Overview","Live postal and courier oversight across licensed operators in Malawi."],parcels:["Parcel Oversight & Inspection","Search by Parcel ID or district, scan QR codes, and inspect custody evidence."],operators:["Operator Registry","Licensed courier and postal operators, registry sync, and scope filtering."],risk:["Risk & Compliance","Explainable operator risk scores (RULE_SCORE:v1) and compliance warnings."],traces:["AI Decision Traces","Automated AI assessments, triggering events, and officer override controls."],alerts:["Regulatory Alerts & Cases","Active regulatory alerts, severity tracking, and investigation actions."],audit:["Audit & Evidence","Audit-chain cryptographic verification and parcel evidence JSON exports."]};window.switchMacraWorkspace=function(id){const k=M[id]?id:"overview";document.querySelectorAll(".macra-ws-panel").forEach(e=>e.classList.toggle("active",e.id==="macra-ws-"+k));document.querySelectorAll(".macra-nav-item").forEach(b=>b.classList.toggle("active",b.getAttribute("data-ws")===k));const t=document.getElementById("macraWsTitle"),d=document.getElementById("macraWsDesc");if(t)t.textContent=M[k][0];if(d)d.textContent=M[k][1];};})();</script>
+<script id="dpcris-macra-overview-js">
+(function(){
+  function txt(id, val){ const el=document.getElementById(id); if(el) el.textContent=val; }
+  function esc(s){ return String(s||"").replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+  function syncOverviewFromDom(){
+    const scopeSel = document.getElementById("macraOpFilter");
+    txt("ovTrendMeta", "Scope: " + ((scopeSel && scopeSel.value) ? scopeSel.value : "All"));
+    const parcelRows = Array.from(document.querySelectorAll("#dashParcelTableBody tr"));
+    let total=0, delivered=0, inTransit=0, delayed=0, serious=0, tariffEx=0;
+    const geoCounts = {};
+    parcelRows.forEach(tr => {
+      const cells = Array.from(tr.cells).map(c => (c.textContent||"").trim());
+      if (cells.length < 2) return;
+      total++;
+      const rowText = cells.join(" ").toLowerCase();
+      if (/collected|delivered/.test(rowText)) delivered++;
+      if (/transit|dispatched/.test(rowText)) inTransit++;
+      if (/delay|late|kuchedwa/.test(rowText)) delayed++;
+      if (/serious|critical|failed/.test(rowText)) serious++;
+      if (/overcharge|tariff|exception/.test(rowText)) tariffEx++;
+      const parts = (cells[2] || "").split(/\s*(?:->|\u2192|\|)\s*/);
+      parts.forEach(p => {
+        const clean = p.replace(/\(.*?\)/g,"").trim();
+        if (clean && clean.length <= 24 && !/^\d/.test(clean)) geoCounts[clean] = (geoCounts[clean] || 0) + 1;
+      });
+    });
+    if (total > 0) {
+      txt("ovTotalParcels", String(total)); txt("ovDelivered", String(delivered)); txt("ovInTransit", String(inTransit));
+      txt("ovDelayed", String(delayed)); txt("ovSeriousSla", String(serious)); txt("ovTariffEx", String(tariffEx));
+      const bars = document.getElementById("ovTrendBars");
+      if (bars) {
+        const items = [["Delivered / Collected", delivered],["In Transit / Dispatched", inTransit],["Delayed", delayed],["Serious / Failed", serious]];
+        const max = Math.max(1, ...items.map(i=>i[1]));
+        bars.innerHTML = items.map(([lbl,val]) => `<div class="macra-bar-row"><div class="macra-bar-meta"><span>${esc(lbl)}</span><span>${val}</span></div><div class="macra-bar-track"><div class="macra-bar-fill" style="width:${Math.round((val/max)*100)}%"></div></div></div>`).join("");
+      }
+      const geoEl = document.getElementById("ovGeoDist");
+      const topGeo = Object.entries(geoCounts).sort((a,b)=>b[1]-a[1]).slice(0,4);
+      if (geoEl && topGeo.length) geoEl.innerHTML = topGeo.map(([place,cnt]) => `<div class="macra-row"><span>${esc(place)}</span><strong>${cnt}</strong></div>`).join("");
+    }
+    const riskRows = Array.from(document.querySelectorAll("#riskTableBody tr"));
+    const opEl = document.getElementById("ovOpCompare");
+    if (opEl && riskRows.length) opEl.innerHTML = riskRows.slice(0,4).map(tr => { const c = Array.from(tr.cells).map(x => (x.textContent||"").trim()); return `<div class="macra-row"><span>${esc(c[0]||"Operator")}</span><strong>${esc(c[1]||"-")} (${esc(c[2]||"")})</strong></div>`; }).join("");
+    const alertRows = Array.from(document.querySelectorAll("#alertTableBody tr"));
+    txt("ovAlertCount", String(alertRows.length));
+    const alertsEl = document.getElementById("ovAlertsList"), invEl = document.getElementById("ovPriorityInv");
+    if (alertRows.length) {
+      const topAlerts = alertRows.slice(0,3).map(tr => { const c = Array.from(tr.cells).map(x => (x.textContent||"").trim()); return `<div class="macra-row"><span>${esc(c[1]||c[0]||"Alert")}</span><strong>${esc(c[3]||c[4]||"Open")}</strong></div>`; }).join("");
+      if (alertsEl) alertsEl.innerHTML = topAlerts;
+      if (invEl) invEl.innerHTML = topAlerts;
+    }
+    const traceRows = Array.from(document.querySelectorAll("#traceTableBody tr"));
+    const actEl = document.getElementById("ovRecentActivity");
+    if (actEl && traceRows.length) actEl.innerHTML = traceRows.slice(0,3).map(tr => { const c = Array.from(tr.cells).map(x => (x.textContent||"").trim()); return `<div class="macra-row"><span>${esc(c[1]||c[0]||"Trace")}</span><strong>${esc(c[3]||"Recorded")}</strong></div>`; }).join("");
+    const extraTitle = (document.getElementById("macraExtraTitle")?.textContent || "").toLowerCase();
+    const extraOut = (document.getElementById("macraExtraOut")?.textContent || "").toLowerCase();
+    if (extraTitle.includes("audit") || extraOut.includes("chain_valid") || extraOut.includes("valid")) {
+      txt("ovAuditStatus", extraOut.includes("false") || extraOut.includes("invalid") ? "Check Failed" : "Verified");
+    }
+  }
+  function wrapDashboardLoader(){
+    if (typeof window.loadMacraDashboard === "function" && !window.loadMacraDashboard.__ovWrapped) {
+      const orig = window.loadMacraDashboard;
+      const wrapped = async function(){ const res = await orig.apply(this, arguments); setTimeout(syncOverviewFromDom, 150); return res; };
+      wrapped.__ovWrapped = true;
+      window.loadMacraDashboard = wrapped;
+    }
+  }
+  document.addEventListener("DOMContentLoaded", () => { wrapDashboardLoader(); syncOverviewFromDom(); setTimeout(syncOverviewFromDom, 600); });
+})();
+</script>
 </body>
 </html>
+
 
 
 
