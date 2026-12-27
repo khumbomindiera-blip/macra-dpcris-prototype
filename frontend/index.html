@@ -252,6 +252,7 @@
     }
   }
 </style>
+<style id="dpcris-macra-spa-css">.macra-spa-shell{display:grid;grid-template-columns:248px minmax(0,1fr);gap:1.5rem;align-items:start}.macra-sidebar{background:#0f172a;color:#f8fafc;border-radius:.75rem;padding:1rem;position:sticky;top:5rem;display:flex;flex-direction:column;gap:1rem}.macra-sidebar-header{border-bottom:1px solid rgba(148,163,184,.25);padding-bottom:.75rem}.macra-sidebar-kicker{display:block;font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#93c5fd}.macra-sidebar-title{font-size:1.05rem;font-weight:700;color:#fff;margin:.15rem 0 0}.macra-nav-list{display:flex;flex-direction:column;gap:.25rem}.macra-nav-item{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;padding:.55rem .75rem;border-radius:.5rem;font-size:.85rem;font-weight:500;color:#cbd5e1;background:transparent;border:1px solid transparent;cursor:pointer}.macra-nav-item:hover{background:rgba(255,255,255,.08);color:#fff}.macra-nav-item.active{background:#1d4ed8;color:#fff;font-weight:600}.macra-nav-dot{width:6px;height:6px;border-radius:9999px;background:currentColor;opacity:.7;flex-shrink:0}.macra-sidebar-footer{border-top:1px solid rgba(148,163,184,.25);padding-top:.75rem;display:flex;flex-direction:column;gap:.5rem}.macra-main{min-width:0}.macra-ws-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:1px solid #e2e8f0}.macra-env-badge{font-size:.7rem;font-weight:600;color:#1e3a8a;background:#dbeafe;border:1px solid #bfdbfe;padding:.25rem .6rem;border-radius:9999px}.macra-ws-panel{display:none}.macra-ws-panel.active{display:block}.macra-quick-card{background:#fff;border:1px solid #e2e8f0;border-radius:.75rem;padding:1rem;cursor:pointer}.macra-quick-card:hover{border-color:#1d4ed8}@media(max-width:900px){.macra-spa-shell{grid-template-columns:1fr}.macra-sidebar{position:static}.macra-nav-list{flex-direction:row;flex-wrap:wrap;gap:.35rem}.macra-nav-item{width:auto;font-size:.75rem;padding:.4rem .65rem}.macra-sidebar-footer{flex-direction:row;flex-wrap:wrap}.macra-sidebar-footer button{width:auto;flex:1 1 140px}}</style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
 
@@ -668,102 +669,87 @@
     </section>
 
     <!-- VIEW 4: MACRA COMMAND CENTRE -->
-    <section id="view-macra" class="view">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <div>
-          <h2 class="font-display text-2xl font-bold text-on-surface" data-i18n="macra_heading">MACRA Regulatory Command Centre</h2>
-          <p class="text-sm text-on-surface-variant">National postal &amp; courier oversight across licensed operators in Malawi</p>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <select id="macraOpFilter" onchange="loadMacraDashboard()" class="rounded-lg border-outline-variant bg-surface-container-lowest text-on-surface text-sm font-medium">
-            <option value="">All Licensed Operators</option>
-            <option value="OP0001">OP0001 — Demo Operator A</option>
-            <option value="OP0002">OP0002 — Demo Operator B</option>
-            <option value="OP0003">OP0003 — Demo Operator C</option>
-          </select>
-          <button type="button" onclick="syncLicences(false)" class="px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-sm font-semibold" data-i18n="btn_sync_lic">Sync Licensing Registry</button>
-          <button type="button" onclick="loadAuditChain()" class="px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-sm font-semibold" data-i18n="btn_verify_audit">Verify Audit Chain</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-6" id="kpiGrid"></div>
-
-      <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm mb-6">
-        <h3 class="font-display text-lg font-semibold text-on-surface mb-3" data-i18n="macra_search_heading">Search Any Parcel by ID or District</h3>
-        <div class="flex flex-wrap gap-2">
-          <input id="dashParcelSearch" placeholder="Type Parcel ID (e.g. P0001, P0004) or District (e.g. Lilongwe, Mzuzu)..." onkeydown="if(event.key==='Enter') searchDashboardParcels()" class="flex-1 min-w-[220px] rounded-lg border-outline-variant bg-surface text-on-surface" />
-          <button type="button" onclick="searchDashboardParcels()" class="px-4 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-sm font-semibold" data-i18n="btn_search">Search Parcel</button>
-          <button type="button" onclick="openCameraScanner('dashParcelSearch', true)" class="px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-sm font-semibold" data-i18n="btn_scan_qr">Scan QR</button>
-          <button type="button" onclick="document.getElementById('dashParcelSearch').value=''; searchDashboardParcels();" class="px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-sm font-semibold" data-i18n="btn_show_all">Show All</button>
-        </div>
-        <div class="overflow-x-auto mt-4">
-          <table>
-            <thead>
-              <tr>
-                <th>Parcel ID</th>
-                <th>Operator</th>
-                <th>Route &amp; Miles</th>
-                <th>Service</th>
-                <th>Status &amp; Fee</th>
-                <th>SLA State</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="dashParcelTableBody"></tbody>
-          </table>
-        </div>
-        <div id="dashParcelDetailBox" style="display:none;" class="mt-4 pt-4 border-t border-outline-variant">
-          <div class="flex items-center justify-between mb-2">
-            <strong id="dashDetailTitle" class="font-mono text-sm text-primary">Parcel Custody &amp; Evidence</strong>
-            <button type="button" onclick="document.getElementById('dashParcelDetailBox').style.display='none'" class="px-3 py-1 rounded-lg bg-surface-container-low border border-outline-variant text-xs font-semibold">Close</button>
+        <section id="view-macra" class="view">
+      <div class="macra-spa-shell">
+        <aside class="macra-sidebar" aria-label="MACRA Command Centre navigation">
+          <div class="macra-sidebar-header">
+            <span class="macra-sidebar-kicker">MACRA Oversight</span>
+            <h2 class="macra-sidebar-title" data-i18n="macra_heading">Command Centre</h2>
           </div>
-          <pre id="dashParcelDetailOut"></pre>
-        </div>
-      </div>
-
-      <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm mb-6">
-        <h3 class="font-display text-lg font-semibold text-on-surface mb-3" data-i18n="macra_risk_heading">Explainable Operator Risk Scores (Rule RULE_SCORE:v1)</h3>
-        <div class="overflow-x-auto">
-          <table>
-            <thead><tr><th>Operator</th><th>Score</th><th>Band</th><th>Breakdown (Lic/Fee/Delay/Tariff/Cmp)</th><th>Explainable Reasons &amp; Warnings</th></tr></thead>
-            <tbody id="riskTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
-          <h3 class="font-display text-lg font-semibold text-on-surface mb-3" data-i18n="macra_trace_heading">Automated AI Traces &amp; Officer Override</h3>
-          <div class="overflow-x-auto">
-            <table>
-              <thead><tr><th>Trace</th><th>Parcel</th><th>Initiator</th><th>Status</th><th>Action</th></tr></thead>
-              <tbody id="traceTableBody"></tbody>
-            </table>
+          <div class="macra-sidebar-filter">
+            <label for="macraOpFilter" class="block text-xs font-semibold text-slate-300 mb-1">Operator Scope</label>
+            <select id="macraOpFilter" onchange="loadMacraDashboard()" class="w-full rounded-lg border border-slate-600 bg-slate-800 text-white text-xs font-medium px-2.5 py-2">
+              <option value="">All Licensed Operators</option>
+              <option value="OP0001">OP0001 - Demo Operator A</option>
+              <option value="OP0002">OP0002 - Demo Operator B</option>
+              <option value="OP0003">OP0003 - Demo Operator C</option>
+            </select>
+          </div>
+          <nav class="macra-nav-list" role="tablist" aria-orientation="vertical">
+            <button type="button" class="macra-nav-item active" data-ws="overview" onclick="switchMacraWorkspace('overview')"><span class="macra-nav-dot"></span><span>Overview</span></button>
+            <button type="button" class="macra-nav-item " data-ws="parcels" onclick="switchMacraWorkspace('parcels')"><span class="macra-nav-dot"></span><span>Parcel Oversight</span></button>
+            <button type="button" class="macra-nav-item " data-ws="operators" onclick="switchMacraWorkspace('operators')"><span class="macra-nav-dot"></span><span>Operator Registry</span></button>
+            <button type="button" class="macra-nav-item " data-ws="risk" onclick="switchMacraWorkspace('risk')"><span class="macra-nav-dot"></span><span>Risk &amp; Compliance</span></button>
+            <button type="button" class="macra-nav-item " data-ws="traces" onclick="switchMacraWorkspace('traces')"><span class="macra-nav-dot"></span><span>AI Decision Traces</span></button>
+            <button type="button" class="macra-nav-item " data-ws="alerts" onclick="switchMacraWorkspace('alerts')"><span class="macra-nav-dot"></span><span>Regulatory Alerts</span></button>
+            <button type="button" class="macra-nav-item " data-ws="audit" onclick="switchMacraWorkspace('audit')"><span class="macra-nav-dot"></span><span>Audit &amp; Evidence</span></button>
+          </nav>
+          <div class="macra-sidebar-footer">
+            <button type="button" onclick="syncLicences(false)" class="w-full px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs font-semibold text-left" data-i18n="btn_sync_lic">Sync Licensing Registry</button>
+            <button type="button" onclick="switchMacraWorkspace('audit'); loadAuditChain();" class="w-full px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs font-semibold text-left" data-i18n="btn_verify_audit">Verify Audit Chain</button>
+          </div>
+        </aside>
+        <div class="macra-main">
+          <div class="macra-ws-header">
+            <div>
+              <h2 id="macraWsTitle" class="font-display text-2xl font-bold text-on-surface">National Regulatory Overview</h2>
+              <p id="macraWsDesc" class="text-sm text-on-surface-variant">Live postal and courier oversight across licensed operators in Malawi.</p>
+            </div>
+            <span class="macra-env-badge">Demo / Synthetic Data</span>
+          </div>
+          <div id="macra-ws-overview" class="macra-ws-panel active">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-6" id="kpiGrid"></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="macra-quick-card" onclick="switchMacraWorkspace('parcels')"><h3 class="font-display text-base font-semibold text-on-surface">Parcel Oversight</h3><p class="text-xs text-on-surface-variant mt-1">Search by Parcel ID or district, scan QR codes, and inspect custody records.</p></div>
+              <div class="macra-quick-card" onclick="switchMacraWorkspace('risk')"><h3 class="font-display text-base font-semibold text-on-surface">Risk &amp; Compliance</h3><p class="text-xs text-on-surface-variant mt-1">Review explainable operator risk scores (RULE_SCORE:v1) and violations.</p></div>
+              <div class="macra-quick-card" onclick="switchMacraWorkspace('audit')"><h3 class="font-display text-base font-semibold text-on-surface">Audit &amp; Evidence</h3><p class="text-xs text-on-surface-variant mt-1">Verify audit-chain integrity and export parcel evidence JSON packages.</p></div>
+            </div>
+          </div>
+          <div id="macra-ws-parcels" class="macra-ws-panel">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+              <h3 class="font-display text-lg font-semibold text-on-surface mb-3" data-i18n="macra_search_heading">Search Any Parcel by ID or District</h3>
+              <div class="flex flex-wrap gap-2">
+                <input id="dashParcelSearch" placeholder="Type Parcel ID (e.g. P0001, P0004) or District (e.g. Lilongwe, Mzuzu)..." onkeydown="if(event.key==='Enter') searchDashboardParcels()" class="flex-1 min-w-[220px] rounded-lg border-outline-variant bg-surface text-on-surface" />
+                <button type="button" onclick="searchDashboardParcels()" class="px-4 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-sm font-semibold" data-i18n="btn_search">Search Parcel</button>
+                <button type="button" onclick="openCameraScanner('dashParcelSearch', true)" class="px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-sm font-semibold" data-i18n="btn_scan_qr">Scan QR</button>
+                <button type="button" onclick="document.getElementById('dashParcelSearch').value=''; searchDashboardParcels();" class="px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-sm font-semibold" data-i18n="btn_show_all">Show All</button>
+              </div>
+              <div class="overflow-x-auto mt-4"><table><thead><tr><th>Parcel ID</th><th>Operator</th><th>Route &amp; Miles</th><th>Service</th><th>Status &amp; Fee</th><th>SLA State</th><th>Actions</th></tr></thead><tbody id="dashParcelTableBody"></tbody></table></div>
+              <div id="dashParcelDetailBox" style="display:none;" class="mt-4 pt-4 border-t border-outline-variant"><div class="flex items-center justify-between mb-2"><strong id="dashDetailTitle" class="font-mono text-sm text-primary">Parcel Custody &amp; Evidence</strong><button type="button" onclick="document.getElementById('dashParcelDetailBox').style.display='none'" class="px-3 py-1 rounded-lg bg-surface-container-low border border-outline-variant text-xs font-semibold">Close</button></div><pre id="dashParcelDetailOut"></pre></div>
+            </div>
+          </div>
+          <div id="macra-ws-operators" class="macra-ws-panel">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><h3 class="font-display text-lg font-semibold text-on-surface">Licensed Courier &amp; Postal Operators</h3><p class="text-xs text-on-surface-variant">Select an operator to filter oversight records or synchronize with the licensing registry.</p></div><button type="button" onclick="syncLicences(false)" class="px-3 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-sm font-semibold" data-i18n="btn_sync_lic">Sync Licensing Registry</button></div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="border border-outline-variant rounded-lg p-4"><div class="text-xs font-mono text-on-surface-variant">OP0001</div><div class="font-semibold text-on-surface mt-1">Demo Operator A</div><button type="button" onclick="document.getElementById('macraOpFilter').value='OP0001'; loadMacraDashboard(); switchMacraWorkspace('overview');" class="mt-3 text-xs font-semibold text-primary hover:underline">Filter Dashboard &rarr;</button></div>
+                <div class="border border-outline-variant rounded-lg p-4"><div class="text-xs font-mono text-on-surface-variant">OP0002</div><div class="font-semibold text-on-surface mt-1">Demo Operator B</div><button type="button" onclick="document.getElementById('macraOpFilter').value='OP0002'; loadMacraDashboard(); switchMacraWorkspace('overview');" class="mt-3 text-xs font-semibold text-primary hover:underline">Filter Dashboard &rarr;</button></div>
+                <div class="border border-outline-variant rounded-lg p-4"><div class="text-xs font-mono text-on-surface-variant">OP0003</div><div class="font-semibold text-on-surface mt-1">Demo Operator C</div><button type="button" onclick="document.getElementById('macraOpFilter').value='OP0003'; loadMacraDashboard(); switchMacraWorkspace('overview');" class="mt-3 text-xs font-semibold text-primary hover:underline">Filter Dashboard &rarr;</button></div>
+              </div>
+            </div>
+          </div>
+          <div id="macra-ws-risk" class="macra-ws-panel"><div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm"><h3 class="font-display text-lg font-semibold text-on-surface mb-3" data-i18n="macra_risk_heading">Explainable Operator Risk Scores (Rule RULE_SCORE:v1)</h3><div class="overflow-x-auto"><table><thead><tr><th>Operator</th><th>Score</th><th>Band</th><th>Breakdown (Lic/Fee/Delay/Tariff/Cmp)</th><th>Explainable Reasons &amp; Warnings</th></tr></thead><tbody id="riskTableBody"></tbody></table></div></div></div>
+          <div id="macra-ws-traces" class="macra-ws-panel"><div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm"><h3 class="font-display text-lg font-semibold text-on-surface mb-3" data-i18n="macra_trace_heading">Automated AI Traces &amp; Officer Override</h3><div class="overflow-x-auto"><table><thead><tr><th>Trace</th><th>Parcel</th><th>Initiator</th><th>Status</th><th>Action</th></tr></thead><tbody id="traceTableBody"></tbody></table></div></div></div>
+          <div id="macra-ws-alerts" class="macra-ws-panel"><div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm"><h3 class="font-display text-lg font-semibold text-on-surface mb-3" data-i18n="macra_alert_heading">Regulatory Alerts &amp; Investigations</h3><div class="overflow-x-auto"><table><thead><tr><th>Alert</th><th>Operator</th><th>Type</th><th>Severity</th><th>Status</th><th>Action</th></tr></thead><tbody id="alertTableBody"></tbody></table></div></div></div>
+          <div id="macra-ws-audit" class="macra-ws-panel">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm mb-6">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><h3 class="font-display text-lg font-semibold text-on-surface">Audit-Chain Verification &amp; Evidence Export</h3><p class="text-xs text-on-surface-variant">Verify cryptographic record integrity or export parcel-specific regulatory evidence JSON.</p></div><button type="button" onclick="loadAuditChain()" class="px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-sm font-semibold" data-i18n="btn_verify_audit">Verify Audit Chain</button></div>
+              <div class="flex flex-wrap gap-2"><input id="evParcelId" value="P0001" placeholder="Parcel ID e.g. P0001" class="flex-1 min-w-[160px] font-mono rounded-lg border-outline-variant bg-surface text-on-surface" /><button type="button" onclick="exportEvidence()" class="px-3 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-sm font-semibold" data-i18n="btn_export_ev">Export Evidence JSON</button></div>
+              <pre id="evidenceOut" style="display:none; margin-top:12px;"></pre>
+            </div>
+            <div id="macraExtraBox" style="display:none;" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm"><div class="flex items-center justify-between mb-3"><h3 id="macraExtraTitle" class="font-display text-lg font-semibold text-on-surface">System Verification</h3><button type="button" onclick="document.getElementById('macraExtraBox').style.display='none'" class="px-3 py-1 rounded-lg bg-surface-container-low border border-outline-variant text-xs font-semibold">Close</button></div><pre id="macraExtraOut"></pre></div>
           </div>
         </div>
-
-        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
-          <h3 class="font-display text-lg font-semibold text-on-surface mb-3" data-i18n="macra_alert_heading">Regulatory Alerts &amp; Evidence Export</h3>
-          <div class="overflow-x-auto">
-            <table>
-              <thead><tr><th>Alert</th><th>Operator</th><th>Type</th><th>Severity</th><th>Status</th><th>Action</th></tr></thead>
-              <tbody id="alertTableBody"></tbody>
-            </table>
-          </div>
-          <div class="flex flex-wrap gap-2 mt-4">
-            <input id="evParcelId" value="P0001" placeholder="Parcel ID e.g. P0001" class="flex-1 min-w-[160px] font-mono rounded-lg border-outline-variant bg-surface text-on-surface" />
-            <button type="button" onclick="exportEvidence()" class="px-3 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-sm font-semibold" data-i18n="btn_export_ev">Export Evidence JSON</button>
-          </div>
-          <pre id="evidenceOut" style="display:none; margin-top:12px;"></pre>
-        </div>
-      </div>
-
-      <div id="macraExtraBox" style="display:none;" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
-        <div class="flex items-center justify-between mb-3">
-          <h3 id="macraExtraTitle" class="font-display text-lg font-semibold text-on-surface">System Verification</h3>
-          <button type="button" onclick="document.getElementById('macraExtraBox').style.display='none'" class="px-3 py-1 rounded-lg bg-surface-container-low border border-outline-variant text-xs font-semibold">Close</button>
-        </div>
-        <pre id="macraExtraOut"></pre>
       </div>
     </section>
 
@@ -2123,8 +2109,10 @@ window.addEventListener("DOMContentLoaded", initApp);
   window.applyExtraTranslations = applyExtraTranslations;
 })();
 </script>
+<script id="dpcris-macra-spa-js">(function(){const M={overview:["National Regulatory Overview","Live postal and courier oversight across licensed operators in Malawi."],parcels:["Parcel Oversight & Inspection","Search by Parcel ID or district, scan QR codes, and inspect custody evidence."],operators:["Operator Registry","Licensed courier and postal operators, registry sync, and scope filtering."],risk:["Risk & Compliance","Explainable operator risk scores (RULE_SCORE:v1) and compliance warnings."],traces:["AI Decision Traces","Automated AI assessments, triggering events, and officer override controls."],alerts:["Regulatory Alerts & Cases","Active regulatory alerts, severity tracking, and investigation actions."],audit:["Audit & Evidence","Audit-chain cryptographic verification and parcel evidence JSON exports."]};window.switchMacraWorkspace=function(id){const k=M[id]?id:"overview";document.querySelectorAll(".macra-ws-panel").forEach(e=>e.classList.toggle("active",e.id==="macra-ws-"+k));document.querySelectorAll(".macra-nav-item").forEach(b=>b.classList.toggle("active",b.getAttribute("data-ws")===k));const t=document.getElementById("macraWsTitle"),d=document.getElementById("macraWsDesc");if(t)t.textContent=M[k][0];if(d)d.textContent=M[k][1];};})();</script>
 </body>
 </html>
+
 
 
 
