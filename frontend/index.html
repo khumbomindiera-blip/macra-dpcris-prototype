@@ -2785,8 +2785,142 @@ window.addEventListener("DOMContentLoaded", initApp);
   document.addEventListener("DOMContentLoaded", seedAuditIfEmpty);
 })();
 </script>
+<script id="dpcris-macra-i18n-ext-js">
+(function(){
+  const EXT = {
+    en: {
+      // Risk & Compliance
+      risk_title: "Operator Risk & Compliance Matrix",
+      risk_all: "All Tiers", risk_high: "High", risk_med: "Medium", risk_low: "Low",
+      export_csv: "Export CSV", clear_btn: "Clear",
+      // AI Decision Traces
+      traces_title: "AI Decision Traces",
+      traces_sub: "Explainable automated scoring logs generated under RULE_SCORE:v1.",
+      traces_ph: "Filter by Parcel ID, Operator, or Rule...",
+      // Regulatory Alerts
+      alerts_title: "Regulatory Alerts",
+      alerts_sub: "SLA breaches, tariff variances, and exception flags requiring supervisory review.",
+      af_all: "All", af_high: "High", af_med: "Medium", af_open: "Open", af_assigned: "Assigned",
+      // Audit & Evidence
+      audit_title: "Audit & Evidence Chain",
+      audit_sub: "Tamper-evident regulatory activity log and hash-chain integrity verification.",
+      audit_verify: "Verify Audit Chain",
+      audit_ph: "Filter by Event ID, Actor, or Action..."
+    },
+    ny: {
+      // Risk & Compliance (Chichewa)
+      risk_title: "Gulu la Chiwopsezo ndi Kutsatira Malamulo kwa Otsogolera",
+      risk_all: "Magawo Onse", risk_high: "Chiwopsezo Chachikulu", risk_med: "Chiwopsezo Chapakati", risk_low: "Chiwopsezo Chochepa",
+      export_csv: "Tulutsani CSV", clear_btn: "Chotsani",
+      // AI Decision Traces
+      traces_title: "Mbiri ya Zisankho za AI",
+      traces_sub: "Zolemba zofotokozera zotsatira za RULE_SCORE:v1 zomwe zapangidwa zokha.",
+      traces_ph: "Sefani ndi ID ya Katundu, Wotsogolera, kapena Lamulo...",
+      // Regulatory Alerts
+      alerts_title: "Chenjezo la Malamulo",
+      alerts_sub: "Kuswa mapangano a SLA, kusiyana kwa mitengo, ndi zinthu zofuna kufufuzidwa.",
+      af_all: "Zonse", af_high: "Chachikulu", af_med: "Chapakati", af_open: "Zotseguka", af_assigned: "Zoperekedwa",
+      // Audit & Evidence
+      audit_title: "Umboni ndi Kufufuza (Audit Chain)",
+      audit_sub: "Mbiri yotetezedwa ya zochitika za malamulo ndi kutsimikizira kukhulupirika kwake.",
+      audit_verify: "Tsimikizirani Audit Chain",
+      audit_ph: "Sefani ndi Event ID, Wochita, kapena Chochitika..."
+    },
+    tum: {
+      // Risk & Compliance (Chitumbuka)
+      risk_title: "Gulu la Chiwopsezo na Kukhala na Malango kwa Owendeska",
+      risk_all: "Magawo Ghose", risk_high: "Chiwopsezo Chikuru", risk_med: "Chiwopsezo Chapakati", risk_low: "Chiwopsezo Chichoko",
+      export_csv: "Fumyiskani CSV", clear_btn: "Sankhani/Chotsani",
+      // AI Decision Traces
+      traces_title: "Mbiri ya Vyeruzgo vya AI",
+      traces_sub: "Volemba vyakulongosora vyakuchitika vya RULE_SCORE:v1.",
+      traces_ph: "Sefani na ID ya Katundu, Mowendeska, panji Lango...",
+      // Regulatory Alerts
+      alerts_title: "Chenjezgo la Malango",
+      alerts_sub: "Kuphyora mapangano gha SLA, kupambana kwa mitengo, na vinthu vyakukhumbikwira kupenjerezga.",
+      af_all: "Vyose", af_high: "Chikuru", af_med: "Chapakati", af_open: "Vyakujulika", af_assigned: "Vyakupelekeka",
+      // Audit & Evidence
+      audit_title: "Ukabi na Kupenjerezga (Audit Chain)",
+      audit_sub: "Mbiri yakuvikilirika ya vyakuchitika vya malango na kutsimikizgira unenesko wake.",
+      audit_verify: "Tsimikizgirani Audit Chain",
+      audit_ph: "Sefani na Event ID, Wakuchita, panji Chakuchitika..."
+    }
+  };
+
+  function setText(el, val){
+    if (!el || val == null) return;
+    const dot = el.querySelector(".macra-rf-dot, .macra-s6-dot");
+    if (dot) {
+      el.innerHTML = dot.outerHTML + val;
+    } else {
+      el.textContent = val;
+    }
+  }
+
+  function applyMacraExtI18n(lang){
+    const d = EXT[lang] || EXT.en;
+
+    // Risk & Compliance
+    const rTitle = document.querySelector("#macra-ws-risk h3");
+    if (rTitle) rTitle.textContent = d.risk_title;
+    setText(document.querySelector('[data-rf="all"]'), d.risk_all);
+    setText(document.querySelector('[data-rf="high"]'), d.risk_high);
+    setText(document.querySelector('[data-rf="medium"]'), d.risk_med);
+    setText(document.querySelector('[data-rf="low"]'), d.risk_low);
+
+    // AI Decision Traces
+    const tTitle = document.querySelector("#macra-ws-traces h3");
+    if (tTitle) tTitle.textContent = d.traces_title;
+    const tSub = document.querySelector("#macra-ws-traces p");
+    if (tSub) tSub.textContent = d.traces_sub;
+    const tPh = document.getElementById("traceSearchInput");
+    if (tPh) tPh.placeholder = d.traces_ph;
+
+    // Regulatory Alerts
+    const alTitle = document.querySelector("#macra-ws-alerts h3");
+    if (alTitle) alTitle.textContent = d.alerts_title;
+    const alSub = document.querySelector("#macra-ws-alerts p");
+    if (alSub) alSub.textContent = d.alerts_sub;
+    setText(document.querySelector('[data-af="all"]'), d.af_all);
+    setText(document.querySelector('[data-af="high"]'), d.af_high);
+    setText(document.querySelector('[data-af="medium"]'), d.af_med);
+    setText(document.querySelector('[data-af="open"]'), d.af_open);
+    setText(document.querySelector('[data-af="assigned"]'), d.af_assigned);
+
+    // Audit & Evidence
+    const auTitle = document.querySelector("#macra-ws-audit h3");
+    if (auTitle) auTitle.textContent = d.audit_title;
+    const auSub = document.querySelector("#macra-ws-audit p");
+    if (auSub) auSub.textContent = d.audit_sub;
+    const auPh = document.getElementById("auditSearchInput");
+    if (auPh) auPh.placeholder = d.audit_ph;
+    document.querySelectorAll('#macra-ws-audit button').forEach(btn => {
+      if (/Verify Audit Chain|Tsimikizirani|Tsimikizgirani/i.test(btn.textContent)) btn.textContent = d.audit_verify;
+    });
+
+    // Common Export CSV & Clear buttons inside Stage 6 / Risk panels
+    document.querySelectorAll('#macra-ws-risk button, #macra-ws-traces button, #macra-ws-alerts button, #macra-ws-audit button').forEach(btn => {
+      const txt = (btn.textContent || "").trim();
+      if (/^Export CSV$|^Tulutsani CSV$|^Fumyiskani CSV$/i.test(txt)) btn.textContent = d.export_csv;
+      if (/^Clear$|^Chotsani$|^Sankhani\/Chotsani$/i.test(txt)) btn.textContent = d.clear_btn;
+    });
+  }
+
+  const origSetLang = window.setLanguage;
+  window.setLanguage = function(lang){
+    if (typeof origSetLang === "function") origSetLang(lang);
+    applyMacraExtI18n(lang);
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const sel = document.getElementById("langSelect");
+    applyMacraExtI18n(sel ? sel.value : "en");
+  });
+})();
+</script>
 </body>
 </html>
+
 
 
 
