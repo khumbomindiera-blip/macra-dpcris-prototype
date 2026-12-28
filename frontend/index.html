@@ -349,9 +349,9 @@
 </style>
 <style id="macra-kpi-fit-css">
   #macra-ws-overview .grid > div, [data-kpi-card] { min-width: 0; overflow: hidden; }
-  [data-i18n="macra_kpi_valid"], #macraKpiAuditStatus {
-    display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
-    white-space: nowrap; font-size: clamp(0.85rem, 1.25vw, 1.25rem) !important;
+  #macra-ws-overview .text-2xl, #macra-ws-overview .text-3xl, [data-i18n="macra_kpi_valid"], #macraKpiAuditStatus {
+    max-width: 100%; overflow: visible; text-overflow: clip; white-space: nowrap;
+    font-size: clamp(0.85rem, 1.3vw, 1.25rem) !important;
   }
 </style>
 </head>
@@ -1585,6 +1585,72 @@ function translateMacraDynamicRows(lang){
     if (map[t]) el.textContent = map[t];
   });
 }
+function macraTranslateAllTables(lang) {
+  const EN = {
+    "YOVOMEREZEKA": "VALID", "CHABWINO": "VALID", "BWINO": "VALID",
+    "Total Consignments": "Total Consignments", "Tariff Exceptions": "Tariff Exceptions", "Audit Chain": "Audit Chain",
+    "Standard": "Standard", "Express": "Express", "Cancelled": "Cancelled", "Returned": "Returned",
+    "Arrived at collection point": "Arrived at collection point", "At risk": "At risk",
+    "Pa nthawi yake (Completed)": "On time (Completed)",
+    "Delivered": "Delivered", "In Transit": "In Transit", "Delayed": "Delayed", "SLA / Alert": "SLA / Alert",
+    "Service": "Service", "Actions": "Actions",
+    "Risk Score": "Risk Score", "SLA Violations": "SLA Violations", "Tariff / Notes": "Tariff / Notes",
+    "Low": "Low", "Medium": "Medium", "High": "High",
+    "Trace ID": "Trace ID", "Rule / Reason": "Rule / Reason", "Score / Output": "Score / Output", "Timestamp": "Timestamp",
+    "AI": "AI", "Officer": "Officer", "Open": "Open", "Override": "Override",
+    "Critical": "Critical", "Warning": "Warning", "Alert ID": "Alert ID", "Severity": "Severity", "Description": "Description",
+    "Assigned": "Assigned", "Acknowledge": "Acknowledge", "Acked": "Acked",
+    "Tariff mismatch": "Tariff mismatch", "Renewal due": "Renewal due", "Fee overdue": "Fee overdue",
+    "Licence suspended": "Licence suspended", "Licensing sync failure": "Licensing sync failure", "Complaint overdue": "Complaint overdue",
+    "Event ID": "Event ID", "Actor / Role": "Actor / Role", "Action": "Action", "Target": "Target"
+  };
+  const NY = {
+    "YOVOMEREZEKA": "CHABWINO", "VALID": "CHABWINO", "BWINO": "CHABWINO",
+    "Total Consignments": "Katundu Yense", "Tariff Exceptions": "Kusiyana kwa Mitengo", "Audit Chain": "Audit Chain",
+    "Standard": "Wamba", "Express": "Mofulumira", "Cancelled": "Zathetsedwa", "Returned": "Zabwezedwa",
+    "Arrived at collection point": "Zafika pa malo otengera", "At risk": "Pachiwopsezo",
+    "Pa nthawi yake (Completed)": "Pa nthawi yake (Zamalizidwa)",
+    "Delivered": "Zaperekedwa", "In Transit": "Zili panjira", "Delayed": "Zachedwa", "SLA / Alert": "SLA / Chenjezo",
+    "Service": "Mtundu", "Actions": "Zochita",
+    "Risk Score": "Score ya Chiwopsezo", "SLA Violations": "Kuswa SLA", "Tariff / Notes": "Mitengo / Zolemba",
+    "Low": "Chochepa", "Medium": "Chapakati", "High": "Chachikulu",
+    "Trace ID": "ID ya Trace", "Rule / Reason": "Lamulo / Chifukwa", "Score / Output": "Score / Zotsatira", "Timestamp": "Nthawi",
+    "AI": "AI", "Officer": "Woyang'anira", "Open": "Zotseguka", "Override": "Sinthani",
+    "Critical": "Chovuta Kwambiri", "Warning": "Chenjezo", "Alert ID": "ID ya Chenjezo", "Severity": "Kukula Kwake", "Description": "Kufotokoza",
+    "Assigned": "Zoperekedwa", "Acknowledge": "Vomerezani", "Acked": "Zavomerezedwa",
+    "Tariff mismatch": "Kusiyana kwa mitengo", "Renewal due": "Kukonzanso chilolezo kwafika", "Fee overdue": "Ngongole ya malipiro",
+    "Licence suspended": "Chilolezo chaimitsidwa", "Licensing sync failure": "Kugwirizanitsa zilolezo kwalephera", "Complaint overdue": "Madandaulo achedwa",
+    "Event ID": "ID ya Chochitika", "Actor / Role": "Wochita / Udindo", "Action": "Chochita", "Target": "Cholinga"
+  };
+  const TUM = {
+    "YOVOMEREZEKA": "BWINO", "VALID": "BWINO", "CHABWINO": "BWINO",
+    "Total Consignments": "Katundu Yose", "Tariff Exceptions": "Kupambana kwa Mitengo", "Audit Chain": "Audit Chain",
+    "Standard": "Chakuyana", "Express": "Chachangu", "Cancelled": "Vyazimwa", "Returned": "Vyaweramo",
+    "Arrived at collection point": "Vyafika pa malo ghakutolerapo", "At risk": "Pa chiwopsezo",
+    "Pa nthawi yake (Completed)": "Pa nyengo yake (Vyamarizgika)",
+    "Delivered": "Vyapelekeka", "In Transit": "Vili mu njira", "Delayed": "Vyachedwa", "SLA / Alert": "SLA / Chenjezgo",
+    "Service": "Mtundu", "Actions": "Vyakuchita",
+    "Risk Score": "Score ya Chiwopsezo", "SLA Violations": "Kuphyora SLA", "Tariff / Notes": "Mitengo / Vyolemba",
+    "Low": "Chichoko", "Medium": "Chapakati", "High": "Chikuru",
+    "Trace ID": "ID ya Trace", "Rule / Reason": "Lango / Chifukwa", "Score / Output": "Score / Vyakufuma", "Timestamp": "Nyengo",
+    "AI": "AI", "Officer": "Mulongozgi", "Open": "Vyakujulika", "Override": "Sintha",
+    "Critical": "Chakofya Kwambiri", "Warning": "Chenjezgo", "Alert ID": "ID ya Chenjezgo", "Severity": "Ukuru Wake", "Description": "Kulongosora",
+    "Assigned": "Vyakupelekeka", "Acknowledge": "Zomerezgani", "Acked": "Vyazomerezgeka",
+    "Tariff mismatch": "Kupambana kwa mitengo", "Renewal due": "Kunozga chilolezo kwafika", "Fee overdue": "Ngongole ya malipiro",
+    "Licence suspended": "Chilolezo chayimiskika", "Licensing sync failure": "Kukoleraniska zilolezo kwalephera", "Complaint overdue": "Madandaulo ghachedwa",
+    "Event ID": "ID ya Chakuchitika", "Actor / Role": "Wakuchita / Udindo", "Action": "Chakuchita", "Target": "Chilato"
+  };
+
+  const target = lang === "ny" ? NY : lang === "tum" ? TUM : EN;
+  const rev = {};
+  Object.keys(EN).forEach(k => { rev[k] = target[k]; rev[EN[k]] = target[k]; rev[NY[k]] = target[k]; rev[TUM[k]] = target[k]; });
+
+  document.querySelectorAll("#macraWorkspace th, #macraWorkspace td, #macraWorkspace button, #macraWorkspace span, #macraWorkspace div").forEach(el => {
+    if (el.children.length > 0) return;
+    const t = (el.textContent || "").trim();
+    if (rev[t] && rev[t] !== t) el.textContent = rev[t];
+  });
+}
 function setLanguage(lang) {
   currentLang = lang;
   const sel = document.getElementById("langSelect");
@@ -1596,6 +1662,7 @@ function setLanguage(lang) {
   });
   const qInput = document.getElementById("chatMsg");
   translateMacraDynamicRows(lang);
+  macraTranslateAllTables(lang);
   if (qInput) {
     if (lang === "ny") qInput.value = "Paselo yanga P0001 ili kuti pakali pano?";
     else if (lang === "tum") qInput.value = "Paselo yinu P0001 yili nkhu pasono?";
@@ -3177,6 +3244,7 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 </html>
+
 
 
 
