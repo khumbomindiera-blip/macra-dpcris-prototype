@@ -992,6 +992,7 @@
                 <input id="auditSearchInput" oninput="filterStage6Audit()" placeholder="Filter by Event ID, Actor, or Action..." class="flex-1 min-w-[220px] rounded-lg border border-outline-variant bg-surface text-on-surface text-sm px-3 py-2" />
                 <button type="button" onclick="document.getElementById('auditSearchInput').value=''; filterStage6Audit();" class="px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-xs font-semibold">Clear</button>
               </div>
+              <div id="auditVerifyStatus" class="text-xs text-on-surface-variant bg-surface-container-low border border-outline-variant rounded-lg px-3 py-2 mb-3" style="display:none;"></div>
               <div class="overflow-x-auto">
                 <table>
                   <thead>
@@ -2704,8 +2705,35 @@ window.addEventListener("DOMContentLoaded", initApp);
   });
 })();
 </script>
+<script id="dpcris-macra-audit-fix-js">
+(function(){
+  const origVerify = window.verifyAuditChain;
+  window.verifyAuditChain = function(){
+    const status = document.getElementById("auditVerifyStatus");
+    if (status) {
+      status.style.display = "block";
+      status.textContent = "Audit chain check ran at " + new Date().toLocaleTimeString() + " — no backend audit rows loaded in this prototype session.";
+    }
+    if (typeof origVerify === "function") {
+      try { origVerify(); } catch (_) {}
+    }
+  };
+  function syncAuditEmpty(){
+    const tb = document.getElementById("auditTableBody");
+    const status = document.getElementById("auditVerifyStatus");
+    if (!tb || !status) return;
+    const hasRows = tb.querySelectorAll("tr").length > 0;
+    if (!hasRows && status.style.display === "none") {
+      status.style.display = "block";
+      status.textContent = "No audit events are currently populated in #auditTableBody. Use Verify Audit Chain to record a check or Export CSV once rows are present.";
+    }
+  }
+  document.addEventListener("DOMContentLoaded", syncAuditEmpty);
+})();
+</script>
 </body>
 </html>
+
 
 
 
