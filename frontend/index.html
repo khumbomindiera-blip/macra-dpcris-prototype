@@ -2787,252 +2787,309 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 <script id="dpcris-macra-i18n-ext-js">
 (function(){
-  const EXT = {
+  const DICT = {
     en: {
-      // Top header & sidebar
-      ov_heading: "National Regulatory Overview",
-      ov_sub: "Live postal and courier oversight across licensed operators in Malawi.",
-      demo_pill: "Demo / Synthetic Data",
-      sb_title: "Command Centre",
-      sb_scope_lbl: "Operator Scope",
-      sb_all_ops: "All Licensed Operators",
-      nav_overview: "Overview",
-      nav_parcels: "Parcel Oversight",
-      nav_registry: "Operator Registry",
-      nav_risk: "Risk & Compliance",
-      nav_traces: "AI Decision Traces",
-      nav_alerts: "Regulatory Alerts",
-      nav_audit: "Audit & Evidence",
-      sb_sync: "Sync Licensing Registry",
-      sb_verify: "Verify Audit Chain",
-      // KPI strip
-      kpi_total: "TOTAL CONSIGNMENTS",
-      kpi_delivered: "DELIVERED",
-      kpi_minor: "MINOR DELAY (AI TRACE)",
-      kpi_serious: "SERIOUS DELAY",
-      kpi_tariff: "TARIFF EXCEPTIONS",
-      kpi_audit: "AUDIT CHAIN",
-      kpi_valid: "VALID",
-      // Overview quick-nav cards
-      card_parcels_t: "Parcel Oversight",
-      card_parcels_d: "Search by Parcel ID or district, scan QR codes, and inspect custody records.",
-      card_risk_t: "Risk & Compliance",
-      card_risk_d: "Review explainable operator risk scores (RULE_SCORE:v1) and violations.",
-      card_audit_t: "Audit & Evidence",
-      card_audit_d: "Verify audit-chain integrity and export parcel evidence JSON packages.",
-      // Stage 3-6 panels
-      risk_title: "Operator Risk & Compliance Matrix",
-      risk_all: "All Tiers", risk_high: "High", risk_med: "Medium", risk_low: "Low",
-      traces_title: "AI Decision Traces",
-      traces_sub: "Explainable automated scoring logs generated under RULE_SCORE:v1.",
-      traces_ph: "Filter by Parcel ID, Operator, or Rule...",
-      alerts_title: "Regulatory Alerts",
-      alerts_sub: "SLA breaches, tariff variances, and exception flags requiring supervisory review.",
-      af_all: "All", af_high: "High", af_med: "Medium", af_open: "Open", af_assigned: "Assigned",
-      audit_title: "Audit & Evidence Chain",
-      audit_sub: "Tamper-evident regulatory activity log and hash-chain integrity verification.",
-      audit_verify: "Verify Audit Chain",
-      audit_ph: "Filter by Event ID, Actor, or Action...",
-      export_csv: "Export CSV", clear_btn: "Clear"
+      // Overview & page headers
+      "National Regulatory Overview": "National Regulatory Overview",
+      "Live postal and courier oversight across licensed operators in Malawi.": "Live postal and courier oversight across licensed operators in Malawi.",
+      "Paselo Oversight & Inspection": "Parcel Oversight & Inspection",
+      "Search by Parcel ID or district, scan QR codes, and inspect custody evidence.": "Search by Parcel ID or district, scan QR codes, and inspect custody evidence.",
+      "Explainable operator risk scores (RULE_SCORE:v1) and compliance warnings.": "Explainable operator risk scores (RULE_SCORE:v1) and compliance warnings.",
+      "Automated AI assessments, triggering events, and officer override controls.": "Automated AI assessments, triggering events, and officer override controls.",
+      "Regulatory Alerts & Cases": "Regulatory Alerts & Cases",
+      "Active regulatory alerts, severity tracking, and investigation actions.": "Active regulatory alerts, severity tracking, and investigation actions.",
+      "Demo / Synthetic Data": "Demo / Synthetic Data",
+
+      // Sidebar & nav
+      "Command Centre": "Command Centre",
+      "Operator Scope": "Operator Scope",
+      "All Licensed Operators": "All Licensed Operators",
+      "Overview": "Overview",
+      "Parcel Oversight": "Parcel Oversight",
+      "Operator Registry": "Operator Registry",
+      "Risk & Compliance": "Risk & Compliance",
+      "AI Decision Traces": "AI Decision Traces",
+      "Regulatory Alerts": "Regulatory Alerts",
+      "Audit & Evidence": "Audit & Evidence",
+      "Sync Licensing Registry": "Sync Licensing Registry",
+      "Verify Audit Chain": "Verify Audit Chain",
+
+      // KPIs
+      "TOTAL CONSIGNMENTS": "TOTAL CONSIGNMENTS",
+      "DELIVERED": "DELIVERED",
+      "MINOR DELAY (AI TRACE)": "MINOR DELAY (AI TRACE)",
+      "SERIOUS DELAY": "SERIOUS DELAY",
+      "TARIFF EXCEPTIONS": "TARIFF EXCEPTIONS",
+      "AUDIT CHAIN": "AUDIT CHAIN",
+      "VALID": "VALID",
+
+      // Cards & Stage 3-6 headings
+      "Search by Parcel ID or district, scan QR codes, and inspect custody records.": "Search by Parcel ID or district, scan QR codes, and inspect custody records.",
+      "Review explainable operator risk scores (RULE_SCORE:v1) and violations.": "Review explainable operator risk scores (RULE_SCORE:v1) and violations.",
+      "Verify audit-chain integrity and export parcel evidence JSON packages.": "Verify audit-chain integrity and export parcel evidence JSON packages.",
+      "Operator Risk & Compliance Matrix": "Operator Risk & Compliance Matrix",
+      "AI Decision Traces": "AI Decision Traces",
+      "Explainable automated scoring logs generated under RULE_SCORE:v1.": "Explainable automated scoring logs generated under RULE_SCORE:v1.",
+      "Regulatory Alerts": "Regulatory Alerts",
+      "SLA breaches, tariff variances, and exception flags requiring supervisory review.": "SLA breaches, tariff variances, and exception flags requiring supervisory review.",
+      "Audit & Evidence Chain": "Audit & Evidence Chain",
+      "Tamper-evident regulatory activity log and hash-chain integrity verification.": "Tamper-evident regulatory activity log and hash-chain integrity verification.",
+
+      // Filters, buttons, table headers, row states
+      "All Tiers": "All Tiers", "High": "High", "Medium": "Medium", "Low": "Low",
+      "All": "All", "Open": "Open", "Assigned": "Assigned", "Critical": "Critical", "Warning": "Warning",
+      "Export CSV": "Export CSV", "Clear": "Clear", "Inspect": "Inspect", "Evidence": "Evidence",
+      "Override": "Override", "Acknowledge": "Acknowledge", "Acked": "Acked",
+      "SLA VIOLATIONS": "SLA VIOLATIONS", "TARIFF / NOTES": "TARIFF / NOTES",
+      "RULE / REASON": "RULE / REASON", "SCORE / OUTPUT": "SCORE / OUTPUT", "TIMESTAMP": "TIMESTAMP",
+      "SEVERITY": "SEVERITY", "DESCRIPTION": "DESCRIPTION",
+
+      // Operator workflow
+      "Dispatched (Departed Origin)": "Dispatched (Departed Origin)",
+      "In Transit (Checkpoint Scan)": "In Transit (Checkpoint Scan)",
+      "Arrived at Collection Point": "Arrived at Collection Point",
+      "Collected / Delivered to Receiver": "Collected / Delivered to Receiver",
+      "Ready to scan parcel...": "Ready to scan parcel..."
     },
     ny: {
-      // Top header & sidebar (Chichewa)
-      ov_heading: "Kuyang'anira Malamulo a Dziko Lonse",
-      ov_sub: "Kuyang'anira makalata ndi katundu m'makampani ovomerezeka mu Malawi.",
-      demo_pill: "Zitsanzo / Deta ya Demo",
-      sb_title: "Likulu Loyang'anira la MACRA",
-      sb_scope_lbl: "Kufalikira kwa Makampani",
-      sb_all_ops: "Makampani Onse Ovomerezeka",
-      nav_overview: "Chidule",
-      nav_parcels: "Kuyang'anira Katundu",
-      nav_registry: "Kaundula wa Makampani",
-      nav_risk: "Chiwopsezo ndi Malamulo",
-      nav_traces: "Mbiri ya Zisankho za AI",
-      nav_alerts: "Chenjezo la Malamulo",
-      nav_audit: "Umboni ndi Kufufuza",
-      sb_sync: "Gwirizanitsani Zilolezo",
-      sb_verify: "Tsimikizirani Audit Chain",
-      // KPI strip
-      kpi_total: "KATUNDU YENSE",
-      kpi_delivered: "WAPEREKEDWA",
-      kpi_minor: "KUCHEDWA KOCHEPA (AI TRACE)",
-      kpi_serious: "KUCHEDWA KWAKUKULU",
-      kpi_tariff: "KUSIYANA KWA MITENGO",
-      kpi_audit: "AUDIT CHAIN",
-      kpi_valid: "YOVOMEREZEKA",
-      // Overview quick-nav cards
-      card_parcels_t: "Kuyang'anira Katundu",
-      card_parcels_d: "Fufuzani ndi ID ya katundu kapena boma, skenani QR code, ndi kuona mbiri yoteteza.",
-      card_risk_t: "Chiwopsezo ndi Malamulo",
-      card_risk_d: "Onani ma score a chiwopsezo (RULE_SCORE:v1) ndi kuswa malamulo.",
-      card_audit_t: "Umboni ndi Kufufuza",
-      card_audit_d: "Tsimikizirani kukhulupirika kwa audit chain ndi kutulutsa umboni wa JSON.",
-      // Stage 3-6 panels
-      risk_title: "Gulu la Chiwopsezo ndi Kutsatira Malamulo kwa Otsogolera",
-      risk_all: "Magawo Onse", risk_high: "Chachikulu", risk_med: "Chapakati", risk_low: "Chochepa",
-      traces_title: "Mbiri ya Zisankho za AI",
-      traces_sub: "Zolemba zofotokozera zotsatira za RULE_SCORE:v1 zomwe zapangidwa zokha.",
-      traces_ph: "Sefani ndi ID ya Katundu, Wotsogolera, kapena Lamulo...",
-      alerts_title: "Chenjezo la Malamulo",
-      alerts_sub: "Kuswa mapangano a SLA, kusiyana kwa mitengo, ndi zinthu zofuna kufufuzidwa.",
-      af_all: "Zonse", af_high: "Chachikulu", af_med: "Chapakati", af_open: "Zotseguka", af_assigned: "Zoperekedwa",
-      audit_title: "Umboni ndi Kufufuza (Audit Chain)",
-      audit_sub: "Mbiri yotetezedwa ya zochitika za malamulo ndi kutsimikizira kukhulupirika kwake.",
-      audit_verify: "Tsimikizirani Audit Chain",
-      audit_ph: "Sefani ndi Event ID, Wochita, kapena Chochitika...",
-      export_csv: "Tulutsani CSV", clear_btn: "Chotsani"
+      // Overview & page headers (Chichewa)
+      "National Regulatory Overview": "Chidule cha Malamulo a Dziko Lonse",
+      "Live postal and courier oversight across licensed operators in Malawi.": "Kuyang'anira makalata ndi katundu m'makampani ovomerezeka mu Malawi.",
+      "Paselo Oversight & Inspection": "Kuyang'anira ndi Kufufuza Mapaselo",
+      "Search by Parcel ID or district, scan QR codes, and inspect custody evidence.": "Fufuzani ndi ID ya paselo kapena boma, skenani QR code, ndi kuona umboni.",
+      "Explainable operator risk scores (RULE_SCORE:v1) and compliance warnings.": "Ma score omveka a chiwopsezo cha otsogolera (RULE_SCORE:v1) ndi machenjezo.",
+      "Automated AI assessments, triggering events, and officer override controls.": "Kuwunika kwa AI komwe kumachitika zokha ndi kusintha kwa woyang'anira.",
+      "Regulatory Alerts & Cases": "Machenjezo ndi Milandu ya Malamulo",
+      "Active regulatory alerts, severity tracking, and investigation actions.": "Machenjezo omwe akugwira ntchito, kutsata kukula kwake, ndi kafukufuku.",
+      "Demo / Synthetic Data": "Zitsanzo / Deta ya Demo",
+
+      // Sidebar & nav
+      "Command Centre": "Likulu Loyang'anira la MACRA",
+      "Operator Scope": "Kufalikira kwa Makampani",
+      "All Licensed Operators": "Makampani Onse Ovomerezeka",
+      "Overview": "Chidule",
+      "Parcel Oversight": "Kuyang'anira Katundu",
+      "Operator Registry": "Kaundula wa Makampani",
+      "Risk & Compliance": "Chiwopsezo ndi Malamulo",
+      "AI Decision Traces": "Mbiri ya Zisankho za AI",
+      "Regulatory Alerts": "Chenjezo la Malamulo",
+      "Audit & Evidence": "Umboni ndi Kufufuza",
+      "Sync Licensing Registry": "Gwirizanitsani Zilolezo",
+      "Verify Audit Chain": "Tsimikizirani Audit Chain",
+
+      // KPIs
+      "TOTAL CONSIGNMENTS": "KATUNDU YENSE",
+      "DELIVERED": "WAPEREKEDWA",
+      "MINOR DELAY (AI TRACE)": "KUCHEDWA KOCHEPA (AI TRACE)",
+      "SERIOUS DELAY": "KUCHEDWA KWAKUKULU",
+      "TARIFF EXCEPTIONS": "KUSIYANA KWA MITENGO",
+      "AUDIT CHAIN": "AUDIT CHAIN",
+      "VALID": "YOVOMEREZEKA",
+
+      // Cards & Stage 3-6 headings
+      "Search by Parcel ID or district, scan QR codes, and inspect custody records.": "Fufuzani ndi ID ya katundu kapena boma, skenani QR code, ndi kuona mbiri yoteteza.",
+      "Review explainable operator risk scores (RULE_SCORE:v1) and violations.": "Onani ma score a chiwopsezo (RULE_SCORE:v1) ndi kuswa malamulo.",
+      "Verify audit-chain integrity and export parcel evidence JSON packages.": "Tsimikizirani kukhulupirika kwa audit chain ndi kutulutsa umboni wa JSON.",
+      "Operator Risk & Compliance Matrix": "Gulu la Chiwopsezo ndi Kutsatira Malamulo kwa Otsogolera",
+      "AI Decision Traces": "Mbiri ya Zisankho za AI",
+      "Explainable automated scoring logs generated under RULE_SCORE:v1.": "Zolemba zofotokozera zotsatira za RULE_SCORE:v1 zomwe zapangidwa zokha.",
+      "Regulatory Alerts": "Chenjezo la Malamulo",
+      "SLA breaches, tariff variances, and exception flags requiring supervisory review.": "Kuswa mapangano a SLA, kusiyana kwa mitengo, ndi zinthu zofuna kufufuzidwa.",
+      "Audit & Evidence Chain": "Umboni ndi Kufufuza (Audit Chain)",
+      "Tamper-evident regulatory activity log and hash-chain integrity verification.": "Mbiri yotetezedwa ya zochitika za malamulo ndi kutsimikizira kukhulupirika kwake.",
+
+      // Filters, buttons, table headers, row states
+      "All Tiers": "Magawo Onse", "High": "Chachikulu", "Medium": "Chapakati", "Low": "Chochepa",
+      "All": "Zonse", "Open": "Zotseguka", "Assigned": "Zoperekedwa", "Critical": "Chovuta Kwambiri", "Warning": "Chenjezo",
+      "Export CSV": "Tulutsani CSV", "Clear": "Chotsani", "Inspect": "Fufuzani", "Evidence": "Umboni",
+      "Override": "Sinthani", "Acknowledge": "Vomerezani", "Acked": "Zavomerezedwa",
+      "SLA VIOLATIONS": "KUSWA SLA", "TARIFF / NOTES": "MITENGO / ZOLEMBA",
+      "RULE / REASON": "LAMULO / CHIFUKWA", "SCORE / OUTPUT": "SCORE / ZOTSATIRA", "TIMESTAMP": "NTHAWI",
+      "SEVERITY": "KUKULA KWAKE", "DESCRIPTION": "KUFOTOKOZA",
+
+      // Operator workflow
+      "Dispatched (Departed Origin)": "Watumizidwa (Wachoka Koyambira)",
+      "In Transit (Checkpoint Scan)": "Ali Panjira (Wafufuzidwa pa Malo)",
+      "Arrived at Collection Point": "Wafika pa Malo Otengera",
+      "Collected / Delivered to Receiver": "Watengedwa / Waperekedwa kwa Mwini",
+      "Ready to scan parcel...": "Wakonzeka kusikana paselo..."
     },
     tum: {
-      // Top header & sidebar (Chitumbuka)
-      ov_heading: "Kuwona Malango gha Charu Chose",
-      ov_sub: "Kuwona makalata na katundu mu makampani ghakuzomerezgeka mu Malawi.",
-      demo_pill: "Viyerezgero / Deta ya Demo",
-      sb_title: "Likulu Lakuwona la MACRA",
-      sb_scope_lbl: "Makampani Ghakupimika",
-      sb_all_ops: "Makampani Ghose Ghakuzomerezgeka",
-      nav_overview: "Chidule",
-      nav_parcels: "Kuwona Katundu",
-      nav_registry: "Kaundula wa Makampani",
-      nav_risk: "Chiwopsezo na Malango",
-      nav_traces: "Mbiri ya Vyeruzgo vya AI",
-      nav_alerts: "Chenjezgo la Malango",
-      nav_audit: "Ukabi na Kupenjerezga",
-      sb_sync: "Koleraniskani Zilolezo",
-      sb_verify: "Tsimikizgirani Audit Chain",
-      // KPI strip
-      kpi_total: "KATUNDU YOSE",
-      kpi_delivered: "WAPELEKEKA",
-      kpi_minor: "KUCHEDWA KUCHOKO (AI TRACE)",
-      kpi_serious: "KUCHEDWA KUKURU",
-      kpi_tariff: "KUPAMBANA KWA MITENGO",
-      kpi_audit: "AUDIT CHAIN",
-      kpi_valid: "YAKUZOMEREZGEKA",
-      // Overview quick-nav cards
-      card_parcels_t: "Kuwona Katundu",
-      card_parcels_d: "Penjani na ID ya katundu panji boma, skenani QR code, na kuwona mbiri yakusungika.",
-      card_risk_t: "Chiwopsezo na Malango",
-      card_risk_d: "Wonani ma score gha chiwopsezo (RULE_SCORE:v1) na kuphyora malango.",
-      card_audit_t: "Ukabi na Kupenjerezga",
-      card_audit_d: "Tsimikizgirani unenesko wa audit chain na kufumyiska ukabi wa JSON.",
-      // Stage 3-6 panels
-      risk_title: "Gulu la Chiwopsezo na Kukhala na Malango kwa Owendeska",
-      risk_all: "Magawo Ghose", risk_high: "Chikuru", risk_med: "Chapakati", risk_low: "Chichoko",
-      traces_title: "Mbiri ya Vyeruzgo vya AI",
-      traces_sub: "Volemba vyakulongosora vyakuchitika vya RULE_SCORE:v1.",
-      traces_ph: "Sefani na ID ya Katundu, Mowendeska, panji Lango...",
-      alerts_title: "Chenjezgo la Malango",
-      alerts_sub: "Kuphyora mapangano gha SLA, kupambana kwa mitengo, na vinthu vyakukhumbikwira kupenjerezga.",
-      af_all: "Vyose", af_high: "Chikuru", af_med: "Chapakati", af_open: "Vyakujulika", af_assigned: "Vyakupelekeka",
-      audit_title: "Ukabi na Kupenjerezga (Audit Chain)",
-      audit_sub: "Mbiri yakuvikilirika ya vyakuchitika vya malango na kutsimikizgira unenesko wake.",
-      audit_verify: "Tsimikizgirani Audit Chain",
-      audit_ph: "Sefani na Event ID, Wakuchita, panji Chakuchitika...",
-      export_csv: "Fumyiskani CSV", clear_btn: "Chotsani"
+      // Overview & page headers (Chitumbuka)
+      "National Regulatory Overview": "Chidule cha Malango gha Charu Chose",
+      "Live postal and courier oversight across licensed operators in Malawi.": "Kuwona makalata na katundu mu makampani ghakuzomerezgeka mu Malawi.",
+      "Paselo Oversight & Inspection": "Kuwona na Kupenjerezga Mapaselo",
+      "Search by Parcel ID or district, scan QR codes, and inspect custody evidence.": "Penjani na ID ya paselo panji boma, skenani QR code, na kuwona ukabi.",
+      "Explainable operator risk scores (RULE_SCORE:v1) and compliance warnings.": "Ma score ghakulongosora gha chiwopsezo (RULE_SCORE:v1) na machenjezgo.",
+      "Automated AI assessments, triggering events, and officer override controls.": "Kuwunika kwa AI kwakuchitika pera na kusintha kwa mulongozgi.",
+      "Regulatory Alerts & Cases": "Machenjezgo na Milandu ya Malango",
+      "Active regulatory alerts, severity tracking, and investigation actions.": "Machenjezgo ghakugwira ntchito, kulondezga ukuru wake, na kupenjerezga.",
+      "Demo / Synthetic Data": "Viyerezgero / Deta ya Demo",
+
+      // Sidebar & nav
+      "Command Centre": "Likulu Lakuwona la MACRA",
+      "Operator Scope": "Makampani Ghakupimika",
+      "All Licensed Operators": "Makampani Ghose Ghakuzomerezgeka",
+      "Overview": "Chidule",
+      "Parcel Oversight": "Kuwona Katundu",
+      "Operator Registry": "Kaundula wa Makampani",
+      "Risk & Compliance": "Chiwopsezo na Malango",
+      "AI Decision Traces": "Mbiri ya Vyeruzgo vya AI",
+      "Regulatory Alerts": "Chenjezgo la Malango",
+      "Audit & Evidence": "Ukabi na Kupenjerezga",
+      "Sync Licensing Registry": "Koleraniskani Zilolezo",
+      "Verify Audit Chain": "Tsimikizgirani Audit Chain",
+
+      // KPIs
+      "TOTAL CONSIGNMENTS": "KATUNDU YOSE",
+      "DELIVERED": "WAPELEKEKA",
+      "MINOR DELAY (AI TRACE)": "KUCHEDWA KUCHOKO (AI TRACE)",
+      "SERIOUS DELAY": "KUCHEDWA KUKURU",
+      "TARIFF EXCEPTIONS": "KUPAMBANA KWA MITENGO",
+      "AUDIT CHAIN": "AUDIT CHAIN",
+      "VALID": "YAKUZOMEREZGEKA",
+
+      // Cards & Stage 3-6 headings
+      "Search by Parcel ID or district, scan QR codes, and inspect custody records.": "Penjani na ID ya katundu panji boma, skenani QR code, na kuwona mbiri yakusungika.",
+      "Review explainable operator risk scores (RULE_SCORE:v1) and violations.": "Wonani ma score gha chiwopsezo (RULE_SCORE:v1) na kuphyora malango.",
+      "Verify audit-chain integrity and export parcel evidence JSON packages.": "Tsimikizgirani unenesko wa audit chain na kufumyiska ukabi wa JSON.",
+      "Operator Risk & Compliance Matrix": "Gulu la Chiwopsezo na Kukhala na Malango kwa Owendeska",
+      "AI Decision Traces": "Mbiri ya Vyeruzgo vya AI",
+      "Explainable automated scoring logs generated under RULE_SCORE:v1.": "Volemba vyakulongosora vyakuchitika vya RULE_SCORE:v1.",
+      "Regulatory Alerts": "Chenjezgo la Malango",
+      "SLA breaches, tariff variances, and exception flags requiring supervisory review.": "Kuphyora mapangano gha SLA, kupambana kwa mitengo, na vinthu vyakukhumbikwira kupenjerezga.",
+      "Audit & Evidence Chain": "Ukabi na Kupenjerezga (Audit Chain)",
+      "Tamper-evident regulatory activity log and hash-chain integrity verification.": "Mbiri yakuvikilirika ya vyakuchitika vya malango na kutsimikizgira unenesko wake.",
+
+      // Filters, buttons, table headers, row states
+      "All Tiers": "Magawo Ghose", "High": "Chikuru", "Medium": "Chapakati", "Low": "Chichoko",
+      "All": "Vyose", "Open": "Vyakujulika", "Assigned": "Vyakupelekeka", "Critical": "Chakofya Kwambiri", "Warning": "Chenjezgo",
+      "Export CSV": "Fumyiskani CSV", "Clear": "Chotsani", "Inspect": "Penjani", "Evidence": "Ukabi",
+      "Override": "Sintha", "Acknowledge": "Zomerezgani", "Acked": "Vyazomerezgeka",
+      "SLA VIOLATIONS": "KUPHYORA SLA", "TARIFF / NOTES": "MITENGO / VYOLEMBA",
+      "RULE / REASON": "LANGO / CHIFUKWA", "SCORE / OUTPUT": "SCORE / VYAKUFUMA", "TIMESTAMP": "NYENGO",
+      "SEVERITY": "UKURU WAKE", "DESCRIPTION": "KULONGOSORA",
+
+      // Operator workflow
+      "Dispatched (Departed Origin)": "Watumizika (Wafuma Kwake)",
+      "In Transit (Checkpoint Scan)": "Ali mu Njira (Wawoneka pa Malo)",
+      "Arrived at Collection Point": "Wafika pa Malo Ghakutolerapo",
+      "Collected / Delivered to Receiver": "Watoleka / Wapelekeka kwa Mwini",
+      "Ready to scan parcel...": "Wanozgeka kusikana paselo..."
     }
   };
 
-  function setDotText(el, val){
-    if (!el || val == null) return;
-    const dot = el.querySelector(".macra-rf-dot, .macra-s6-dot");
-    if (dot) el.innerHTML = dot.outerHTML + val;
-    else el.textContent = val;
-  }
+  let activeLang = "en";
+  let observer = null;
+  let applying = false;
 
-  function replaceExactText(root, pairs){
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
-    let node;
-    while ((node = walker.nextNode())) {
-      const t = (node.nodeValue || "").trim();
-      if (!t) continue;
-      if (pairs[t] != null) node.nodeValue = node.nodeValue.replace(t, pairs[t]);
-    }
-  }
-
-  function applyMacraExtI18n(lang){
-    const d = EXT[lang] || EXT.en;
-
-    // 1. Cleanly translate all sidebar nav, overview headers, KPIs, and cards by matching known EN/NY/TUM strings
+  function buildReverseMap(lang){
+    const target = DICT[lang] || DICT.en;
     const map = {};
-    const keys = [
-      "ov_heading","ov_sub","demo_pill","sb_title","sb_scope_lbl","sb_all_ops",
-      "nav_overview","nav_parcels","nav_registry","nav_risk","nav_traces","nav_alerts","nav_audit",
-      "sb_sync","sb_verify","kpi_total","kpi_delivered","kpi_minor","kpi_serious","kpi_tariff","kpi_audit","kpi_valid",
-      "card_parcels_t","card_parcels_d","card_risk_t","card_risk_d","card_audit_t","card_audit_d"
-    ];
-    keys.forEach(k => {
-      ["en","ny","tum"].forEach(l => { map[EXT[l][k]] = d[k]; });
+    Object.keys(DICT.en).forEach(k => { map[k] = target[k]; });
+    ["en","ny","tum"].forEach(l => {
+      Object.entries(DICT[l]).forEach(([src, val]) => {
+        const key = DICT.en[src] || src;
+        if (target[key] != null) map[val] = target[key];
+      });
     });
-    // Also catch the old mixed strings from the built-in dictionary
+    // Legacy mixed strings
     Object.assign(map, {
-      "Paselo Oversight": d.nav_parcels,
-      "Woyang'anira Kampani Scope": d.sb_scope_lbl,
-      "Woyang'anira Kampani Registry": d.nav_registry,
-      "ATENGEDWA": d.kpi_delivered,
-      "KUCHEPA KUCHEDWA (AI TRACE)": d.kpi_minor,
-      "KUCHEDWA KWAKUKULU": d.kpi_serious,
-      "Tsimikizirani Mkhalidwe ya Audit": d.sb_verify,
-      "Search by Paselo ID or district, scan QR codes, and inspect custody records.": d.card_parcels_d
+      "Paselo Oversight": target["Parcel Oversight"] || "Parcel Oversight",
+      "Woyang'anira Kampani Scope": target["Operator Scope"] || "Operator Scope",
+      "Woyang'anira Kampani Registry": target["Operator Registry"] || "Operator Registry",
+      "ATENGEDWA": target["DELIVERED"] || "DELIVERED",
+      "KUCHEPA KUCHEDWA (AI TRACE)": target["MINOR DELAY (AI TRACE)"] || "MINOR DELAY (AI TRACE)",
+      "KUCHEDWA KWAKUKULU": target["SERIOUS DELAY"] || "SERIOUS DELAY",
+      "Tsimikizirani Mkhalidwe ya Audit": target["Verify Audit Chain"] || "Verify Audit Chain"
     });
+    return map;
+  }
 
-    const scopeRoot = document.getElementById("macraWorkspace") || document.body;
-    replaceExactText(scopeRoot, map);
+  function applyTranslations(lang){
+    if (applying) return;
+    applying = true;
+    try {
+      activeLang = DICT[lang] ? lang : "en";
+      const map = buildReverseMap(activeLang);
 
-    // 2. Stage 3-6 specific controls & placeholders
-    const rTitle = document.querySelector("#macra-ws-risk h3");
-    if (rTitle) rTitle.textContent = d.risk_title;
-    setDotText(document.querySelector('[data-rf="all"]'), d.risk_all);
-    setDotText(document.querySelector('[data-rf="high"]'), d.risk_high);
-    setDotText(document.querySelector('[data-rf="medium"]'), d.risk_med);
-    setDotText(document.querySelector('[data-rf="low"]'), d.risk_low);
+      // Text nodes
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      let node;
+      while ((node = walker.nextNode())) {
+        const parent = node.parentElement;
+        if (!parent || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(parent.tagName)) continue;
+        const raw = node.nodeValue || "";
+        const trimmed = raw.trim();
+        if (!trimmed) continue;
+        if (map[trimmed] != null && map[trimmed] !== trimmed) {
+          node.nodeValue = raw.replace(trimmed, map[trimmed]);
+        }
+      }
 
-    const tTitle = document.querySelector("#macra-ws-traces h3");
-    if (tTitle) tTitle.textContent = d.traces_title;
-    const tSub = document.querySelector("#macra-ws-traces p");
-    if (tSub) tSub.textContent = d.traces_sub;
-    const tPh = document.getElementById("traceSearchInput");
-    if (tPh) tPh.placeholder = d.traces_ph;
+      // Select options & input placeholders
+      document.querySelectorAll("option").forEach(opt => {
+        const t = (opt.textContent || "").trim();
+        if (map[t] != null && map[t] !== t) opt.textContent = map[t];
+      });
+      document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach(el => {
+        const ph = el.getAttribute("placeholder") || "";
+        if (map[ph] != null && map[ph] !== ph) el.setAttribute("placeholder", map[ph]);
+      });
 
-    const alTitle = document.querySelector("#macra-ws-alerts h3");
-    if (alTitle) alTitle.textContent = d.alerts_title;
-    const alSub = document.querySelector("#macra-ws-alerts p");
-    if (alSub) alSub.textContent = d.alerts_sub;
-    setDotText(document.querySelector('[data-af="all"]'), d.af_all);
-    setDotText(document.querySelector('[data-af="high"]'), d.af_high);
-    setDotText(document.querySelector('[data-af="medium"]'), d.af_med);
-    setDotText(document.querySelector('[data-af="open"]'), d.af_open);
-    setDotText(document.querySelector('[data-af="assigned"]'), d.af_assigned);
-
-    const auTitle = document.querySelector("#macra-ws-audit h3");
-    if (auTitle) auTitle.textContent = d.audit_title;
-    const auSub = document.querySelector("#macra-ws-audit p");
-    if (auSub) auSub.textContent = d.audit_sub;
-    const auPh = document.getElementById("auditSearchInput");
-    if (auPh) auPh.placeholder = d.audit_ph;
-    document.querySelectorAll('#macra-ws-audit button').forEach(btn => {
-      if (/Verify Audit Chain|Tsimikizirani|Tsimikizgirani/i.test(btn.textContent)) btn.textContent = d.audit_verify;
-    });
-
-    document.querySelectorAll('#macra-ws-risk button, #macra-ws-traces button, #macra-ws-alerts button, #macra-ws-audit button').forEach(btn => {
-      const txt = (btn.textContent || "").trim();
-      if (/^Export CSV$|^Tulutsani CSV$|^Fumyiskani CSV$/i.test(txt)) btn.textContent = d.export_csv;
-      if (/^Clear$|^Chotsani$/i.test(txt)) btn.textContent = d.clear_btn;
-    });
+      // Keep filter pill dots intact
+      document.querySelectorAll("[data-rf], [data-af]").forEach(btn => {
+        const dot = btn.querySelector(".macra-rf-dot, .macra-s6-dot");
+        const key = btn.getAttribute("data-rf") || btn.getAttribute("data-af");
+        const labelMap = {
+          all: activeLang === "ny" ? "Zonse" : activeLang === "tum" ? "Vyose" : "All",
+          high: activeLang === "ny" ? "Chachikulu" : activeLang === "tum" ? "Chikuru" : "High",
+          medium: activeLang === "ny" ? "Chapakati" : activeLang === "tum" ? "Chapakati" : "Medium",
+          low: activeLang === "ny" ? "Chochepa" : activeLang === "tum" ? "Chichoko" : "Low",
+          open: activeLang === "ny" ? "Zotseguka" : activeLang === "tum" ? "Vyakujulika" : "Open",
+          assigned: activeLang === "ny" ? "Zoperekedwa" : activeLang === "tum" ? "Vyakupelekeka" : "Assigned"
+        };
+        if (btn.hasAttribute("data-rf") && key === "all") {
+          labelMap.all = activeLang === "ny" ? "Magawo Onse" : activeLang === "tum" ? "Magawo Ghose" : "All Tiers";
+        }
+        if (labelMap[key]) {
+          btn.textContent = "";
+          if (dot) btn.appendChild(dot);
+          btn.appendChild(document.createTextNode(labelMap[key]));
+        }
+      });
+    } finally {
+      applying = false;
+    }
   }
 
   const origSetLang = window.setLanguage;
   window.setLanguage = function(lang){
     if (typeof origSetLang === "function") origSetLang(lang);
-    setTimeout(() => applyMacraExtI18n(lang), 0);
+    applyTranslations(lang);
+    setTimeout(() => applyTranslations(lang), 80);
   };
 
   document.addEventListener("DOMContentLoaded", () => {
     const sel = document.getElementById("langSelect");
-    applyMacraExtI18n(sel ? sel.value : "en");
+    activeLang = sel ? sel.value : "en";
+    applyTranslations(activeLang);
+
+    if (window.MutationObserver) {
+      let timer = null;
+      observer = new MutationObserver(() => {
+        if (applying) return;
+        clearTimeout(timer);
+        timer = setTimeout(() => applyTranslations(activeLang), 60);
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
   });
 })();
 </script>
 </body>
 </html>
+
 
 
 
