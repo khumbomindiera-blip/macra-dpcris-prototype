@@ -886,7 +886,7 @@
             <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
               <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
                 <div>
-                  <h3 class="font-display text-lg font-semibold text-on-surface">Operator Risk &amp; Compliance Matrix</h3>
+                  <h3 class="font-display text-lg font-semibold text-on-surface"><span data-i18n="macra_risk_title">Operator Risk &amp; Compliance Matrix</span></h3>
                   <p class="text-xs text-on-surface-variant mt-1">Explainable scoring powered by <code class="font-mono text-xs bg-surface-container-low px-1.5 py-0.5 rounded">RULE_SCORE:v1</code> across SLA compliance, delays, and tariff exceptions.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -923,7 +923,7 @@
             <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
               <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
                 <div>
-                  <h3 class="font-display text-lg font-semibold text-on-surface">AI Decision Traces</h3>
+                  <h3 class="font-display text-lg font-semibold text-on-surface"><span data-i18n="macra_traces_title">AI Decision Traces</span></h3>
                   <p class="text-xs text-on-surface-variant mt-1">Explainable automated scoring logs generated under <code class="font-mono text-xs bg-surface-container-low px-1.5 py-0.5 rounded">RULE_SCORE:v1</code>.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -932,7 +932,7 @@
                 </div>
               </div>
               <div class="flex flex-wrap gap-2 mb-3">
-                <input id="traceSearchInput" oninput="filterStage6Traces()" placeholder="Filter by Parcel ID, Operator, or Rule..." class="flex-1 min-w-[220px] rounded-lg border border-outline-variant bg-surface text-on-surface text-sm px-3 py-2" />
+                <input id="traceSearchInput" oninput="filterStage6Traces()" placeholder="Filter by Parcel ID, Operator, or Rule..." data-i18n-placeholder="macra_traces_ph" class="flex-1 min-w-[220px] rounded-lg border border-outline-variant bg-surface text-on-surface text-sm px-3 py-2" />
                 <button type="button" onclick="document.getElementById('traceSearchInput').value=''; filterStage6Traces();" class="px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-xs font-semibold">Clear</button>
               </div>
               <div class="overflow-x-auto">
@@ -956,7 +956,7 @@
             <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
               <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
                 <div>
-                  <h3 class="font-display text-lg font-semibold text-on-surface">Regulatory Alerts</h3>
+                  <h3 class="font-display text-lg font-semibold text-on-surface"><span data-i18n="macra_alerts_title">Regulatory Alerts</span></h3>
                   <p class="text-xs text-on-surface-variant mt-1">SLA breaches, tariff variances, and exception flags requiring supervisory review.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -990,7 +990,7 @@
             <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
               <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
                 <div>
-                  <h3 class="font-display text-lg font-semibold text-on-surface">Audit &amp; Evidence Chain</h3>
+                  <h3 class="font-display text-lg font-semibold text-on-surface"><span data-i18n="macra_audit_title">Audit &amp; Evidence Chain</span></h3>
                   <p class="text-xs text-on-surface-variant mt-1">Tamper-evident regulatory activity log and hash-chain integrity verification.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -1000,7 +1000,7 @@
                 </div>
               </div>
               <div class="flex flex-wrap gap-2 mb-3">
-                <input id="auditSearchInput" oninput="filterStage6Audit()" placeholder="Filter by Event ID, Actor, or Action..." class="flex-1 min-w-[220px] rounded-lg border border-outline-variant bg-surface text-on-surface text-sm px-3 py-2" />
+                <input id="auditSearchInput" oninput="filterStage6Audit()" placeholder="Filter by Event ID, Actor, or Action..." data-i18n-placeholder="macra_audit_ph" class="flex-1 min-w-[220px] rounded-lg border border-outline-variant bg-surface text-on-surface text-sm px-3 py-2" />
                 <button type="button" onclick="document.getElementById('auditSearchInput').value=''; filterStage6Audit();" class="px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-xs font-semibold">Clear</button>
               </div>
               <div id="auditVerifyStatus" class="text-xs text-on-surface-variant bg-surface-container-low border border-outline-variant rounded-lg px-3 py-2 mb-3" style="display:none;"></div>
@@ -1442,6 +1442,52 @@ const I18N = {
   }
 };
 
+// Native I18N extensions for Stages 3-6 & KPI badge (no DOM walker)
+Object.assign(I18N.en, {
+  macra_risk_title: "Operator Risk & Compliance Matrix",
+  macra_traces_title: "AI Decision Traces",
+  macra_traces_sub: "Explainable automated scoring logs generated under RULE_SCORE:v1.",
+  macra_traces_ph: "Filter by Parcel ID, Operator, or Rule...",
+  macra_alerts_title: "Regulatory Alerts",
+  macra_alerts_sub: "SLA breaches, tariff variances, and exception flags requiring supervisory review.",
+  macra_audit_title: "Audit & Evidence Chain",
+  macra_audit_sub: "Tamper-evident regulatory activity log and hash-chain integrity verification.",
+  macra_audit_verify: "Verify Audit Chain",
+  macra_audit_ph: "Filter by Event ID, Actor, or Action...",
+  macra_export_csv: "Export CSV",
+  macra_clear: "Clear",
+  macra_kpi_valid: "VALID"
+});
+Object.assign(I18N.ny, {
+  macra_risk_title: "Gulu la Chiwopsezo ndi Malamulo",
+  macra_traces_title: "Mbiri ya Zisankho za AI",
+  macra_traces_sub: "Zolemba zofotokozera zotsatira za RULE_SCORE:v1.",
+  macra_traces_ph: "Sefani ndi ID ya Katundu, Wotsogolera, kapena Lamulo...",
+  macra_alerts_title: "Chenjezo la Malamulo",
+  macra_alerts_sub: "Kuswa SLA, kusiyana kwa mitengo, ndi zofuna kufufuzidwa.",
+  macra_audit_title: "Umboni ndi Kufufuza (Audit Chain)",
+  macra_audit_sub: "Mbiri yotetezedwa ya zochitika ndi kutsimikizira kukhulupirika.",
+  macra_audit_verify: "Tsimikizirani Audit Chain",
+  macra_audit_ph: "Sefani ndi Event ID, Wochita, kapena Chochitika...",
+  macra_export_csv: "Tulutsani CSV",
+  macra_clear: "Chotsani",
+  macra_kpi_valid: "CHABWINO"
+});
+Object.assign(I18N.tum, {
+  macra_risk_title: "Gulu la Chiwopsezo na Malango",
+  macra_traces_title: "Mbiri ya Vyeruzgo vya AI",
+  macra_traces_sub: "Volemba vyakulongosora vya RULE_SCORE:v1.",
+  macra_traces_ph: "Sefani na ID ya Katundu, Mowendeska, panji Lango...",
+  macra_alerts_title: "Chenjezgo la Malango",
+  macra_alerts_sub: "Kuphyora SLA, kupambana kwa mitengo, na vyakukhumbikwira kupenjerezga.",
+  macra_audit_title: "Ukabi na Kupenjerezga (Audit Chain)",
+  macra_audit_sub: "Mbiri yakuvikilirika na kutsimikizgira unenesko wake.",
+  macra_audit_verify: "Tsimikizgirani Audit Chain",
+  macra_audit_ph: "Sefani na Event ID, Wakuchita, panji Chakuchitika...",
+  macra_export_csv: "Fumyiskani CSV",
+  macra_clear: "Chotsani",
+  macra_kpi_valid: "BWINO"
+});
 function setLanguage(lang) {
   currentLang = lang;
   const sel = document.getElementById("langSelect");
@@ -3033,6 +3079,7 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 </html>
+
 
 
 
