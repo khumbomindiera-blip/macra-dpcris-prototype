@@ -335,6 +335,18 @@
   }
 </style>
 <style id="dpcris-macra-stage6-css">.macra-s6-bar{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.35rem}.macra-s6-pill{display:inline-flex;align-items:center;gap:.4rem;font-size:.74rem;font-weight:600;padding:.32rem .72rem;border-radius:.45rem;border:1px solid #cbd5e1;background:#fff;color:#334155;cursor:pointer;transition:border-color .15s,background-color .15s}.macra-s6-pill:hover{border-color:#0f172a;color:#0f172a}.macra-s6-pill.active{background:#0f172a;border-color:#0f172a;color:#fff}.macra-s6-dot{width:6px;height:6px;border-radius:9999px;background:#64748b}.macra-s6-dot.crit{background:#7f1d1d}.macra-s6-dot.warn{background:#78350f}.macra-s6-dot.info{background:#1e3a5f}.macra-s6-pill.active .macra-s6-dot{background:#e2e8f0}</style>
+<style id="dpcris-macra-responsive-css">
+  @media (max-width: 900px) {
+    .macra-ws-panel table { font-size: 0.78rem; }
+    .macra-ws-panel th, .macra-ws-panel td { padding: 0.5rem 0.6rem !important; white-space: nowrap; }
+    .macra-rf-bar, .macra-s6-bar { gap: 0.3rem; }
+    .macra-rf-pill, .macra-s6-pill { font-size: 0.7rem; padding: 0.28rem 0.58rem; }
+  }
+  @media (max-width: 640px) {
+    .macra-ws-panel > div { padding: 1rem !important; }
+    .macra-ov-pill { font-size: 0.68rem; }
+  }
+</style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
 
@@ -2775,6 +2787,7 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 </html>
+
 
 
 
