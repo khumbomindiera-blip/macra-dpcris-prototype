@@ -347,6 +347,19 @@
     .macra-ov-pill { font-size: 0.68rem; }
   }
 </style>
+<style id="dpcris-macra-kpi-fit-css">
+  #macraWorkspace [class*="kpi"], #macra-ws-overview .grid > div {
+    min-width: 0;
+    overflow: hidden;
+  }
+  #macraWorkspace .text-2xl, #macraWorkspace .text-3xl, #macraWorkspace [data-kpi-val] {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: clamp(1rem, 1.45vw, 1.5rem) !important;
+  }
+</style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
 
@@ -3087,8 +3100,126 @@ window.addEventListener("DOMContentLoaded", initApp);
   });
 })();
 </script>
+<script id="dpcris-macra-i18n-extra-js">
+(function(){
+  const EXTRA = {
+    en: {
+      "COLLECTED": "COLLECTED",
+      "MINOR DELAYS (AI TRACE)": "MINOR DELAYS (AI TRACE)",
+      "SERIOUS DELAYS": "SERIOUS DELAYS",
+      "PARCEL ID": "PARCEL ID",
+      "OPERATOR": "OPERATOR",
+      "ROUTE & MILES": "ROUTE & MILES",
+      "SERVICE": "SERVICE",
+      "STATUS & FEE": "STATUS & FEE",
+      "SLA STATE": "SLA STATE",
+      "ACTIONS": "ACTIONS",
+      "Delivered": "Delivered",
+      "In Transit": "In Transit",
+      "Delayed": "Delayed",
+      "SLA / Alert": "SLA / Alert",
+      "Cancelled": "Cancelled",
+      "Dispatched": "Dispatched",
+      "Returned": "Returned",
+      "At risk": "At risk",
+      "Standard": "Standard",
+      "Express": "Express",
+      "Type Parcel ID (e.g. P0001, P0004) or District (e.g. Lilongwe)": "Type Parcel ID (e.g. P0001, P0004) or District (e.g. Lilongwe)"
+    },
+    ny: {
+      "COLLECTED": "ZATENGEDWA",
+      "MINOR DELAYS (AI TRACE)": "KUCHEDWA KOCHEPA (AI TRACE)",
+      "SERIOUS DELAYS": "KUCHEDWA KWAKUKULU",
+      "PARCEL ID": "ID YA PASELO",
+      "OPERATOR": "WOTSOGOLERA",
+      "ROUTE & MILES": "NJIRA & MTUNDA",
+      "SERVICE": "MTUNDU",
+      "STATUS & FEE": "MKHALIDWE & MTENGO",
+      "SLA STATE": "MKHALIDWE WA SLA",
+      "ACTIONS": "ZOCHITA",
+      "Delivered": "Zaperekedwa",
+      "In Transit": "Zili Panjira",
+      "Delayed": "Zachedwa",
+      "SLA / Alert": "SLA / Chenjezo",
+      "Cancelled": "Zathetsedwa",
+      "Dispatched": "Zatumizidwa",
+      "Returned": "Zabwezedwa",
+      "At risk": "Pachiwopsezo",
+      "Standard": "Wamba",
+      "Express": "Mofulumira",
+      "Type Parcel ID (e.g. P0001, P0004) or District (e.g. Lilongwe)": "Lembani ID ya Paselo (mwa. P0001, P0004) kapena Boma (mwa. Lilongwe)"
+    },
+    tum: {
+      "COLLECTED": "VYATOLEKA",
+      "MINOR DELAYS (AI TRACE)": "KUCHEDWA KUCHOKO (AI TRACE)",
+      "SERIOUS DELAYS": "KUCHEDWA KUKURU",
+      "PARCEL ID": "ID YA PASELO",
+      "OPERATOR": "MOWENDESKA",
+      "ROUTE & MILES": "NJIRA & MTUNDA",
+      "SERVICE": "MTUNDU",
+      "STATUS & FEE": "MKHALIDWE & MTENGO",
+      "SLA STATE": "MKHALIDWE WA SLA",
+      "ACTIONS": "VYAKUCHITA",
+      "Delivered": "Vyapelekeka",
+      "In Transit": "Vili mu Njira",
+      "Delayed": "Vyachedwa",
+      "SLA / Alert": "SLA / Chenjezgo",
+      "Cancelled": "Vyazimwa",
+      "Dispatched": "Vyatumizika",
+      "Returned": "Vyaweramo",
+      "At risk": "Pa Chiwopsezo",
+      "Standard": "Chakuyana",
+      "Express": "Chachangu",
+      "Type Parcel ID (e.g. P0001, P0004) or District (e.g. Lilongwe)": "Zuzgani ID ya Paselo (nga P0001, P0004) panji Boma (nga Lilongwe)"
+    }
+  };
+
+  function applyExtra(lang){
+    const map = EXTRA[lang] || EXTRA.en;
+    const allVals = Object.values(EXTRA.en).concat(Object.values(EXTRA.ny), Object.values(EXTRA.tum));
+    const rev = {};
+    allVals.forEach(v => {
+      const k = Object.keys(EXTRA.en).find(key => EXTRA.en[key] === v || EXTRA.ny[key] === v || EXTRA.tum[key] === v);
+      if (k && map[k]) rev[v] = map[k];
+    });
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while ((n = walker.nextNode())) {
+      const p = n.parentElement;
+      if (!p || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName)) continue;
+      const t = (n.nodeValue || "").trim();
+      if (rev[t] && rev[t] !== t) n.nodeValue = n.nodeValue.replace(t, rev[t]);
+    }
+    document.querySelectorAll("input[placeholder]").forEach(el => {
+      const ph = el.getAttribute("placeholder") || "";
+      if (rev[ph]) el.setAttribute("placeholder", rev[ph]);
+      else if (lang === "ny" && ph.startsWith("Type Parcel ID")) el.setAttribute("placeholder", map["Type Parcel ID (e.g. P0001, P0004) or District (e.g. Lilongwe)"]);
+      else if (lang === "tum" && ph.startsWith("Type Parcel ID")) el.setAttribute("placeholder", EXTRA.tum["Type Parcel ID (e.g. P0001, P0004) or District (e.g. Lilongwe)"]);
+    });
+
+    // Shorten overflowing VALID badge in Chichewa
+    document.querySelectorAll("#macraWorkspace *").forEach(el => {
+      if (el.children.length === 0 && (el.textContent || "").trim() === "YOVOMEREZEKA" && lang === "ny") {
+        el.textContent = "CHABWINO";
+      }
+    });
+  }
+
+  const orig = window.setLanguage;
+  window.setLanguage = function(lang){
+    if (typeof orig === "function") orig(lang);
+    setTimeout(() => applyExtra(lang), 120);
+  };
+  document.addEventListener("DOMContentLoaded", () => {
+    const sel = document.getElementById("langSelect");
+    setTimeout(() => applyExtra(sel ? sel.value : "en"), 150);
+  });
+})();
+</script>
 </body>
 </html>
+
 
 
 
