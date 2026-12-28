@@ -347,6 +347,13 @@
     .macra-ov-pill { font-size: 0.68rem; }
   }
 </style>
+<style id="macra-kpi-fit-css">
+  #macra-ws-overview .grid > div, [data-kpi-card] { min-width: 0; overflow: hidden; }
+  [data-i18n="macra_kpi_valid"], #macraKpiAuditStatus {
+    display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap; font-size: clamp(0.85rem, 1.25vw, 1.25rem) !important;
+  }
+</style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
 
@@ -796,7 +803,7 @@
         <div class="macra-main">
           <div class="macra-ws-header">
             <div>
-              <h2 id="macraWsTitle" class="font-display text-2xl font-bold text-on-surface">National Regulatory Overview</h2>
+              <h2 id="macraWsTitle" class="font-display text-2xl font-bold text-on-surface"><span data-i18n="macra_ov_title">National Regulatory Overview</span></h2>
               <p id="macraWsDesc" class="text-sm text-on-surface-variant">Live postal and courier oversight across licensed operators in Malawi.</p>
             </div>
             <span class="macra-env-badge">Demo / Synthetic Data</span>
@@ -816,7 +823,7 @@
                 <span id="parcelMatchCount" class="macra-ov-pill">0 consignments</span>
               </div>
               <div class="flex flex-wrap gap-2">
-                <input id="dashParcelSearch" placeholder="Type Parcel ID (e.g. P0001, P0004) or District (e.g. Lilongwe, Mzuzu)..." onkeydown="if(event.key==='Enter') searchDashboardParcels()" class="flex-1 min-w-[220px] rounded-lg border-outline-variant bg-surface text-on-surface" />
+                <input id="dashParcelSearch" placeholder="Type Parcel ID (e.g. P0001, P0004) or District (e.g. Lilongwe, Mzuzu)..." data-i18n-placeholder="macra_po_ph" onkeydown="if(event.key==='Enter') searchDashboardParcels()" class="flex-1 min-w-[220px] rounded-lg border-outline-variant bg-surface text-on-surface" />
                 <button type="button" onclick="searchDashboardParcels()" class="px-4 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-sm font-semibold" data-i18n="btn_search">Search Parcel</button>
                 <button type="button" onclick="openCameraScanner('dashParcelSearch', true)" class="px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-sm font-semibold" data-i18n="btn_scan_qr">Scan QR</button>
                 <button type="button" onclick="document.getElementById('dashParcelSearch').value=''; searchDashboardParcels(); setParcelStatusFilter('all');" class="px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-sm font-semibold" data-i18n="btn_show_all">Show All</button>
@@ -1488,6 +1495,96 @@ Object.assign(I18N.tum, {
   macra_clear: "Chotsani",
   macra_kpi_valid: "BWINO"
 });
+Object.assign(I18N.en, {
+  macra_ov_title: "National Regulatory Overview",
+  macra_ov_sub: "Live postal and courier oversight across licensed operators in Malawi.",
+  macra_po_title: "Parcel Oversight & Inspection",
+  macra_po_sub: "Search by Parcel ID or district, scan QR codes, and inspect custody evidence.",
+  macra_po_ph: "Type Parcel ID (e.g. P0001, P0004) or District (e.g. Lilongwe, Mzuzu)...",
+  macra_kpi_total: "Total Consignments",
+  macra_kpi_tariff: "Tariff Exceptions",
+  macra_kpi_audit: "Audit Chain",
+  macra_kpi_valid: "VALID",
+  macra_th_route: "Route & Miles",
+  macra_th_service: "Service",
+  macra_th_actions: "Actions",
+  macra_btn_inspect: "Inspect",
+  macra_btn_evidence: "Evidence",
+  macra_st_cancelled: "Cancelled",
+  macra_st_returned: "Returned",
+  macra_st_arrived: "Arrived at collection point",
+  macra_st_late: "Completed late",
+  macra_flt_all: "All",
+  macra_flt_delivered: "Delivered",
+  macra_flt_transit: "In Transit",
+  macra_flt_delayed: "Delayed"
+});
+Object.assign(I18N.ny, {
+  macra_ov_title: "Chidule cha Malamulo a Dziko Lonse",
+  macra_ov_sub: "Kuyang'anira makalata ndi katundu m'makampani ovomerezeka mu Malawi.",
+  macra_po_title: "Kuyang'anira ndi Kufufuza Mapaselo",
+  macra_po_sub: "Fufuzani ndi ID ya paselo kapena boma, skenani QR code, ndi kuona umboni.",
+  macra_po_ph: "Lembani ID ya Paselo (mwa. P0001, P0004) kapena Boma (mwa. Lilongwe, Mzuzu)...",
+  macra_kpi_total: "Katundu Yense",
+  macra_kpi_tariff: "Kusiyana kwa Mitengo",
+  macra_kpi_audit: "Audit Chain",
+  macra_kpi_valid: "CHABWINO",
+  macra_th_route: "Njira & Mtunda",
+  macra_th_service: "Mtundu",
+  macra_th_actions: "Zochita",
+  macra_btn_inspect: "Fufuzani",
+  macra_btn_evidence: "Umboni",
+  macra_st_cancelled: "Zathetsedwa",
+  macra_st_returned: "Zabwezedwa",
+  macra_st_arrived: "Zafika pa malo otengera",
+  macra_st_late: "Zamalizidwa mochedwa",
+  macra_flt_all: "Zonse",
+  macra_flt_delivered: "Zaperekedwa",
+  macra_flt_transit: "Zili panjira",
+  macra_flt_delayed: "Zachedwa"
+});
+Object.assign(I18N.tum, {
+  macra_ov_title: "Chidule cha Malango gha Charu Chose",
+  macra_ov_sub: "Kuwona makalata na katundu mu makampani ghakuzomerezgeka mu Malawi.",
+  macra_po_title: "Kuwona na Kupenjerezga Mapaselo",
+  macra_po_sub: "Penjani na ID ya paselo panji boma, skenani QR code, na kuwona ukabi.",
+  macra_po_ph: "Zuzgani ID ya Paselo (nga P0001, P0004) panji Boma (nga Lilongwe, Mzuzu)...",
+  macra_kpi_total: "Katundu Yose",
+  macra_kpi_tariff: "Kupambana kwa Mitengo",
+  macra_kpi_audit: "Audit Chain",
+  macra_kpi_valid: "BWINO",
+  macra_th_route: "Njira & Mtunda",
+  macra_th_service: "Mtundu",
+  macra_th_actions: "Vyakuchita",
+  macra_btn_inspect: "Penjani",
+  macra_btn_evidence: "Ukabi",
+  macra_st_cancelled: "Vyazimwa",
+  macra_st_returned: "Vyaweramo",
+  macra_st_arrived: "Vyafika pa malo ghakutolerapo",
+  macra_st_late: "Vyamarizgika mwakucedwa",
+  macra_flt_all: "Vyose",
+  macra_flt_delivered: "Vyapelekeka",
+  macra_flt_transit: "Vili mu njira",
+  macra_flt_delayed: "Vyachedwa"
+});
+function translateMacraDynamicRows(lang){
+  const d = I18N[lang] || I18N.en;
+  const pairs = [
+    ["Inspect", d.macra_btn_inspect], ["Fufuzani", d.macra_btn_inspect], ["Penjani", d.macra_btn_inspect],
+    ["Evidence", d.macra_btn_evidence], ["Umboni", d.macra_btn_evidence], ["Ukabi", d.macra_btn_evidence],
+    ["Cancelled", d.macra_st_cancelled], ["Zathetsedwa", d.macra_st_cancelled], ["Vyazimwa", d.macra_st_cancelled],
+    ["Returned", d.macra_st_returned], ["Zabwezedwa", d.macra_st_returned], ["Vyaweramo", d.macra_st_returned],
+    ["Arrived at collection point", d.macra_st_arrived],
+    ["Completed late", d.macra_st_late],
+    ["YOVOMEREZEKA", d.macra_kpi_valid], ["VALID", d.macra_kpi_valid], ["CHABWINO", d.macra_kpi_valid], ["BWINO", d.macra_kpi_valid]
+  ];
+  const map = Object.fromEntries(pairs);
+  document.querySelectorAll("#dashParcelTableBody button, #dashParcelTableBody span, #macra-ws-overview span").forEach(el => {
+    if (el.children.length) return;
+    const t = (el.textContent || "").trim();
+    if (map[t]) el.textContent = map[t];
+  });
+}
 function setLanguage(lang) {
   currentLang = lang;
   const sel = document.getElementById("langSelect");
@@ -1498,6 +1595,7 @@ function setLanguage(lang) {
     if (dict[key]) el.textContent = dict[key];
   });
   const qInput = document.getElementById("chatMsg");
+  translateMacraDynamicRows(lang);
   if (qInput) {
     if (lang === "ny") qInput.value = "Paselo yanga P0001 ili kuti pakali pano?";
     else if (lang === "tum") qInput.value = "Paselo yinu P0001 yili nkhu pasono?";
@@ -3079,6 +3177,7 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 </html>
+
 
 
 
